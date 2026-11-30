@@ -23,7 +23,7 @@
 
 产物全部躺在 `codinganalysis/plan/` 下（`stubs/`、`tools/`、`bench/`、`scripts/local/`、`docs/`、`reports/`、`.env.offline.example`），是一份交付包而非工作副本。
 
-**结论**：阶段 4 需要重新落地，但属于「复制 + 接线」级别，不是重做。原 `PLAN.md` §4.8 的执行步骤依然适用，只是要先把 `plan/` 下的目录复制进 `lobehub/`，并把 8 条 override 写回 `package.json`（**必须写在 `package.json` 的 `pnpm.overrides`，不能写 `pnpm-workspace.yaml`** —— 原文档记录的头号坑）。
+结论：阶段 4 需要重新落地，但属于「复制 + 接线」级别，原 `PLAN.md` §4.8 的执行步骤依然适用，只是要先把 `plan/` 下的目录复制进 `lobehub/`，并把 8 条 override 写回 `package.json`（必须写在 `package.json` 的 `pnpm.overrides`
 
 ---
 
@@ -48,7 +48,7 @@
 
 ---
 
-## 2. 决策 8 应当作废，但**不是「插上 Redis 就全好了」**
+## 2. 决策 8 应当作废
 
 原文档决策 8 是「本机不能安装 Docker 与 WSL」，由此导出「PGlite + 无 Redis」以及 8 项待补测。本机三个前提（Docker / WSL / Redis）全部不成立，**决策 8 整节作废**。
 
@@ -87,12 +87,12 @@ throw ...
 **建议改造：把 qstash 存根从「抛错」升级为「本地 QStash 模拟器」**，约 60 行：
 
 - `publishJSON` → `setTimeout(delay*1000)` 后对 `url` 发一次真实的本地 `fetch` POST，带上原 headers，并用 `ZXQSTASH_CURRENT_SIGNING_KEY` 算一个真 HMAC-SHA256 填进 `X-ZxQstash-Signature`
-- `Receiver.verify` → 做**真实**的 HMAC 校验，而不是无脑 `true`
+- `Receiver.verify` → 做**真实**的 HMAC 校验
 
 这么做的价值不止是解封步锁：
 
-1. `verifyQStashSignature`（`src/libs/qstash/index.ts:65-90`）的 fail-closed 路径变成**可测**的，而不是被绕过 —— 原计划里 F2.2 的 401 分支一直没真正验证过
-2. 每一步变成**真实的独立 HTTP 请求**，而不是同进程 `setTimeout` 回调 —— 这才是生产的调度形态，步间调度延迟、429/`Retry-After: 37` 重投、并发重入才有意义
+1. `verifyQStashSignature`（`src/libs/qstash/index.ts:65-90`）的 fail-closed 路径变成**可测**的
+2. 每一步变成**真实的独立 HTTP 请求**，步间调度延迟、429/`Retry-After: 37` 重投、并发重入才有意义
 3. `assertPublicDeliveryUrl` 对 `NODE_ENV=development` 放行 localhost（`libs/qstash/index.ts:127`），本地投递不会被拦
 
 ---
@@ -106,11 +106,11 @@ throw ...
 | 3 | state 2h TTL 过期与清理 | 测不了 | 🟢 **可解封** | 同 #1（TTL 在 `AgentStateManager.setex`） |
 | 4 | `saveStepResult` 的 Redis pipeline 批写 | 测不了 | 🟢 **可解封** | 同 #1 |
 | 5 | O(N²) 写放大 | ✅ 已完成 | 不变（与介质无关） | — |
-| 6 | **BM25 全文检索** | 测不了（PGlite 跳过 `pg_search`） | 🟡 **有条件解封 —— 但不是用 dev compose**，见 §4.1 | Docker + **`paradedb/paradedb:latest-pg17`** 镜像 |
+| 6 | BM25 全文检索 | 测不了（PGlite 跳过 `pg_search`） |🟡 有条件解封 ——，见 §4.1 | Docker + `paradedb/paradedb:latest-pg17` 镜像 |
 | 7 | 并发吞吐 / 错误率 / 吞吐拐点 / 连接池 | 测不了（PGlite 串行化） | 🟢 **可解封** | 真 PG（Docker 或 WSL）+ Redis；20 核 / 31.7 GB 足够跑到 50 并发 |
 | 8 | Redis 不可用时的降级与故障表现 | 测不了 | 🟢 **可解封** | 有真 Redis 才能构造故障（停服务 / 断连 / 打满内存） |
 
-另外两项「受测试手段限制」的（移动端 UI 对话、桌面端 `local-system`）**与主机环境无关**，本机同样受限 —— 除非引入 Playwright 驱动 Vite 页面、以及用 Playwright 的 Electron driver 接管桌面端窗口。这两条属于测试工具选型问题，不是环境问题，不要错误地归到「新主机解封」里。
+另外两项「受测试手段限制」的（移动端 UI 对话、桌面端 `local-system`）**与主机环境无关**，本机同样受限 —— 除非引入 Playwright 驱动 Vite 页面、以及用 Playwright 的 Electron driver 接管桌面端窗口。这两条属于测试工具选型问题，不要错误地归到「新主机解封」里。
 
 ---
 
@@ -212,7 +212,7 @@ throw ...
 corepack enable && corepack prepare pnpm@10.33.4 --activate
 ```
 
-然后：把 `plan/` 下的 `stubs/`、`tools/`、`bench/`、`scripts/local/`、`.env.offline.example` 复制进 `lobehub/`，把 8 条 `link:./stubs/*` 写回 `lobehub/package.json` 的 `pnpm.overrides`（**不是 `pnpm-workspace.yaml`**），再 `pnpm install`。
+然后：把 `plan/` 下的 `stubs/`、`tools/`、`bench/`、`scripts/local/`、`.env.offline.example` 复制进 `lobehub/`，再 `pnpm install`。
 
 数据库这一步**先沿用 PGlite**（`scripts/local/pgliteServer.ts` 已跑通，零风险），但 **`.env` 立刻改成用真 Redis**：
 

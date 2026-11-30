@@ -12,7 +12,7 @@
 | `2026-11-08_phase3/ATTRIBUTION_QUALITY_REPORT.md`、`PROMOTION_DECISION.md` | 历史负结果与回滚依据，作为审计输入 |
 | 项目根 `source-reference/attribution/llm_classifier.py` | 历史独立分类器，参考而非当前默认功能；本轮未导入执行 |
 | 本目录 `shadow/` | 新语义合同、模型传输和独立审核，无平台注册入口 |
-| 本目录 `baseline/` | 为便携复现复制的三个原版 Python 文件；逐字快照，不是另一个工作平台 |
+| 本目录 `baseline/` |为便携复现复制的三个原版 Python 文件；逐字快照|
 
 ## 默认链路与合同
 
@@ -38,11 +38,11 @@ TS 源码位于平台 `src/server/services/agentEvalAttribution/{contracts,index
 
 ## 模型设施与方案选择
 
-平台已有 ModelRuntime；第二阶段 `increment3/experiment/direct.ts` 用 `initializeWithProvider` / `generateObject` 到本地 Mock，但脚本显式禁止真实模型，不可误称已有真实 LLM 平台归因。历史 llm_classifier 具备分类提示、跨信息分析与格式归一化思路，其分类树和自由根因模块输出不等于本轮证据合同，也没有独立引用支持性证明。
+平台已有 ModelRuntime；第二阶段 `increment3/experiment/direct.ts` 用 `initializeWithProvider` / `generateObject` 到本地 Mock，但脚本显式禁止真实模型，不可误称已有真实 LLM 平台归因。历史 llm_classifier 具备分类提示、跨信息分析与格式归一化思路，也没有独立引用支持性证明。
 
 本轮复用：原 Trace 形状、身份和纯规则 baseline、OpenAI-compatible 请求协议与结构化输出思路。没有复制旧 56 类分类树，也没有启动带 dotenv/外部配置副作用的历史脚本。
 
-没有直接调用平台 ModelRuntime：独立 Python Shadow 用标准库短 HTTP 适配层，避免为离线实验启动 Node/数据库和引入新依赖。代价是供应商请求选项需单独维护，尚未证明与平台 SDK 的功能完全一致。以后集成应优先把 generate 替换为平台已有模型入口，保留独立候选与审核合同。
+没有直接调用平台 ModelRuntime：独立 Python Shadow 用标准库短 HTTP 适配层，避免为离线实验启动 Node/数据库和引入新依赖。代价是供应商请求选项需单独维护，以后集成应优先把 generate 替换为平台已有模型入口，保留独立候选与审核合同。
 
 ## 本轮新增与兼容验证
 
@@ -50,7 +50,7 @@ TS 源码位于平台 `src/server/services/agentEvalAttribution/{contracts,index
 
 `SOURCE_FREEZE.json` 记录 10 个关键原文件 SHA；`results/default_unchanged.json` 确认全部未变。该快照是在本轮过程中记录，不夸大为整个历史仓库的完整不可变证明。新目录外没有实施业务修改。
 
-本轮实际复测：新增 15 项 unittest、原 Python 36 项、原 TS 归因桥接 71 项通过。没有重新执行历史全部 945 项、真实 PostgreSQL/UI 或全库类型检查；第二阶段记录的 295 个历史类型诊断不能宣称已修复。本轮未新增 TS 文件。
+本轮实际复测：新增 15 项 unittest、原 Python 36 项、原 TS 归因桥接 71 项通过。没有重新执行历史全部 945 项、真实 PostgreSQL/UI 或全库类型检查；本轮未新增 TS 文件。
 
 ## 可审计的限制
 

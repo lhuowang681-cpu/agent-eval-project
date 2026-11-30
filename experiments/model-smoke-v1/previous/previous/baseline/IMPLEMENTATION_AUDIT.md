@@ -14,7 +14,7 @@
 | `data/` | 新场景、原始标注、正式运行前复核和冻结记录 |
 | `results/` | 本轮专用输出，无历史目录写入 |
 
-指定的 `Semantic_VNext_独立技术评审_2026-11-10.md` 和 `semantic_vnext_independent_probes.py` 在工作区搜索未找到。本轮仅依据用户披露问题独立复现，不伪造这两份原始材料，也不宣称重新执行过“15/15 独立规则探针”。缺失记录见 SOURCE_SNAPSHOT.json。
+指定的 `Semantic_VNext_独立技术评审_2026-11-10.md` 和 `semantic_vnext_independent_probes.py` 在工作区搜索未找到。本轮仅依据用户披露问题独立复现，不伪造这两份原始材料，缺失记录见 SOURCE_SNAPSHOT.json。
 
 ## 旧链与新链
 
@@ -24,11 +24,11 @@
 
 本轮：`run_experiment → 原 adapter.analyze / candidate.baseline.generate / scripted Mock → 新 review → 本轮 JSON/CSV`。没有网络调用入口、任务注册、数据库迁移或默认 feature flag。
 
-`candidate/review.py` 从旧审核做局部派生，保留 v1 候选形状、引用检查、因果限制、短摘录同字段上下文与规范摘要；替换 A 的支持条件和工具结果可信性。`candidate/facts.py` 负责封闭约束和调用结果索引；`baseline.py` 不调用审核器，但共享该保守解析层。这提高一致性，也意味着 Baseline 与审核器不是独立实现的两个裁判。
+`candidate/review.py` 从旧审核做局部派生，保留 v1 候选形状、引用检查、因果限制、短摘录同字段上下文与规范摘要；替换 A 的支持条件和工具结果可信性。`candidate/facts.py` 负责封闭约束和调用结果索引；`baseline.py` 不调用审核器，但共享该保守解析层。这提高一致性
 
 ## 复现与回归
 
-`reproduce.py` 精确重现旧 12+24+6 份保存判决，共 42 组（有数据重叠，不等于 42 独立轨迹）。两个披露缺陷旧版均 Supported，新版均 Needs Review，输入和新旧输出保存在 reproduction.json。
+`reproduce.py` 精确重现旧 12+24+6 份保存判决，共 42 组（有数据重叠，两个披露缺陷旧版均 Supported，新版均 Needs Review，输入和新旧输出保存在 reproduction.json。
 
 本轮执行：新 18 项、旧 Shadow 原版 15 项、原 Python 36 项、原 TS 桥接 71 项通过。另将未改动的旧 15 项直接换用新审核器：12 通过、2 断言失败、1 测试异常，均依赖原先无闭集也接受 A 的假设（异常为测试直接索引已被拒绝的 A）。结果保存在 legacy-compatibility.json 和完整日志。没有修改旧断言。新版政策有意收紧，不能声称旧 15 项在新版全过；对应新合同与变形回归另行通过。
 

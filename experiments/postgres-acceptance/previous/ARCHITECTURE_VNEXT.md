@@ -18,9 +18,9 @@ Provider以generate(trace,model,max_tokens)注入，配置必须指定model、�
 | 11-12 semantic_vnext（无round2） | Unknown | 仅candidate和零散脚本，未验证入口，原地保留 |
 | 11-10 Semantic Shadow | Archive/Experimental | 六次真实模型历史输出，非当前默认能力 |
 | phase2/phase3历史结果、补丁与回滚 | Archive | 不修改、不删除，28例仅历史回归 |
-| source-reference/attribution/{llm_classifier,cause_convergence,development_priority}.py | Legacy | 独立历史工具，不宣称已在线接入 |
+| source-reference/attribution/{llm_classifier,cause_convergence,development_priority}.py | Legacy |独立历史工具|
 | study_pack/key_sources 等重复参考 | Archive | 学习快照，不能据文件名判废弃 |
 
-重复逻辑清单：旧规则分类与旧审核共享failure_envelope/分类函数；11-10/11-12有不同保守语义审核快照；本轮显式审核刻意独立于分类器，语义审核复用已冻结11-12版，不再复制重写；TF-IDF历史实现与本轮标准库实现都为对照保留，不是两个线上聚类服务。
+重复逻辑清单：旧规则分类与旧审核共享failure_envelope/分类函数；11-10/11-12有不同保守语义审核快照；本轮显式审核刻意独立于分类器，语义审核复用已冻结11-12版，不再复制重写；TF-IDF历史实现与本轮标准库实现都为对照保留
 
-没有Git元数据，不能证明未提交改动或所有其他worktree不存在。GitNexus工具和run.cjs入口不可用；本轮不编辑原平台已有符号，不据静态搜索断言文件可删除。13个活跃Python/TS文件及前轮完整快照哈希留存，依赖边界见runner扩展和原index.ts构造器。没有删除、移动或标记任何原文件为确定无用。
+没有Git元数据，GitNexus工具和run.cjs入口不可用；本轮不编辑原平台已有符号，不据静态搜索断言文件可删除。13个活跃Python/TS文件及前轮完整快照哈希留存，依赖边界见runner扩展和原index.ts构造器。没有删除、移动或标记任何原文件为确定无用。

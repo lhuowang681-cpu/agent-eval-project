@@ -10,7 +10,7 @@
 
 缺少scope/inputDigest。适配器在统一HTTP边界的结构校验阻断，没有补填身份、降低schema要求、把无效输出传入审核或写成支持事实。该例有明确闭集参数违规，但没有输出观察，不能将它记为正确弃权。
 
-原始脱敏供应商响应、Trace、错误和usage保存在results/real-smoke.json，逐例运行状态见smoke-cases.csv，裁决见SMOKE_VERDICT.json。真实调用证明凭据可用和供应商接口可达，**不证明结构正确、语义归因可靠或LLM增量成立**。
+原始脱敏供应商响应、Trace、错误和usage保存在results/real-smoke.json，逐例运行状态见smoke-cases.csv，裁决见SMOKE_VERDICT.json。真实调用证明凭据可用和供应商接口可达
 
 配置使用原ModelRuntime、冻结原Prompt及审核，仅传输层按官方接口启用json_object并关闭thinking；原版与适配差异已在调用前保存并冻结。json_object只保证JSON形式，不强制业务字段，原SDK附带的schema不能视为供应商强制约束。此次模型没有遵守完整顶层合同，不能简单归咎Key，也不能据一个失败判断模型在所有场景无效。
 

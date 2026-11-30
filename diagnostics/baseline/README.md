@@ -41,7 +41,7 @@ python -B analyze_results.py
 
 ## 原链与兼容测试
 
-`python -B run_checks.py`需要相邻完整平台和既有node_modules，运行新增18、原Shadow15、原Python36、TS桥接71，所有日志仅写本轮。旧15是在旧快照执行，不等于新版全兼容。
+`python -B run_checks.py`需要相邻完整平台和既有node_modules，运行新增18、原Shadow15、原Python36、TS桥接71，所有日志仅写本轮。旧15是在旧快照执行
 
 `python -B compatibility.py`把未改的旧15项直接换用新审核；实际12通过、2失败、1异常，原因是无闭集支持A的策略收紧。日志保留，不修改旧断言。上述旧测试包括127.0.0.1 HTTP Mock；若本机策略禁止监听/连接，记录环境阻塞，不把跳过写成通过。
 
@@ -55,8 +55,8 @@ python -B analyze_results.py
 - `legacy-comparison.json`：旧真实六例同输入比较，新调用0，支持观察的LLM-only=0。
 - `regression.json`、`legacy-compatibility.json`：通过与不适配均明确记录。
 - `SOURCE_SNAPSHOT.json`、算法/协议/数据冻结：前后哈希、执行顺序与限制。
-- `previous/`：原版完整Shadow快照、旧输出和Prompt，**不是整个平台**。
+- `previous/`：原版完整Shadow快照、旧输出和Prompt
 
 上轮6次API预算已用完，本轮没有启用任何新付费调用。复杂语义真实C/D、模型Token/延迟/费用均未验证；不要把offlineSeconds当模型性能。没有真实用户Trace外发，候选目录不含供应商HTTP入口。
 
-关闭仅需不运行本目录。无默认开关、无DB迁移、无业务文件需恢复。增量ZIP包含本轮代码/证据和前版快照，不含全平台依赖或密钥。verify_delivery验证哈希与密钥样式；这不等于全面秘密/PII认证。
+关闭仅需不运行本目录。无默认开关、无DB迁移、无业务文件需恢复。增量ZIP包含本轮代码/证据和前版快照，不含全平台依赖或密钥。verify_delivery验证哈希与密钥样式

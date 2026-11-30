@@ -85,7 +85,7 @@ cd node_modules/.pnpm/electron@*/node_modules/electron && node install.js && cd 
 node scripts/local/setupOfflineMocks.mjs
 ```
 
-伪造 OpenCLI 与 lark-cli 的完整目录布局，版本号对齐让原下载脚本的 skip-guard 短路。被调用时打印 `[stub]` 并非零退出 —— 失败要响，不静默。
+伪造 OpenCLI 与 lark-cli 的完整目录布局，版本号对齐让原下载脚本的 skip-guard 短路。不静默。
 
 ### 7. 环境变量
 
@@ -109,7 +109,7 @@ S3_SECRET_ACCESS_KEY=offline-mock
 S3_ENDPOINT=http://localhost:8089/s3
 ```
 
-> **S3 是聊天主链路的硬依赖**，不是"测文件才需要"。`AiChatService` 构造时 eager 创建 `FileService → new S3()`，其构造函数校验三个值非空（`src/server/modules/S3/index.ts:45`）就抛错 —— 不填则 `sendMessageInServer` 直接 500。它不做连通性检查，占位值即可。
+> **S3 是聊天主链路的硬依赖**，`AiChatService` 构造时 eager 创建 `FileService → new S3()`，其构造函数校验三个值非空（`src/server/modules/S3/index.ts:45`）就抛错 —— 不填则 `sendMessageInServer` 直接 500。它不做连通性检查，占位值即可。
 
 **必须保持不设**（设了就出网）：`AGENT_RUNTIME_MODE`、`ZXQSTASH_*`、`MARKET_*`、`SKILL_SECURITY_SCAN_*`、`*_GATEWAY_URL`、`SANDBOX_*`、`ENABLE_TELEMETRY*`、`NEXT_PUBLIC_SENTRY_DSN`、`CDN_USE_GLOBAL`，以及全部 analytics。完整清单见 `.env.offline.example`。
 

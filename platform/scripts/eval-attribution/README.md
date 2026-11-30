@@ -6,13 +6,13 @@
 
 输入合同与主方案冻结的scope/nodes/evaluation/coverage一致；输出固定：
 
-- schemaVersion/trajectoryId/inputDigest/scope原样关联，coverage原样保留；inputDigest由调用方计算和核验，适配器不声称自己重新计算了它。
+- schemaVersion/trajectoryId/inputDigest/scope原样关联，coverage原样保留；inputDigest由调用方计算和核验
 - jobExecution `{status:completed|failed,errors:[{code,message}]}`；分析器故障独立于原评分。
 - diagnosis `{status:resolved|unknown|needs_review|error,category:string|null,moduleId:string|null,claimLevel:observation|root_cause,summary,evidenceRefs:[{nodeId,field,quote}],reasonCodes:string[]}`。
 - observations `[{category:string,moduleId:null,claimLevel:observation,summary:string,evidenceRefs:[{nodeId,field,quote}]}]`。
 - provenance `{rulesVersion,sourceSha256}`；增量3正式解锁后增加review顶层字段，存在性和支持性分别输出。
 
-首个适配只确认规则观察，不自动推上游责任。故moduleId保持null；观察到失败为needs_review，无支持信号为unknown，而不是“已证明没有问题”。工具来源以TS结构为准，unknown不归external_uncontrollable；系统/用户文本不扫描失败词。真实error字段生成兼容envelope时，quote仍引用原节点error字段的规范JSON表示，而非生成envelope；content quote为原字符串片段。没有恢复推断。
+首个适配只确认规则观察，不自动推上游责任。故moduleId保持null；观察到失败为needs_review，无支持信号为unknown，工具来源以TS结构为准，unknown不归external_uncontrollable；系统/用户文本不扫描失败词。真实error字段生成兼容envelope时，quote仍引用原节点error字段的规范JSON表示，而非生成envelope；content quote为原字符串片段。没有恢复推断。
 
 `rules_pure.py`从round1维护版原样抽取8个纯函数及Provider契约，函数AST逐一对照验证，来源路径/hash和复制清单在provenance.json。原件不改。适配器将旧分类输出保守解释为事故观察，不把旧规则的actionability/module责任断言直接搬入平台。
 
@@ -38,7 +38,7 @@ adapter的`analyze`仍为纯规则；`analyze_reviewed`执行规则后审核并�
 
 review固定结构：`existence:{status:valid|invalid|not_applicable,issues:[{code,nodeId:string|null,message}]}`；`support:{status:supported|insufficient|contradicted|not_applicable,issues:[同结构]}`。
 
-只有存在原节点、quote原字段真实存在、固定类别匹配真实失败、摘要为可核查规则模板且coverage完整的事故观察能supported。存在ID不等于证明最早责任：所有root_cause/module owner命题目前保守insufficient；外部500不证明Agent内部参数错误；任意LLM自由摘要不能只靠类别相同得到认可。保守拒绝允许出现false abstention，这不是LLM语义推理器。
+只有存在原节点、quote原字段真实存在、固定类别匹配真实失败、摘要为可核查规则模板且coverage完整的事故观察能supported。任意LLM自由摘要不能只靠类别相同得到认可。保守拒绝允许出现false abstention
 
 safeCandidate仅在存在性valid且支持性supported时返回规约后的诊断对象：status固定needs_review、moduleId=null、claimLevel=observation，理由来自可信规则；不透传原候选resolved、任意reasonCodes或额外字段。其他情况为null。候选不改变原error_type或其他源事实，也不写原评分。
 

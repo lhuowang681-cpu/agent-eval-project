@@ -38,7 +38,7 @@ agent.updateAgentConfig → agentEval.createRun → snapshot + Topic/RunTopic pr
 
 事实边界：
 - 用户Agent记录与通用GeneralChatAgent类分属配置实例和运行实现两个层次。
-- 运行时还会按builtin slug补动态systemRole/plugins；单看数据库行不等于最终出站配置。
+- 运行时还会按builtin slug补动态systemRole/plugins
 
 ### A02 评测数据实体与会话/线程层级
 
@@ -58,8 +58,8 @@ agent.updateAgentConfig → agentEval.createRun → snapshot + Topic/RunTopic pr
 - K>1在同一Topic内创建type=eval的多个Thread，消息用threadId隔离，单线程结果位于thread.metadata。
 
 事实边界：
-- RunTopic主键是(runId,topicId)，不是(runId,testCaseId)；createRun按Case预建一条属于服务行为，不是该唯一约束。
-- Thread外键指Topic，Thread不是Dataset/TestCase的新副本。
+- RunTopic主键是(runId,topicId)，testCaseId)；createRun按Case预建一条属于服务行为
+- Thread外键指Topic
 
 ### A03 创建Run与配置快照
 
@@ -78,7 +78,7 @@ agent.updateAgentConfig → agentEval.createRun → snapshot + Topic/RunTopic pr
 - 创建Run时存agentSnapshot，并按当前Dataset的全部TestCase预建Topic与pending RunTopic。
 
 事实边界：
-- 本调用链agentSnapshot仅创建时保存；执行入口只传targetAgentId，execAgent重新读取当前配置。保存快照不能等同按快照执行或精确历史重放。
+- 本调用链agentSnapshot仅创建时保存；执行入口只传targetAgentId，execAgent重新读取当前配置。
 - Run本身引用Dataset；这里没有为Dataset/Benchmark规则建立同等级的不可变执行快照。
 
 ### A04 startRun、异步路由与本地编排
@@ -126,7 +126,7 @@ agent.updateAgentConfig → agentEval.createRun → snapshot + Topic/RunTopic pr
 
 事实边界：
 - Hook是现有系统内置完成编排；新增Python诊断属于另一条诊断任务链，不参与这里的分数计算。
-- 原子保护是指定写入点的约束，不等于全平台所有API都是exactly-once。
+- 原子保护是指定写入点的约束
 
 ### A06 Agent执行Facade和Operation创建
 
@@ -168,10 +168,10 @@ agent.updateAgentConfig → agentEval.createRun → snapshot + Topic/RunTopic pr
 已核实事实：
 - GeneralChatAgent按phase决策指令；AgentRuntime.step管理stepCount并分派指令给executor。
 - 服务器AgentRuntimeService另负责状态协调、步骤锁、事件和下一步调度；不能把纯包的AgentRuntime.step和服务器服务混作同一类。
-- AgentRuntime.step超过maxSteps时先置forceFinish，推动最终回答路径；不是在该判断点直接抛错终止。
+- AgentRuntime.step超过maxSteps时先置forceFinish，推动最终回答路径
 
 事实边界：
-- 状态锁/恢复有实现，不代表本次只读审计验证真实Redis、多实例和私有队列行为。
+- 状态锁/恢复有实现
 
 ### A08 单题/线程评分解析与状态回写
 
@@ -193,7 +193,7 @@ agent.updateAgentConfig → agentEval.createRun → snapshot + Topic/RunTopic pr
 
 事实边界：
 - 直接库evaluate有无rubric时contains兜底，但evaluateCase对空effectiveRubrics提前return；不同层次不能合并讲成同一个默认。
-- 只有Agent的最后assistant正文进入该评分入口，不能说已经做全轨迹语义评分。
+- 只有Agent的最后assistant正文进入该评分入口
 
 ### A09 Rubric库的加权评分定义
 
@@ -255,7 +255,7 @@ agent.updateAgentConfig → agentEval.createRun → snapshot + Topic/RunTopic pr
 
 事实边界：
 - 成功概率的统计含义、线程独立性不由该聚合函数证明。
-- 这不是把K份线程分数简单平均后决定Case通过；也没有实现组合数的无偏pass@k估计公式。
+- 也没有实现组合数的无偏pass@k估计公式。
 
 ### A12 Run指标、终态与原子完成
 
@@ -273,7 +273,7 @@ agent.updateAgentConfig → agentEval.createRun → snapshot + Topic/RunTopic pr
 - passRate=passedCases/全部RunTopic数；averageScore分母为passedCases+failedCases，排除error/timeout/external。
 - K>1时passAtK=至少一次通过Case数/全部Case数；passAllK=全部线程通过Case数/全部Case数。
 - run.duration=Date.now-startedAt墙钟时间；totalDuration累计执行时长，可与墙钟不同。
-- 终态external优先；全部Case为error或timeout则Run failed；其余为completed。completed不等于每题passed。
+- 终态external优先；全部Case为error或timeout则Run failed；其余为completed。
 - finalizeIfActive仅idle/pending/running/external可写，已completed/failed/aborted避免重复finalize变更指标；重试需重新激活。
 
 事实边界：
@@ -296,13 +296,13 @@ agent.updateAgentConfig → agentEval.createRun → snapshot + Topic/RunTopic pr
 
 已核实事实：
 - RunDetail活跃时以3000ms轮询详情与结果，完成后展示StatsCards/Charts/CaseResults。
-- getRunDetails还会检查running run超时，不是完全无副作用的只读getter。
+- getRunDetails还会检查running run超时
 - 修改Agent配置后新建Run再start可形成另一次评测；错误Case重试是另一条retryRunErrors/retryRunCase路径。
 
 事实边界：
 - 报告读取、Agent配置保存和新Run创建是不同API调用。force重启既有Run不会自动创建新的历史版本记录。
 - 报告中的targetAgent展示信息也可能从当前Agent重新读；agentSnapshot与当前展示配置应分清。
-- force=true放开运行状态门禁，但编排仍过滤待执行Case；它不保证已评分Case完整重跑。新版本完整对照应明确新建Run。
+- force=true放开运行状态门禁，但编排仍过滤待执行Case；新版本完整对照应明确新建Run。
 
 ### A14 模型SDK的真实调用位置
 
@@ -325,8 +325,8 @@ agent.updateAgentConfig → agentEval.createRun → snapshot + Topic/RunTopic pr
 - 可直接核查的OpenAI-compatible工厂确实new OpenAI并调用chat.completions；还存在Responses/tool-call结构化分支。
 
 事实边界：
-- ModelRuntime是本仓库的适配层，不是GeneralChatAgent，也不是评测Run服务。
-- 不能把OpenAI-compatible这一分支等同全部供应商均走同一个SDK/端点；真实供应商可用性本次未验。
+- ModelRuntime是本仓库的适配层
+- 真实供应商可用性本次未验。
 
 ### A15 65%压缩从阈值到真实执行链
 
@@ -348,18 +348,18 @@ agent.updateAgentConfig → agentEval.createRun → snapshot + Topic/RunTopic pr
 已核实事实：
 - 默认maxContext=128000、ratio=0.65，阈值floor(maxContext*ratio)=83200；触发条件是当前计数>阈值，等于阈值不触发。
 - tokenx估算一般文本；assistant优先用已记录totalOutputTokens，另计fileList文本。
-- 当前服务器createAgentRuntime只传compressionConfig.enabled（缺省true），未在该构造点传模型窗口；不能描述为已自动读取每个模型的真实上下文上限。
+- 当前服务器createAgentRuntime只传compressionConfig.enabled（缺省true），未在该构造点传模型窗口
 - executor会构造压缩计划，调用压缩模型（未单配时回退主modelRuntimeConfig），生成摘要并finalizeCompression，再进入compression_result继续call_llm。
 
 事实边界：
-- 65%是默认触发比，不是把内容压成原文65%的目标比例。
+- 65%是默认触发比
 - 检查的是当时state/payload.messages；ContextEngineering之后的最终Provider请求另有注入，因此它是启发式预算而非绝不超限的数学保证。
 - 无topic/user/可压缩内容/模型配置时可能skipped；buildCompressionPlan保留部分消息，不能按旧注释讲成一律把所有消息替换成一个摘要。
 
 ## 课程编写时必须保留的口径
 
 - 保存Agent快照与按快照运行分开讲；当前源码只证明保存。
-- 平台Agent执行、内置评分和独立归因是不同链路；Judge不是自动可信根因判定。
+- 平台Agent执行、内置评分和独立归因是不同链路
 - Case最大分、Run平均分、经验pass@k、严格passAllK的分母和语义分别讲。
 - completed表示运行完成，不能讲成全部Case都答对。
 - 65%是预算触发比例；模型窗口传递、估算token与真正摘要执行是三个位置。

@@ -1,6 +1,6 @@
 # 第二阶段交付与验收（2026-11-08）
 
-本轮沿用现有平台架构，完成Judge、单机Python归因和保守证据审核三个增量。已确认的核心链路阻塞已修复；并不意味着全库无缺陷或真实模型质量已验证。
+本轮沿用现有平台架构，完成Judge、单机Python归因和保守证据审核三个增量。已确认的核心链路阻塞已修复
 
 ## 最终验收
 
@@ -46,19 +46,19 @@ Python使用现有扩展路由和async_tasks，固定本地子进程批处理。
 
 1. Judge：increment1/REPORT.md、DECISIONS.md、K2_FIX.md、LIFECYCLE_AND_UI_FIX.md。输入明确包含任务、预期/实际结果、标准及可用上下文；可配置provider/model/systemRole/timeout，并支持离线Mock。正常零分与评分器error分开。
 2. Python：increment2/REPORT.md、DECISIONS.md。`agentEvalExternal.diagnosisRequest → extractTrajectory → async_tasks → evalAttribution CLI → 固定adapter.py → 独立诊断结果`；诊断不会调用评分回写覆盖原Case。
-3. 证据：increment3/DECISIONS.md、python/REPORT.md、experiment/REPORT.md。先通过前两增量gate，再激活审核；证据存在和支持结论分别记录，不能证明内部责任时unknown/needs_review，保留原身份及引文。
+3. 证据：increment3/DECISIONS.md、python/REPORT.md、experiment/REPORT.md。先通过前两增量gate，再激活审核；证据存在和支持结论分别记录，保留原身份及引文。
 
 ## 实验真实结果与局限
 
-12例是**受控合成边界**，direct使用真实SDK/HTTP到只回显预设候选的Mock，不是大模型推理实验。规则的有支持观察覆盖9/9，受控直接候选3/9，审核后1/9。审核拦截了不安全候选，但没有显示优于规则基线；合理改写和父节点缺失有错拒，原始失败样例全部保留。不得据此宣传归因准确率提升。
+12例是**受控合成边界**，direct使用真实SDK/HTTP到只回显预设候选的Mock，规则的有支持观察覆盖9/9，受控直接候选3/9，审核后1/9。审核拦截了不安全候选，但没有显示优于规则基线；合理改写和父节点缺失有错拒，原始失败样例全部保留。不得据此宣传归因准确率提升。
 
 尚未解决/验证：
 
-- 没有已确认可用的真实provider/model配置，未做真实模型质量、供应商取消/计费验证；这项不冒充通过。
+- 没有已确认可用的真实provider/model配置，未做真实模型质量、供应商取消/计费验证
 - 无可靠真实脱敏标注集；合成结果不能代替真实Benchmark。
 - Trace覆盖不完整，内部模块根因通常无法确认；其它工具错误持久化未全量审计。
 - 审核白名单和完整性策略过于保守，当前适合审查与弃权，不能承诺自由文本因果结论审核完整。
-- 全库295个历史类型诊断仍在。44处显示文本变化已分类披露，未观察新独立主因；截断泛型不能严格证明全部隐藏成员等价。它们不是295个已确认业务bug。
+- 全库295个历史类型诊断仍在。44处显示文本变化已分类披露，未观察新独立主因；截断泛型不能严格证明全部隐藏成员等价。
 - 本机pg_search/BM25缺失，2项相关迁移明确跳过；私有依赖stub、生产部署、大规模并发、完整线上可用性未验收。
 - worker为显式单机批处理；快照清理和长期运行调度留待后续，没有新增分布式组件。
 

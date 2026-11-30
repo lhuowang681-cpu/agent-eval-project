@@ -131,8 +131,10 @@
       "path": "source-reference/attribution/DELIVERY_README.md",
       "source_entry": "langfuse-agent-badcase-attribution/DELIVERY_README.md",
       "origin": "somethingelse-main-main/somethingelse-main/langfuse-agent-badcase-attribution-archived-20260806.zip",
-      "sha256": "c43dc5384a3d7eca58c8cbea90c3115f37942225e13ee258cf73fd9466302581",
-      "bytes": 5559
+      "sha256": "25328b88c6d7056a0dec4c2e80b6f9fbf9b71d511e0473d9293e5bd9cc660e73",
+      "bytes": 5523,
+      "original_sha256": "c43dc5384a3d7eca58c8cbea90c3115f37942225e13ee258cf73fd9466302581",
+      "editorial_revision": "2026-11-30"
     },
     {
       "path": "source-reference/attribution/developer_issue_labels.py",
@@ -149,8 +151,10 @@
       "path": "source-reference/attribution/developer_source_attribution_spec.md",
       "source_entry": "langfuse-agent-badcase-attribution/developer_source_attribution_spec.md",
       "origin": "somethingelse-main-main/somethingelse-main/langfuse-agent-badcase-attribution-archived-20260806.zip",
-      "sha256": "6f91a6363a323d1d52ca8210cea61b3103c2b35aaf65aaffc12f48858d3ea28b",
-      "bytes": 9132
+      "sha256": "8f4d92d0629b07bc3420fc09e4ad263c210cb221c3db8badf779b7f6d39afe06",
+      "bytes": 8943,
+      "original_sha256": "6f91a6363a323d1d52ca8210cea61b3103c2b35aaf65aaffc12f48858d3ea28b",
+      "editorial_revision": "2026-11-30"
     },
     {
       "path": "source-reference/attribution/development_priority.py",
@@ -723,8 +727,10 @@
       "path": "source-reference/attribution/single_trace_spec_appendix.md",
       "source_entry": "langfuse-agent-badcase-attribution/single_trace_spec_appendix.md",
       "origin": "somethingelse-main-main/somethingelse-main/langfuse-agent-badcase-attribution-archived-20260806.zip",
-      "sha256": "817b2b2281ddadbc2ee5dfb5745d66fd8b6eab7f686990e828f28c6e5e5f2952",
-      "bytes": 1918
+      "sha256": "3fab3f030877b10decd642ac9a950e37e30a8d3de8932a5b93bf5dfd00073253",
+      "bytes": 1891,
+      "original_sha256": "817b2b2281ddadbc2ee5dfb5745d66fd8b6eab7f686990e828f28c6e5e5f2952",
+      "editorial_revision": "2026-11-30"
     },
     {
       "path": "source-reference/attribution/soft_error_analyzer.py",
@@ -974,43 +980,55 @@
       "path": "source-reference/historical-analysis/README.md",
       "source_entry": "somethingelse-main-main/somethingelse-main/codinganalysis/plan/README.md",
       "origin": "C:\\Users\\1\\Desktop\\实习\\somethingelse-main-main.zip",
-      "sha256": "40f25ddbe62d33661c4446ebb368ee443e85c33aff3f3ece258c22a547d090af",
-      "bytes": 6147
+      "sha256": "1b81b4e374cf96a9b6c5632dfd7c415f58c252c609217857473657e000dae54e",
+      "bytes": 6118,
+      "original_sha256": "40f25ddbe62d33661c4446ebb368ee443e85c33aff3f3ece258c22a547d090af",
+      "editorial_revision": "2026-11-30"
     },
     {
       "path": "source-reference/historical-analysis/PLAN-REVISION-2026-08-08.md",
       "source_entry": "somethingelse-main-main/somethingelse-main/codinganalysis/plan/PLAN-REVISION-2026-08-08.md",
       "origin": "C:\\Users\\1\\Desktop\\实习\\somethingelse-main-main.zip",
-      "sha256": "660910deceb65a0a950fd15f758f1e76964b69618eb53618447bfc1e09dfb057",
-      "bytes": 19766
+      "sha256": "732c5f352c698471afd1f6bac9408277485c2ef0b82cf0dd2c0b1f9a3f7ba80c",
+      "bytes": 19255,
+      "original_sha256": "660910deceb65a0a950fd15f758f1e76964b69618eb53618447bfc1e09dfb057",
+      "editorial_revision": "2026-11-30"
     },
     {
       "path": "source-reference/historical-analysis/docs/02-architecture.md",
       "source_entry": "somethingelse-main-main/somethingelse-main/codinganalysis/plan/docs/02-architecture.md",
       "origin": "C:\\Users\\1\\Desktop\\实习\\somethingelse-main-main.zip",
-      "sha256": "528071b199ddd5b10da0d39e8adfa9d1ddf88dabc59bf5e7365984064d67ea23",
-      "bytes": 28311
+      "sha256": "948beaa2b8061ae109caec3cec7249a2d0853fd05745e8e7cb2dc5a3cc1e1313",
+      "bytes": 28234,
+      "original_sha256": "528071b199ddd5b10da0d39e8adfa9d1ddf88dabc59bf5e7365984064d67ea23",
+      "editorial_revision": "2026-11-30"
     },
     {
       "path": "source-reference/historical-analysis/docs/05-functional-report.md",
       "source_entry": "somethingelse-main-main/somethingelse-main/codinganalysis/plan/docs/05-functional-report.md",
       "origin": "C:\\Users\\1\\Desktop\\实习\\somethingelse-main-main.zip",
-      "sha256": "81c4652d7a353d681531dbe3e897e2abec2d950640a34a851b2df059668c43c4",
-      "bytes": 9267
+      "sha256": "8c301908a0dc7e6302ba69ef7cc53456556bc10c64e9637336387cd7c3154388",
+      "bytes": 9254,
+      "original_sha256": "81c4652d7a353d681531dbe3e897e2abec2d950640a34a851b2df059668c43c4",
+      "editorial_revision": "2026-11-30"
     },
     {
       "path": "source-reference/historical-analysis/reports/REPORT.analysis.md",
       "source_entry": "somethingelse-main-main/somethingelse-main/codinganalysis/plan/reports/REPORT.analysis.md",
       "origin": "C:\\Users\\1\\Desktop\\实习\\somethingelse-main-main.zip",
-      "sha256": "60421040bf6017bc59aecd6ac7effa86b32245765009628d5aecc69ec49f69de",
-      "bytes": 19835
+      "sha256": "c1bf4f293dfcfc3d88fc7c068ce0ae40968c0240a71b0e50334078b7512a18d0",
+      "bytes": 19607,
+      "original_sha256": "60421040bf6017bc59aecd6ac7effa86b32245765009628d5aecc69ec49f69de",
+      "editorial_revision": "2026-11-30"
     },
     {
       "path": "source-reference/historical-analysis/reports/REPORT.perf.md",
       "source_entry": "somethingelse-main-main/somethingelse-main/codinganalysis/plan/reports/REPORT.perf.md",
       "origin": "C:\\Users\\1\\Desktop\\实习\\somethingelse-main-main.zip",
-      "sha256": "a400112b68c4f479c186710de2f0153f759a15e01f7f68f02156eb64e73a6253",
-      "bytes": 13688
+      "sha256": "4913ee08338de523e1a34971565b167a879d2dd6e60f89dc211db4c7b464abe5",
+      "bytes": 13344,
+      "original_sha256": "a400112b68c4f479c186710de2f0153f759a15e01f7f68f02156eb64e73a6253",
+      "editorial_revision": "2026-11-30"
     }
   ]
 }

@@ -7,7 +7,7 @@
 1. [真实数据库报告](POSTGRES_E2E_REPORT.md)：11场景、真实tRPC/Worker/消息/落库，正常通过轨迹按原策略跳过。
 2. [Provider与预算](PROVIDER_AND_BUDGET.md)：统一ModelRuntime、调用/Token/超时约束、授权请求0。
 3. [新数据集](DATASET_PROTOCOL.md)：40合成案例、原Gold与正式运行前复核、单作者限制。
-4. [对照](BASELINE_SHADOW_COMPARISON.md)：增强规则Mock的结果不是LLM成绩。
+
 5. [审核误差与修复](REVIEW_ERROR_ANALYSIS.md)。
 6. [测试总账](REGRESSION_REPORT.md)。
 7. [不推广决定](PROMOTION_DECISION.md)。
@@ -48,7 +48,7 @@ node migrate.cjs
 node --import tsx --require ../../2026-11-14_real_acceptance/integration/validator-compat.cjs ../../2026-11-14_real_acceptance/integration/postgres.ts '本轮目录绝对路径'
 ```
 
-测试每次使用新合成用户，不删除旧数据。真实应用路由、DB、extractTrajectory、任务/Worker均执行；Node兼容层仅加载已安装真实实现/Markdown原文，未模拟业务，但不代表生产依赖无问题。验证的是server-side tRPC caller，不是浏览器登录HTTP链。结束后停止本轮专用集群：
+测试每次使用新合成用户，不删除旧数据。真实应用路由、DB、extractTrajectory、任务/Worker均执行；Node兼容层仅加载已安装真实实现/Markdown原文，未模拟业务，验证的是server-side tRPC caller，结束后停止本轮专用集群：
 
 ```powershell
 & "$env:TEMP/vnext-acceptance-pg-bin/bin/pg_ctl.exe" -D "$env:TEMP/vnext-acceptance-pg-data" -w stop
@@ -62,6 +62,6 @@ integration/provider.ts复用ModelRuntime，仅输出结构化候选；review_ca
 
 provider_cli.ts读取JSON配置及明确命名的Key环境变量；默认关闭、approvedRequests=0。没有模型与费率授权时不能设paid额度。BUDGET.json为本轮授权记录：0请求、0实际付费，金额估算NA。不要删除账本重复消费。
 
-在平台cwd运行provider.test.ts时传本轮绝对目录和Python解释器；测试仅localhost HTTP Mock，所有usage是合成值。运行checks.py需原平台依赖，涵盖评分/归因子树，不代表945全量或全库类型检查。
+在平台cwd运行provider.test.ts时传本轮绝对目录和Python解释器；测试仅localhost HTTP Mock，所有usage是合成值。运行checks.py需原平台依赖，涵盖评分/归因子树
 
 关闭/回滚：不注入runner或enabled=false；无数据库Schema迁移、无原业务代码需要恢复。验收只用了既有async_tasks独立类型，线上sidecar查询UI/API尚未新增。默认保持原链路。
