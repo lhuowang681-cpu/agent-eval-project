@@ -29,6 +29,10 @@ export interface GenerateObjectPayload {
 }
 
 export interface GenerateObjectOptions {
+  /** Optional hard output-token ceiling for providers supporting bounded generation. */
+  maxOutputTokens?: number;
+  /** Disable SDK HTTP retries when an independent caller owns the request budget. */
+  disableRetries?: boolean;
   /**
    * response headers
    */

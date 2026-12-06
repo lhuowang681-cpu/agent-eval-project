@@ -310,6 +310,22 @@ export const agentEvalExternalRouter = router({
       if (!job) throw new TRPCError({ code: 'NOT_FOUND', message: 'Diagnostic job not found' });
       return job;
     }),
+  diagnosisProcess: agentEvalExternalProcedure
+    .input(z.object({ id: z.string().uuid() }))
+    .mutation(async ({ ctx, input }) => {
+      try {
+        // One owned job per request; processJob supplies the lease and bounded
+        // subprocess deadline. No unbounded background work is detached here.
+        return await new AgentEvalAttributionService(ctx.serverDB, ctx.userId).processJob(input.id);
+      } catch (error) {
+        if (error instanceof AttributionError)
+          throw new TRPCError({
+            code: error.code === 'not_found' ? 'NOT_FOUND' : 'BAD_REQUEST',
+            message: error.message,
+          });
+        throw error;
+      }
+    }),
   diagnosisList: agentEvalExternalProcedure
     .input(z.object({ runId: z.string().min(1) }))
     .query(async ({ ctx, input }) => {

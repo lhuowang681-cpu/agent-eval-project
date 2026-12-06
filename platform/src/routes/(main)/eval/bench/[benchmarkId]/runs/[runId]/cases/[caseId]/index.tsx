@@ -6,6 +6,7 @@ import { memo, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 
+import DiagnosisPanel from '@/routes/(main)/eval/features/DiagnosisPanel';
 import { runSelectors, useEvalStore } from '@/store/eval';
 
 import CaseHeader from './features/CaseBanner';
@@ -102,6 +103,13 @@ const CaseDetail = memo(() => {
           onChange={(key) => setActiveThreadId(key)}
         />
       )}
+      <DiagnosisPanel
+        compact
+        caseId={caseId!}
+        runId={runId!}
+        runStatus={runDetail?.status ?? 'running'}
+        threadId={activeThreadId}
+      />
       <Flexbox horizontal flex={1} style={{ overflow: 'hidden' }}>
         {topicId && agentId ? (
           <ChatArea agentId={agentId} threadId={activeThreadId ?? undefined} topicId={topicId} />

@@ -4,6 +4,7 @@
   "private": true,
   "exports": {
     ".": "./src/index.ts",
+    "./structure-output": "./src/types/structureOutput.ts",
     "./vertexai": "./src/providers/vertexai/index.ts"
   },
   "scripts": {

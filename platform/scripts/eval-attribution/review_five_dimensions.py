@@ -98,7 +98,7 @@ def _review_one(trajectory, candidate, number):
     if not isinstance(candidate, dict):
         return _invalid(review, 'invalid_candidate', existence=True)
     allowed = {'category', 'moduleId', 'claimLevel', 'summary', 'evidenceRefs',
-               'scope', 'inputDigest', 'trajectoryId'}
+               'scope', 'inputDigest', 'trajectoryId', 'status', 'reasonCodes'}
     if set(candidate) - allowed or not isinstance(candidate.get('category'), str) or not candidate['category'] or not isinstance(candidate.get('summary'), str):
         return _invalid(review, 'invalid_candidate_fields', existence=True)
     refs = candidate.get('evidenceRefs')
@@ -159,6 +159,7 @@ def _review_one(trajectory, candidate, number):
         if original['observations']:
             review['localSupport'] = 'supported'
             review['decision'] = 'supported'
+            review['issues'].append('bounded_fact_only_candidate_prose_unverified')
         # Ownership is a causal assertion even if the caller labels its claim
         # an observation. Do not silently drop moduleId and accept that claim.
         if candidate.get('moduleId') is not None:

@@ -144,11 +144,44 @@ const referenceSchema = z
 const issueSchema = z
   .object({ code: nonempty, nodeId: z.string().nullable(), message: z.string() })
   .strict();
+export const semanticCategorySchema = z.enum([
+  'parameter_task_mismatch',
+  'answer_tool_mismatch',
+  'stale_information_use',
+]);
+const scalarSchema = z.union([z.string(), z.number().finite(), z.boolean(), z.null()]);
+const comparisonSchema = z
+  .object({ key: nonempty, expected: scalarSchema, actual: scalarSchema })
+  .strict();
+export const semanticCandidateSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    scope: scopeSchema,
+    inputDigest: nonempty,
+    decision: z.enum(['candidates', 'abstain', 'unknown', 'needs_review']),
+    observations: z
+      .array(
+        z
+          .object({
+            id: nonempty,
+            category: semanticCategorySchema,
+            claimLevel: z.literal('observation'),
+            summary: z.string().max(1000),
+            comparison: comparisonSchema,
+            evidenceRefs: z.array(referenceSchema).min(1).max(12),
+          })
+          .strict(),
+      )
+      .max(8),
+  })
+  .strict();
+export type SemanticCandidate = z.infer<typeof semanticCandidateSchema>;
 const acceptedCategorySchema = z.union([
   failureCategorySchema,
   z.literal('observed_execution_failure'),
+  semanticCategorySchema,
 ]);
-const confirmedObservationSchema = z
+const executionObservationSchema = z
   .object({
     category: z.literal('observed_execution_failure'),
     moduleId: z.null(),
@@ -158,7 +191,22 @@ const confirmedObservationSchema = z
     evidenceRefs: z.array(referenceSchema).min(1).max(32),
   })
   .strict();
-const dimensionReviewSchema = z
+const semanticObservationSchema = z
+  .object({
+    category: semanticCategorySchema,
+    moduleId: z.null(),
+    claimLevel: z.literal('observation'),
+    nodeId: nonempty,
+    summary: z.string(),
+    comparison: comparisonSchema,
+    evidenceRefs: z.array(referenceSchema).min(1).max(12),
+  })
+  .strict();
+export const confirmedObservationSchema = z.union([
+  executionObservationSchema,
+  semanticObservationSchema,
+]);
+export const dimensionReviewSchema = z
   .object({
     candidateIndex: z.number().int().nonnegative(),
     candidate: z.unknown(),
@@ -204,6 +252,7 @@ export const diagnosticSchema = z
           summary: z.string(),
           evidenceRefs: z.array(referenceSchema),
           nodeId: nonempty.optional(),
+          comparison: comparisonSchema.optional(),
         })
         .strict(),
     ),
@@ -233,6 +282,20 @@ export const diagnosticSchema = z
         reviewVersion: z.literal(2),
         engine: z.literal('five_dimensions'),
         reviews: z.array(dimensionReviewSchema).max(500),
+      })
+      .strict()
+      .optional(),
+    semanticExecution: z
+      .object({
+        status: z.enum(['completed', 'error', 'budget_exhausted']),
+        provider: nonempty,
+        model: nonempty,
+        promptVersion: nonempty,
+        configDigest: nonempty,
+        attempts: z.number().int().min(0).max(1),
+        errorCode: z.string().optional(),
+        latencyMs: z.number().nonnegative(),
+        usage: z.record(z.number().finite().nonnegative()).nullable(),
       })
       .strict()
       .optional(),
@@ -325,6 +388,18 @@ export function validateDiagnostic(value: unknown, input: Trajectory): Diagnosti
     throw new AttributionError('coverage_mismatch', 'Analyzer cannot replace source coverage');
   }
   const nodes = new Map(input.nodes.map((node) => [node.id, node]));
+  if (
+    !output.audit &&
+    (output.semanticExecution ||
+      [output.diagnosis, ...output.observations].some(
+        (item) => item.category !== null && !failureCategorySchema.safeParse(item.category).success,
+      ))
+  ) {
+    throw new AttributionError(
+      'unaudited_observation',
+      'New observation kinds and semantic execution require the unified audit ledger',
+    );
+  }
   if (output.audit) {
     const admitted = new Map<string, Set<string>>();
     for (const review of output.audit.reviews) {

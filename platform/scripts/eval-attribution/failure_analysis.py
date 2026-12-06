@@ -8,9 +8,11 @@ import hashlib
 import json
 from pathlib import Path
 
-from grouping import analyze
+from grouping import analyze, medoid
+from review_five_dimensions import local_source_issue, local_witness
 
 _CATEGORY = 'observed_execution_failure'
+_COMPARISON_CATEGORIES = {'parameter_task_mismatch', 'answer_tool_mismatch', 'stale_information_use'}
 _SCOPE_FIELDS = ('runId', 'caseId', 'threadId')
 
 
@@ -56,14 +58,9 @@ def _calls(trajectory, result):
             and n.get('sequence', -1) < result.get('sequence', -1)]
 
 
-def _witness(node, refs):
-    body = _object(node.get('content'))
-    for ref in refs:
-        if ref['field'] == 'content' and (body.get('success') is False or body.get('ok') is False):
-            return True
-        if ref['field'] == 'error' and isinstance(node.get('error'), dict) and node['error'] and not (body.get('success') is True or body.get('ok') is True):
-            return True
-    return False
+def _result_payload(node):
+    # Match the shared provenance parser: formatting is not a new execution.
+    return _wire([_object(node.get('content')) or node.get('content'), node.get('error')])
 
 
 def _recovered(trajectory, node, call):
@@ -89,7 +86,7 @@ def _recovered(trajectory, node, call):
                         and n.get('toolCallId') == later.get('toolCallId')
                         and n.get('toolName') == later.get('toolName')
                         and n.get('toolSource') == later.get('toolSource')]
-            consistent = all((n.get('content'), n.get('error')) == (later.get('content'), later.get('error')) for n in siblings)
+            consistent = all(_result_payload(n) == _result_payload(later) for n in siblings)
             if consistent and later.get('scope', trajectory['scope']) == trajectory['scope']:
                 return True
     return False if trajectory.get('coverage', {}).get('complete') is True else None
@@ -119,6 +116,29 @@ def _review_matches(observation, review):
             and review.get('causalSupport') == 'insufficient'
             and isinstance(review.get('observations'), list)
             and any(_same_fact(observation, accepted) for accepted in review['observations']))
+
+
+def _semantic_witness(trajectory, observation):
+    """Recheck a bounded comparison against raw fields at the report boundary."""
+    from semantic_review import review_semantic
+    proposal = {k: copy.deepcopy(v) for k, v in observation.items()
+                if k in ('category', 'claimLevel', 'summary', 'evidenceRefs', 'comparison')}
+    proposal['id'] = 'report-recheck'
+    envelope = {'schemaVersion': 1, 'scope': copy.deepcopy(trajectory['scope']),
+                'inputDigest': trajectory['inputDigest'], 'decision': 'candidates',
+                'observations': [proposal]}
+    audited = review_semantic(trajectory, envelope)
+    return any(o['category'] == observation['category']
+               and o.get('nodeId') == observation.get('nodeId')
+               and _wire(o.get('comparison')) == _wire(observation.get('comparison'))
+               for o in audited['observations'])
+
+
+def _event_text(trajectory):
+    # Deterministic source context, rather than one constant string per tool.
+    # This stays in the local report and is never sent to a model.
+    return '\n'.join(str(n.get('content', '')) + '\n' + str(n.get('arguments') or '')
+                     for n in trajectory['nodes'])[:16000]
 
 
 def to_events(trajectory, diagnostic, environment=None):
@@ -164,7 +184,7 @@ def to_events(trajectory, diagnostic, environment=None):
     seen = {}
     for index, observation in enumerate(observations):
         reason = None
-        if not isinstance(observation, dict) or observation.get('category') != _CATEGORY or observation.get('claimLevel') != 'observation' or observation.get('moduleId') is not None:
+        if not isinstance(observation, dict) or observation.get('category') not in {_CATEGORY, *_COMPARISON_CATEGORIES} or observation.get('claimLevel') != 'observation' or observation.get('moduleId') is not None:
             reason = 'unsupported_observation_contract'
         node = by_id.get(observation.get('nodeId')) if isinstance(observation, dict) else None
         accepted_reviews = [r for r in reviews if _review_matches(observation, r)]
@@ -181,41 +201,59 @@ def to_events(trajectory, diagnostic, environment=None):
                 reason = 'accepted_review_reference_missing'
         if reason is None and any(r.get('global') != trajectory.get('coverage') for r in accepted_reviews):
             reason = 'review_coverage_mismatch'
-        if reason is None and (not node or node.get('role') != 'tool' or node.get('toolSource') not in ('builtin', 'mcp', 'plugin') or not node.get('toolCallId') or not node.get('toolName')):
+        semantic = isinstance(observation, dict) and observation.get('category') in _COMPARISON_CATEGORIES
+        runtime = bool(node and node.get('role') in ('assistant', 'error') and not semantic)
+        if reason is None and not node:
             reason = 'unsupported_source_or_node'
         refs = observation.get('evidenceRefs', []) if isinstance(observation, dict) else []
-        if reason is None and (not _refs_valid(node, refs) or not _witness(node, refs)):
-            reason = 'invalid_or_unproven_evidence'
-        calls = _calls(trajectory, node) if reason is None else []
-        if reason is None and len(calls) != 1:
-            reason = 'ambiguous_or_missing_call'
+        calls, source_warning = [], None
+        if reason is None:
+            if semantic:
+                if not _semantic_witness(trajectory, observation):
+                    reason = 'invalid_or_unproven_comparison'
+            elif not _refs_valid(node, refs) or not any(local_witness(node, r['field']) for r in refs):
+                reason = 'invalid_or_unproven_evidence'
+            elif not runtime:
+                issue, source_warning = local_source_issue(trajectory, node)
+                if issue or node.get('role') != 'tool':
+                    reason = issue or 'unsupported_source_or_node'
+                else:
+                    calls = _calls(trajectory, node)
         if reason:
             result['skipped'].append({'observationIndex': index, 'code': reason})
             continue
         # Identical duplicate result records of one call represent one event.
-        same = [n for n in nodes if n.get('role') == 'tool' and n.get('toolCallId') == node['toolCallId'] and n.get('toolName') == node['toolName'] and n.get('toolSource') == node['toolSource'] and n.get('content') == node.get('content') and n.get('error') == node.get('error')]
+        same = [node] if runtime or semantic else [n for n in nodes if n.get('role') == 'tool' and n.get('toolCallId') == node['toolCallId'] and n.get('toolName') == node['toolName'] and n.get('toolSource') == node['toolSource'] and _result_payload(n) == _result_payload(node)]
         witness = min(same, key=lambda n: n['sequence'])
-        event_id = _hash([scope[k] for k in _SCOPE_FIELDS] + [node['toolCallId'], witness['id'], _CATEGORY])
+        event_id = _hash([scope[k] for k in _SCOPE_FIELDS] + [node.get('toolCallId'), witness['id'], observation['category'], observation.get('comparison')])
         envelope = _object(node.get('content'))
         failure = node.get('error') or {k: envelope[k] for k in ('error', 'message', 'code', 'status') if k in envelope}
         error_context = _hash(failure) if failure else _hash({'success': envelope.get('success'), 'ok': envelope.get('ok')})
+        tool_name = node.get('toolName') or ('model.runtime' if runtime else 'agent.answer')
         event = {
             'eventId': event_id, 'runId': scope['runId'], 'caseId': scope['caseId'], 'threadId': scope['threadId'],
-            'toolCallId': node['toolCallId'], 'nodeId': witness['id'],
+            'toolCallId': node.get('toolCallId'), 'nodeId': witness['id'],
             'traceId': node.get('traceId') or trajectory.get('trajectoryId'),
-            'signature': _CATEGORY, 'source': node['toolSource'], 'tool': node['toolName'],
-            'operation': node['toolName'].split('____')[-1].split('.')[-1],
-            'environment': environment, 'errorContext': error_context,
-            'recovered': _recovered(trajectory, node, calls[0]), 'taskResult': _task_result(trajectory),
+            'trajectoryId': trajectory.get('trajectoryId'), 'inputDigest': trajectory['inputDigest'],
+            'signature': observation['category'], 'source': 'comparison' if semantic else 'runtime' if runtime else node['toolSource'], 'tool': tool_name,
+            'operation': tool_name.split('____')[-1].split('.')[-1],
+            'environment': environment, 'errorContext': _hash(observation['comparison']) if semantic else error_context,
+            'recovered': _recovered(trajectory, node, calls[0]) if len(calls) == 1 and not semantic and not runtime else None,
+            'taskResult': _task_result(trajectory),
             'severity': 1, 'severityKnown': False, 'evidenceQuality': 1,
-            'text': 'Observed execution failure in ' + node['toolName'],
+            'text': _event_text(trajectory),
+            'sourceWarnings': [source_warning] if source_warning else [],
             'evidenceRefs': copy.deepcopy(refs), 'rootCause': None, 'moduleId': None,
+            'sourcePointers': [{**ref, 'sourcePointer': by_id[ref['nodeId']].get(
+                'errorSourcePointer' if ref['field'] == 'error' else 'sourcePointer')}
+                               for ref in refs],
         }
         # Quotations/summary choice does not change the identity of the failure.
         if event_id not in seen:
             seen[event_id] = event
         else:
             seen[event_id]['evidenceRefs'] = sorted({ _wire(r): r for r in seen[event_id]['evidenceRefs'] + refs }.values(), key=_wire)
+            seen[event_id]['sourcePointers'] = sorted({_wire(r): r for r in seen[event_id]['sourcePointers'] + event['sourcePointers']}.values(), key=_wire)
     result['events'] = list(seen.values())
     return result
 
@@ -246,13 +284,14 @@ def build_report(items, environment=None):
                 continue
             previous = events.get(event_id)
             if previous:
-                a, b = ({k: v for k, v in e.items() if k != 'evidenceRefs'} for e in (previous, event))
+                a, b = ({k: v for k, v in e.items() if k not in ('evidenceRefs', 'sourcePointers')} for e in (previous, event))
                 if a != b:
                     events.pop(event_id)
                     conflicted.add(event_id)
                     errors.append({'itemIndex': index, 'code': 'conflicting_event_identity', 'eventId': event_id})
                     continue
                 previous['evidenceRefs'] = sorted({_wire(r): r for r in previous['evidenceRefs'] + event['evidenceRefs']}.values(), key=_wire)
+                previous['sourcePointers'] = sorted({_wire(r): r for r in previous['sourcePointers'] + event['sourcePointers']}.values(), key=_wire)
             else:
                 events[event_id] = event
     rows = list(events.values())
@@ -264,4 +303,13 @@ def build_report(items, environment=None):
         group['knownRecoveryRate'] = sum(e['recovered'] is True for e in known) / len(known) if known else None
         group['severityKnown'] = False
         group['moduleId'] = None
-    return {'schemaVersion': 1, 'summary': {'inputItems': len(items), 'rawAcceptedEvents': raw_events, 'uniqueEvents': len(rows), 'duplicateAcceptedEvents': sum(n - 1 for k, n in occurrences.items() if k not in conflicted), 'conflictingAcceptedEvents': sum(n for k, n in occurrences.items() if k in conflicted), 'conflictingEventIdentities': len(conflicted), 'executionTasks': len({(e['runId'], e['caseId'], e['threadId']) for e in rows}), 'distinctBusinessCaseIds': len({e['caseId'] for e in rows}), 'patterns': len(groups), 'skipped': len(skipped), 'errors': len(errors)}, 'events': rows, 'groups': groups, 'skipped': skipped, 'errors': errors, 'auditIndex': audit_index, 'rootCause': None, 'moduleId': None, 'algorithmSha256': hashlib.sha256(Path(__file__).with_name('grouping.py').read_bytes()).hexdigest(), 'limitations': ['Only accepted five-dimension execution observations are counted; old results are legacy_unreviewed.', 'Task result is the recorded evaluation outcome, not proof of causal impact.', 'Severity=1 is an explicitly unknown baseline placeholder, not measured severity.', 'Missing environment is conservatively isolated, not inferred to be the same environment.', 'Recovery is unknown without adequate matching later success or complete trace; historical recoveryRate uses all events, knownRecoveryRate excludes unknowns.', 'Error context is a hash of the failure envelope; raw error text and diagnostic summaries are not grouping truth.', 'Representative text uses bounded tool/failure facts, not an independently verified semantic representativeness score.']}
+        # External trace IDs may be reused. Preserve the exact selected event
+        # and execution identity while retaining the frozen algorithm's IDs.
+        selected = {'typical': members[medoid(members)],
+                    'debug': max(members, key=lambda e:(e.get('evidenceQuality',0),e['severity'],e['eventId'])),
+                    'worst': max(members, key=lambda e:(e['severity'],e['eventId']))}
+        fields = ('eventId','trajectoryId','inputDigest','runId','caseId','threadId',
+                  'toolCallId','nodeId','traceId','evidenceRefs','sourcePointers')
+        group['representatives'] = {name:{k:copy.deepcopy(e[k]) for k in fields}
+                                    for name,e in selected.items()}
+    return {'schemaVersion': 1, 'summary': {'inputItems': len(items), 'rawAcceptedEvents': raw_events, 'uniqueEvents': len(rows), 'duplicateAcceptedEvents': sum(n - 1 for k, n in occurrences.items() if k not in conflicted), 'conflictingAcceptedEvents': sum(n for k, n in occurrences.items() if k in conflicted), 'conflictingEventIdentities': len(conflicted), 'executionTasks': len({(e['runId'], e['caseId'], e['threadId']) for e in rows}), 'distinctBusinessCaseIds': len({e['caseId'] for e in rows}), 'patterns': len(groups), 'skipped': len(skipped), 'errors': len(errors)}, 'events': rows, 'groups': groups, 'skipped': skipped, 'errors': errors, 'auditIndex': audit_index, 'rootCause': None, 'moduleId': None, 'algorithmSha256': hashlib.sha256(Path(__file__).with_name('grouping.py').read_bytes()).hexdigest(), 'limitations': ['Only accepted five-dimension observations are counted; old results are legacy_unreviewed. Event units include distinct execution/comparison categories.', 'Task result is the recorded evaluation outcome, not proof of causal impact.', 'Severity=1 is an explicitly unknown baseline placeholder, not measured severity.', 'Missing environment is conservatively isolated, not inferred to be the same environment.', 'Recovery is unknown without adequate matching later success or complete trace; historical recoveryRate uses all events, knownRecoveryRate excludes unknowns.', 'Error context is a hash of the failure envelope; raw error text and diagnostic summaries are not grouping truth.', 'Representative text uses bounded tool/failure facts, not an independently verified semantic representativeness score.']}

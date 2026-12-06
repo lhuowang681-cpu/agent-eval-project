@@ -7,6 +7,8 @@ import { AgentEvalRunService } from '@/server/services/agentEvalRun';
 import { cleanupDB, serverDB, setupEvalChain, userId } from './_setup';
 
 vi.mock('@/server/modules/ModelRuntime', () => ({ initModelRuntimeFromDB: vi.fn() }));
+vi.mock('@/server/services/aiAgent', () => ({ AiAgentService: vi.fn() }));
+vi.mock('@/server/services/agent', () => ({ AgentService: vi.fn() }));
 vi.mock('@/server/services/agentRuntime/AgentRuntimeService', () => ({
   AgentRuntimeService: vi.fn().mockImplementation(() => ({ interruptOperation: vi.fn() })),
 }));
@@ -77,6 +79,28 @@ async function chainFor(
 }
 
 describe('Judge result provenance and late callback protection', () => {
+  it('retains the valid rubric sample when K=2 has a low score and a grader error', async () => {
+    generate
+      .mockResolvedValueOnce({ score: 0.4, reason: 'Partially correct synthetic answer' })
+      .mockRejectedValueOnce(new Error('controlled Judge failure'));
+    const chain = await chainFor(2);
+    await new AgentEvalRunModel(serverDB, userId).update(chain.run.id, { config: { k: 2 } });
+    await chain.complete(0);
+    await chain.complete(1);
+    const topic = await chain.read();
+    expect(topic?.status).toBe('error');
+    expect(topic?.score).toBe(0.4);
+    expect(topic?.evalResult?.rubricScores).toEqual([
+      { rubricId: 'eval-mode-llm-rubric', score: 0.4 },
+    ]);
+    const metrics = await chain.service.evaluateAndFinalizeRun({
+      run: { id: chain.run.id, config: { k: 2 } },
+      runTopics: [topic!],
+    });
+    expect(metrics.errorCases).toBe(1);
+    expect(metrics.averageScore).toBe(0);
+    expect(metrics.rubricScores).toEqual({ 'eval-mode-llm-rubric': 0.4 });
+  });
   for (const threaded of [false, true]) {
     for (const outcome of ['empty-reason', 'binary-half', 'timeout', 'parse'] as const) {
       it(`${threaded ? 'thread' : 'topic'} classifies ${outcome} as scoring error`, async () => {

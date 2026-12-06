@@ -282,6 +282,7 @@ export class AgentEvalRunService {
         agentId: run.targetAgentId ?? undefined,
         appContext: { topicId },
         autoStart: true,
+        evalConfigSnapshot: run.config?.agentSnapshot,
         hooks: [
           {
             handler: async (event) => {
@@ -436,6 +437,7 @@ export class AgentEvalRunService {
         agentId: run.targetAgentId ?? undefined,
         appContext: { threadId, topicId },
         autoStart: true,
+        evalConfigSnapshot: run.config?.agentSnapshot,
         hooks: [
           {
             handler: async (event) => {
@@ -606,9 +608,9 @@ export class AgentEvalRunService {
     if (!totalCases) return { allRunDone: false, allThreadsDone: true };
 
     const allTopics = await this.runTopicModel.findByRunId(runId);
-    const completedCount = allTopics.filter(
-      (t) => (t.evalResult && 'completionReason' in t.evalResult) || t.status === 'timeout',
-    ).length;
+    // Runtime completion may be persisted while another Case is still awaiting
+    // its Judge. Only durable terminal scoring states allow Run finalization.
+    const completedCount = allTopics.filter((t) => terminal.includes(t.status ?? '')).length;
 
     // Update run metrics
     const passedCases = allTopics.filter((t) => t.status === 'passed').length;
@@ -910,6 +912,25 @@ export class AgentEvalRunService {
     const scores = threadResults.filter((t) => t.score != null).map((t) => t.score!);
     const bestScore = scores.length > 0 ? Math.max(...scores) : 0;
 
+    // Per-rubric statistics are means of the valid scored executions, not the
+    // best-of-K representative Case score. Error/external samples contribute no
+    // rubric score; their status and cost remain present in threads[].
+    const rubricTotals = new Map<string, { count: number; sum: number }>();
+    for (const thread of threadResults) {
+      if (thread.error || ['error', 'timeout', 'external'].includes(thread.status ?? '')) continue;
+      for (const rubric of thread.rubricScores ?? []) {
+        if (!Number.isFinite(rubric.score)) continue;
+        const total = rubricTotals.get(rubric.rubricId) ?? { count: 0, sum: 0 };
+        total.count++;
+        total.sum += rubric.score;
+        rubricTotals.set(rubric.rubricId, total);
+      }
+    }
+    const rubricScores = [...rubricTotals].map(([rubricId, total]) => ({
+      rubricId,
+      score: total.sum / total.count,
+    }));
+
     // Aggregate metrics as totals across K threads
     let totalCost = 0;
     let totalDuration = 0;
@@ -946,6 +967,7 @@ export class AgentEvalRunService {
         llmCalls: totalLlmCalls ? Math.round((totalLlmCalls / k) * 10) / 10 : undefined,
         passAllK: allPassed,
         passAtK: anyPassed,
+        rubricScores,
         steps: totalSteps ? Math.round((totalSteps / k) * 10) / 10 : undefined,
         threads: threadResults,
         tokens: totalTokens ? totalTokens / k : undefined,
@@ -1115,11 +1137,8 @@ export class AgentEvalRunService {
 
     // Aggregate real-time metrics from all RunTopics
     const allTopics = await this.runTopicModel.findByRunId(runId);
-    const completedCount = allTopics.filter(
-      (t) =>
-        (t.evalResult && 'completionReason' in t.evalResult) ||
-        t.status === 'timeout' ||
-        t.status === 'external',
+    const completedCount = allTopics.filter((t) =>
+      ['passed', 'failed', 'error', 'timeout', 'external'].includes(t.status ?? ''),
     ).length;
     const passedCases = allTopics.filter((t) => t.status === 'passed').length;
     const failedCases = allTopics.filter((t) => t.status === 'failed').length;
@@ -1281,14 +1300,23 @@ export class AgentEvalRunService {
         totalScore += runTopic.score;
       }
 
-      // Accumulate per-rubric scores from existing evalResult (exclude error/timeout/external cases)
-      if (
-        runTopic.status !== 'error' &&
-        runTopic.status !== 'timeout' &&
-        runTopic.status !== 'external' &&
-        existingResult?.rubricScores
-      ) {
-        for (const rs of existingResult.rubricScores) {
+      // A K-sample Case can be error because one Judge failed while another
+      // produced a valid low score. Preserve those valid samples independently
+      // from the representative Case status; never synthesize error scores.
+      const rubricSamples =
+        k > 1 && existingResult?.threads?.length
+          ? existingResult.threads
+              .filter(
+                (thread) =>
+                  !thread.error && !['error', 'timeout', 'external'].includes(thread.status ?? ''),
+              )
+              .flatMap((thread) => thread.rubricScores ?? [])
+          : !['error', 'timeout', 'external'].includes(runTopic.status ?? '')
+            ? existingResult?.rubricScores
+            : undefined;
+      if (rubricSamples) {
+        for (const rs of rubricSamples) {
+          if (!Number.isFinite(rs.score)) continue;
           if (!rubricScoreAcc[rs.rubricId]) {
             rubricScoreAcc[rs.rubricId] = { count: 0, sum: 0 };
           }
@@ -1623,7 +1651,9 @@ export class AgentEvalRunService {
       avatar: agentConfig.avatar,
       chatConfig: agentConfig.chatConfig as unknown as Record<string, unknown>,
       description: null,
-      fewShots: agentConfig.fewShots,
+      // Preserve “no demonstrations” across JSON persistence; undefined would
+      // disappear and permit subsequently edited live fewShots to leak in.
+      fewShots: agentConfig.fewShots ?? [],
       model: agentConfig.model,
       params: agentConfig.params as Record<string, unknown>,
       plugins: agentConfig.plugins,

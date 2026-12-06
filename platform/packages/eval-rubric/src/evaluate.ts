@@ -81,6 +81,14 @@ export const evaluate = async (
   if (!rubrics.some(({ weight }) => weight > 0)) {
     throw new Error('Invalid rubric weights: at least one weight must be positive');
   }
+  if (
+    rubrics.some(
+      ({ threshold }) =>
+        threshold !== undefined && (!Number.isFinite(threshold) || threshold < 0 || threshold > 1),
+    )
+  ) {
+    throw new Error('Invalid rubric threshold: expected a finite number between 0 and 1');
+  }
 
   const rubricResults: RubricResult[] = [];
   let totalWeight = 0;

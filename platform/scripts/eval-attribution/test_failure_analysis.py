@@ -132,11 +132,34 @@ class FailureAnalysisTests(unittest.TestCase):
         t, d = fixture(); t['nodes'][1]['content'] = '{"success":true,"history":{"success":false,"message":"service unavailable"}}'
         self.assertFalse(to_events(t, d)['events'])
 
-    def test_missing_or_ambiguous_call_is_not_event(self):
+    def test_missing_request_has_local_event_but_ambiguous_call_is_rejected(self):
         t, d = fixture(); t['nodes'].pop(0)
-        self.assertFalse(to_events(t, d)['events'])
+        local = to_events(t, d)['events']
+        self.assertEqual(len(local), 1)
+        self.assertIsNone(local[0]['recovered'])
+        self.assertIn('request_record_unavailable_local_only', local[0]['sourceWarnings'])
         t, d = fixture(); extra = copy.deepcopy(t['nodes'][0]); extra['id'] = 'call2'; t['nodes'].append(extra)
         self.assertFalse(to_events(t, d)['events'])
+
+    def test_runtime_original_error_reaches_report_without_tool_ownership(self):
+        t, d = fixture()
+        t['nodes'][1].update(role='error', toolCallId=None, toolName=None,
+                             toolSource='unknown', error={'message':'invalid provider payload'})
+        o = d['observations'][0]
+        o['evidenceRefs'] = [{'nodeId':'result','field':'error','quote':'invalid provider payload'}]
+        d['audit']['reviews'][0]['observations'] = copy.deepcopy(d['observations'])
+        r = build_report([{'trajectory':t, 'diagnostic':d}])
+        self.assertEqual(r['summary']['uniqueEvents'], 1)
+        self.assertEqual(r['events'][0]['source'], 'runtime')
+        self.assertIsNone(r['events'][0]['moduleId'])
+
+    def test_representative_text_uses_original_trace_context(self):
+        t, d = fixture()
+        event = to_events(t, d)['events'][0]
+        self.assertIn('service unavailable', event['text'])
+        self.assertIn('"id":1', event['text'])
+        self.assertEqual(event['trajectoryId'], t['trajectoryId'])
+        self.assertEqual(event['inputDigest'], t['inputDigest'])
 
     def test_cross_scope_node_rejected(self):
         t, d = fixture(); t['nodes'][1]['scope'] = {'caseId': 'foreign'}
@@ -193,6 +216,29 @@ class FailureAnalysisTests(unittest.TestCase):
         self.assertEqual(report['summary']['duplicateAcceptedEvents'], 1)
         self.assertEqual(len(report['auditIndex']), 2)
 
+    def test_json_formatting_variants_of_same_result_are_one_event(self):
+        import adapter
+        from test_selected_five_dimensions import fixture as full_fixture
+        t = full_fixture()
+        duplicate = copy.deepcopy(t['nodes'][-1])
+        duplicate.update(id='result-copy', sequence=2,
+                         content='{ "message": "service unavailable", "success": false }',
+                         sourcePointer='messages/result-copy')
+        t['nodes'].append(duplicate)
+        d = adapter.analyze_reviewed(t, engine='five_dimensions')
+        self.assertEqual(len(d['observations']), 2)
+        r = to_events(t, d)
+        self.assertEqual(len(r['events']), 1)
+        self.assertEqual({ref['nodeId'] for ref in r['events'][0]['evidenceRefs']}, {'result','result-copy'})
+        self.assertEqual(len(r['events'][0]['sourcePointers']), 2)
+
+    def test_formatting_only_duplicate_success_still_proves_recovery(self):
+        t, d = fixture()
+        t['nodes'] += [node('retry','call',2,'c2',arguments='{"id":1}'),
+                       node('ok','tool',3,'c2',content='{"success":true,"data":{"v":1}}'),
+                       node('ok-copy','tool',4,'c2',content='{ "data": {"v": 1}, "success": true }')]
+        self.assertTrue(to_events(t,d)['events'][0]['recovered'])
+
     def test_missing_environment_is_conservatively_isolated(self):
         a, ad = fixture('r1'); b, bd = fixture('r2')
         report = build_report([{'trajectory': a, 'diagnostic': ad}, {'trajectory': b, 'diagnostic': bd}])
@@ -201,6 +247,19 @@ class FailureAnalysisTests(unittest.TestCase):
         self.assertEqual(report['summary']['patterns'], 1)
         self.assertEqual(report['summary']['executionTasks'], 2)
         self.assertEqual(report['summary']['distinctBusinessCaseIds'], 1)
+
+    def test_reused_external_trace_id_keeps_exact_representative_identity(self):
+        a, ad = fixture('r1');b, bd = fixture('r2')
+        a['nodes'][1]['traceId'] = b['nodes'][1]['traceId'] = 'shared-external-trace'
+        report = build_report([{'trajectory':a,'diagnostic':ad},{'trajectory':b,'diagnostic':bd}], 'local')
+        group = report['groups'][0]
+        self.assertEqual(group['uniqueEvents'], 2)
+        events = {e['eventId']:e for e in report['events']}
+        for name in ('typical','debug','worst'):
+            ref = group['representatives'][name]
+            self.assertEqual(ref['traceId'], 'shared-external-trace')
+            self.assertEqual(ref['inputDigest'], events[ref['eventId']]['inputDigest'])
+            self.assertEqual(ref['runId'], events[ref['eventId']]['runId'])
 
     def test_unknown_recovery_not_counted_as_known_failure(self):
         t, d = fixture()

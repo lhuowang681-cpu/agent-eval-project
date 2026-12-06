@@ -8,6 +8,14 @@ export const matchNumeric = (
   config: RubricConfig,
 ): MatchResult => {
   const cfg = config as { tolerance?: number; value: number };
+  const tolerance = cfg.tolerance ?? 0.01;
+  const expectedNum = expected !== undefined ? Number.parseFloat(expected) : cfg.value;
+  if (!Number.isFinite(expectedNum)) {
+    throw new Error('Invalid numeric rubric: a finite expected value is required');
+  }
+  if (!Number.isFinite(tolerance) || tolerance < 0) {
+    throw new Error('Invalid numeric rubric: tolerance must be finite and non-negative');
+  }
   // Extract one complete number; deleting letters would turn "1e3" into "13"
   // and concatenate unrelated values such as "1 and 3".
   const numbers = actual.match(
@@ -17,8 +25,6 @@ export const matchNumeric = (
   if (!Number.isFinite(actualNum)) {
     return { passed: false, reason: `Could not parse number from "${actual}"`, score: 0 };
   }
-  const tolerance = cfg.tolerance ?? 0.01;
-  const expectedNum = expected !== undefined ? Number.parseFloat(expected) : cfg.value;
   const passed = Math.abs(actualNum - expectedNum) <= tolerance;
   return { passed, score: passed ? 1 : 0 };
 };

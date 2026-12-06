@@ -9,7 +9,8 @@ SUITES = [
     ('experiments/postgres-acceptance', ['test_quality.py']),
     ('experiments/model-smoke', ['test_results.py']),
     ('platform/scripts/eval-attribution', ['-m', 'unittest', 'test_adapter', 'test_evidence_review',
-                                        'test_selected_five_dimensions', 'test_review_five_dimensions', 'test_failure_analysis']),
+                                        'test_selected_five_dimensions', 'test_review_five_dimensions', 'test_failure_analysis',
+                                        'test_semantic_review', 'test_unified_pipeline']),
     ('datasets/diagnostic_eval_v1', ['scripts/test_dataset.py']),
 ]
 

@@ -165,7 +165,7 @@ def analyze_reviewed_legacy(payload):
     return result
 
 
-def analyze_reviewed(payload, engine='legacy'):
+def analyze_reviewed(payload, engine='five_dimensions', include_comparisons=True):
     """The confirmed observation list is the only downstream business result."""
     if engine == 'legacy':
         return analyze_reviewed_legacy(payload)
@@ -173,14 +173,23 @@ def analyze_reviewed(payload, engine='legacy'):
     from review_five_dimensions import review_observations
     result = analyze(payload)
     reviewed = review_observations(payload, result['observations'])
+    if include_comparisons:
+        from comparison_rules import generate
+        from semantic_review import review_semantic
+        comparison = review_semantic(payload, generate(payload))
+        offset = len(reviewed['reviews'])
+        for i, item in enumerate(comparison['reviews']):
+            item['candidateIndex'] = offset + i
+        reviewed['reviews'].extend(comparison['reviews'])
+        reviewed['observations'].extend(comparison['observations'])
     result['observations'] = reviewed['observations']
     result['audit'] = {'reviewVersion': 2, 'engine': 'five_dimensions', 'reviews': reviewed['reviews']}
     count = len(result['observations'])
     result['diagnosis'] = {
         'status': 'needs_review' if count else 'unknown',
-        'category': 'observed_execution_failure' if count else None,
+        'category': result['observations'][0]['category'] if count and len({o['category'] for o in result['observations']}) == 1 else None,
         'moduleId': None, 'claimLevel': 'observation',
-        'summary': 'Audited local execution failures; causal owner unknown.' if count else 'No supported local execution failure.',
+        'summary': 'Audited local anomalies; causal evidence recorded separately.' if count else 'No supported local anomaly.',
         'evidenceRefs': [ref for obs in result['observations'] for ref in obs['evidenceRefs']],
         'reasonCodes': ['causal_owner_unconfirmed'] if count else ['no_supported_failure_signal'],
     }
@@ -213,7 +222,7 @@ def main():
         data = sys.stdin.buffer.read(MAX_BYTES + 1)
         require(len(data) <= MAX_BYTES, 'Input exceeds 1 MiB')
         payload = json.loads(data.decode('utf-8'), parse_constant=lambda _: (_ for _ in ()).throw(ContractError('Nonfinite JSON number')))
-        result = analyze_reviewed(payload, os.environ.get('EVAL_ATTRIBUTION_REVIEW_ENGINE', 'legacy'))
+        result = analyze_reviewed(payload, os.environ.get('EVAL_ATTRIBUTION_REVIEW_ENGINE', 'five_dimensions'))
         exit_code = 0
     except (ContractError, ValueError, TypeError, KeyError, RecursionError):
         result = failed_result(payload, 'invalid_input', 'Input failed version, size, shape or value validation')

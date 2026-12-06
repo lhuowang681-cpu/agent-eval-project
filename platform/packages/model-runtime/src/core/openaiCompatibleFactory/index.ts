@@ -684,6 +684,14 @@ export const createOpenAICompatibleRuntime = <T extends Record<string, any> = an
     }
 
     async generateObject(payload: GenerateObjectPayload, options?: GenerateObjectOptions) {
+      if (
+        options?.maxOutputTokens !== undefined &&
+        (!Number.isInteger(options.maxOutputTokens) ||
+          options.maxOutputTokens < 1 ||
+          options.maxOutputTokens > 100000)
+      ) {
+        throw new Error('maxOutputTokens must be an integer between 1 and 100000');
+      }
       try {
         const { messages, schema, model, responseApi, tools } = payload;
 
@@ -733,8 +741,15 @@ export const createOpenAICompatibleRuntime = <T extends Record<string, any> = an
               tools: [tool],
               user: options?.user,
               ...generateObjectConfig.toolsCallingExtraParams,
+              ...(options?.maxOutputTokens === undefined
+                ? {}
+                : { max_tokens: options.maxOutputTokens }),
             } as any,
-            { headers: options?.headers, signal: options?.signal },
+            {
+              headers: options?.headers,
+              signal: options?.signal,
+              ...(options?.disableRetries ? { maxRetries: 0 } : {}),
+            },
           );
 
           if (res.usage) {
@@ -800,9 +815,16 @@ export const createOpenAICompatibleRuntime = <T extends Record<string, any> = an
               input: messages,
               model,
               text: { format: { strict: true, type: 'json_schema', ...processedSchema } },
+              ...(options?.maxOutputTokens === undefined
+                ? {}
+                : { max_output_tokens: options.maxOutputTokens }),
               user: options?.user,
             },
-            { headers: options?.headers, signal: options?.signal },
+            {
+              headers: options?.headers,
+              signal: options?.signal,
+              ...(options?.disableRetries ? { maxRetries: 0 } : {}),
+            },
           );
 
           if (res.usage) {
@@ -839,9 +861,16 @@ export const createOpenAICompatibleRuntime = <T extends Record<string, any> = an
             messages,
             model,
             response_format: { json_schema: processedSchema, type: 'json_schema' },
+            ...(options?.maxOutputTokens === undefined
+              ? {}
+              : { max_tokens: options.maxOutputTokens }),
             user: options?.user,
           },
-          { headers: options?.headers, signal: options?.signal },
+          {
+            headers: options?.headers,
+            signal: options?.signal,
+            ...(options?.disableRetries ? { maxRetries: 0 } : {}),
+          },
         );
         if (res.usage) {
           await options?.onUsage?.(convertOpenAIUsage(res.usage, usagePayload));
@@ -1239,10 +1268,17 @@ export const createOpenAICompatibleRuntime = <T extends Record<string, any> = an
             input,
             model,
             tool_choice: 'required',
+            ...(options?.maxOutputTokens === undefined
+              ? {}
+              : { max_output_tokens: options.maxOutputTokens }),
             tools: tools!.map((tool) => this.convertChatCompletionToolToResponseTool(tool)),
             user: options?.user,
           },
-          { headers: options?.headers, signal: options?.signal },
+          {
+            headers: options?.headers,
+            signal: options?.signal,
+            ...(options?.disableRetries ? { maxRetries: 0 } : {}),
+          },
         );
 
         if (res.usage) {
@@ -1279,10 +1315,17 @@ export const createOpenAICompatibleRuntime = <T extends Record<string, any> = an
           messages: msgs,
           model,
           tool_choice: 'required',
+          ...(options?.maxOutputTokens === undefined
+            ? {}
+            : { max_tokens: options.maxOutputTokens }),
           tools,
           user: options?.user,
         },
-        { headers: options?.headers, signal: options?.signal },
+        {
+          headers: options?.headers,
+          signal: options?.signal,
+          ...(options?.disableRetries ? { maxRetries: 0 } : {}),
+        },
       );
 
       if (res.usage) {

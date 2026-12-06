@@ -84,11 +84,7 @@ export const match = async (
     }
 
     default: {
-      return {
-        passed: false,
-        reason: `Unsupported rubric type: ${type}`,
-        score: 0,
-      };
+      throw new Error(`Unsupported rubric type: ${type}`);
     }
   }
 };

@@ -4,6 +4,13 @@ import { describe, expect, it } from 'vitest';
 import { evaluate } from '../src';
 import { matchNumeric } from '../src/matchers/numeric';
 import { matchRegex } from '../src/matchers/regex';
+import { matchContains } from '../src/matchers/contains';
+import { matchEquals } from '../src/matchers/equals';
+import { matchStartsWith } from '../src/matchers/startsWith';
+import { matchEndsWith } from '../src/matchers/endsWith';
+import { matchLevenshtein } from '../src/matchers/levenshtein';
+import { matchAnyOf } from '../src/matchers/anyOf';
+import { matchJsonSchema } from '../src/matchers/jsonSchema';
 
 const rubric: EvalBenchmarkRubric = {
   config: { value: '' },
@@ -14,6 +21,82 @@ const rubric: EvalBenchmarkRubric = {
 };
 
 describe('scoring input boundaries', () => {
+  it.each([[], ['answer', 1], 'answer', null].map((values) => ({ values })))(
+    'rejects invalid any-of candidates $values',
+    ({ values }) => {
+      expect(() => matchAnyOf('answer', { values } as any)).toThrow(/any-of.*non-empty.*strings/i);
+    },
+  );
+  it('reports missing schema configuration before judging malformed output', () => {
+    expect(() => matchJsonSchema('not JSON', {} as any)).toThrow();
+    expect(matchJsonSchema('not JSON', { schema: {} }).score).toBe(0);
+  });
+  it('reports an unsupported rubric as a grader configuration error', async () => {
+    await expect(
+      evaluate({
+        actual: 'answer',
+        rubrics: [{ ...rubric, type: 'javascript' }],
+        testCase: { input: 'question', expected: 'answer' },
+      }),
+    ).rejects.toThrow(/Unsupported rubric type/i);
+  });
+  it('rejects invalid per-rubric threshold before invoking a Judge', async () => {
+    const generateObject = () => {
+      throw new Error('Judge must not be invoked');
+    };
+    await expect(
+      evaluate(
+        {
+          actual: 'answer',
+          rubrics: [
+            { ...rubric, type: 'llm-rubric', threshold: Infinity, config: { model: 'mock' } },
+          ],
+          testCase: { input: 'question' },
+        },
+        { matchContext: { generateObject } },
+      ),
+    ).rejects.toThrow(/rubric threshold/i);
+  });
+  it('rejects missing Levenshtein reference while retaining an explicit empty answer', () => {
+    expect(() => matchLevenshtein('', undefined, { threshold: 0.8, value: '' })).toThrow(
+      /expected.*required/i,
+    );
+    expect(matchLevenshtein('', '', { threshold: 0.8, value: '' }).score).toBe(1);
+    expect(matchLevenshtein('abc', 'xyz', { threshold: 0.8, value: 'xyz' }).score).toBe(0);
+  });
+  it.each([Number.POSITIVE_INFINITY, Number.NaN, -1, 1.1])(
+    'rejects invalid similarity threshold %s',
+    (threshold) => {
+      expect(() => matchLevenshtein('answer', 'answer', { threshold, value: 'answer' })).toThrow(
+        /threshold/i,
+      );
+    },
+  );
+  it.each([matchContains, matchEquals, matchStartsWith, matchEndsWith])(
+    'rejects a missing expected answer instead of granting a vacuous match',
+    (matcher) => {
+      expect(() => matcher('arbitrary wrong answer', undefined)).toThrow(/expected.*required/i);
+      expect(matcher('wrong', 'right').score).toBe(0);
+    },
+  );
+  it('retains explicitly configured empty expected strings', () => {
+    expect(matchContains('answer', '').score).toBe(1);
+    expect(matchEquals('', '').score).toBe(1);
+  });
+  it.each([Number.POSITIVE_INFINITY, Number.NaN, -1])(
+    'rejects numeric tolerance %s',
+    (tolerance) => {
+      expect(() => matchNumeric('999', '1', { value: 1, tolerance })).toThrow(/tolerance/i);
+    },
+  );
+  it('requires a finite numeric target before judging an answer', () => {
+    expect(() => matchNumeric('123', undefined, {} as { value: number })).toThrow(
+      /expected value/i,
+    );
+    expect(() => matchNumeric('not a number', 'unknown', { value: 1 })).toThrow(/expected value/i);
+    expect(matchNumeric('123', undefined, { value: 123 }).score).toBe(1);
+    expect(matchNumeric('not a number', '123', { value: 123 }).score).toBe(0);
+  });
   it.each(['[]', '[42]', '[null]', '["ok", {}]'])(
     'rejects invalid expected candidates %s',
     async (expected: string) => {

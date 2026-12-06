@@ -135,7 +135,9 @@ export class AgentEvalRunOrchestrator {
     });
 
     log('Triggering paginate-test-cases for run %s', runId);
-    void this.paginateTestCases({ runId, userId });
+    void this.paginateTestCases({ runId, userId }).catch((error) =>
+      this.recordSchedulingFailure(runId, userId, error),
+    );
 
     return {
       ...result,
@@ -227,7 +229,9 @@ export class AgentEvalRunOrchestrator {
 
     if (nextCursor) {
       log('Scheduling next page with cursor %s', nextCursor);
-      void this.paginateTestCases({ cursor: nextCursor, runId, userId });
+      void this.paginateTestCases({ cursor: nextCursor, runId, userId }).catch((error) =>
+        this.recordSchedulingFailure(runId, userId, error),
+      );
     } else {
       log('Last page, pagination complete');
     }
@@ -264,9 +268,66 @@ export class AgentEvalRunOrchestrator {
     const k = run.config?.k ?? 1;
     log('Executing: runId=%s testCaseId=%s k=%d', runId, testCaseId, k);
 
-    await this.runAgentTrajectory({ runId, testCaseId, userId });
+    try {
+      const result = await this.runAgentTrajectory({ runId, testCaseId, userId });
+      if ('error' in result) {
+        return await this.recordCaseStartupFailure(runId, testCaseId, userId, result.error);
+      }
+      return { ...result, k, testCaseId };
+    } catch (error) {
+      return await this.recordCaseStartupFailure(runId, testCaseId, userId, error);
+    }
+  }
 
-    return { k, success: true, testCaseId };
+  /** A single preparation failure must not abort the other Cases in its page. */
+  private async recordCaseStartupFailure(
+    runId: string,
+    testCaseId: string,
+    userId: string,
+    error: unknown,
+  ) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(`[eval-case-startup] run=${runId} case=${testCaseId}:`, error);
+    const service = new AgentEvalRunService(this.db, userId);
+    const { allDone } = await service.recordTrajectoryCompletion({
+      runId,
+      testCaseId,
+      status: 'error',
+      telemetry: { completionReason: 'error', errorMessage: message },
+    });
+    if (allDone) await this.finalizeRun({ runId, userId });
+    return { success: false as const, error: message, testCaseId };
+  }
+
+  /** Observe detached pagination failures and finish pending work explicitly. */
+  private async recordSchedulingFailure(runId: string, userId: string, error: unknown) {
+    console.error(`[eval-pagination] run=${runId}:`, error);
+    try {
+      const run = await new AgentEvalRunModel(this.db, userId).findById(runId);
+      if (!run || run.status !== 'running') return;
+      const model = new AgentEvalRunTopicModel(this.db, userId);
+      for (const topic of await model.findByRunId(runId)) {
+        if (topic.status !== 'pending' && topic.status !== 'running') continue;
+        await model.updateIfUnfinished(runId, topic.topicId, {
+          evalResult: {
+            ...topic.evalResult,
+            completionReason: 'error',
+            error: 'Evaluation pagination failed',
+            rubricScores: [],
+          },
+          passed: false,
+          score: 0,
+          status: 'error',
+        });
+      }
+      await this.finalizeRun({ runId, userId });
+    } catch (persistenceError) {
+      // If PostgreSQL itself is unavailable, do not claim durable finalization.
+      console.error(
+        `[eval-pagination] failed to persist error for run=${runId}:`,
+        persistenceError,
+      );
+    }
   }
 
   async runAgentTrajectory(payload: RunAgentTrajectoryPayload) {
@@ -332,7 +393,9 @@ export class AgentEvalRunOrchestrator {
 
       if (allDone) {
         log('All test cases done after exec error, triggering finalize: runId=%s', runId);
-        void this.finalizeRun({ runId, userId });
+        void this.finalizeRun({ runId, userId }).catch((error) =>
+          this.recordSchedulingFailure(runId, userId, error),
+        );
       }
 
       return { error: result.error, success: false, testCaseId };
@@ -405,7 +468,9 @@ export class AgentEvalRunOrchestrator {
 
       if (allRunDone) {
         log('All test cases done after exec error, triggering finalize: runId=%s', runId);
-        void this.finalizeRun({ runId, userId });
+        void this.finalizeRun({ runId, userId }).catch((error) =>
+          this.recordSchedulingFailure(runId, userId, error),
+        );
       }
 
       return { error: result.error, success: false, testCaseId, threadId };
@@ -540,7 +605,9 @@ export class AgentEvalRunOrchestrator {
         '[on-trajectory-complete] All test cases done for run %s, triggering finalize',
         runId,
       );
-      void this.finalizeRun({ runId, userId });
+      void this.finalizeRun({ runId, userId }).catch((error) =>
+        this.recordSchedulingFailure(runId, userId, error),
+      );
     }
 
     return { success: true };
@@ -607,7 +674,9 @@ export class AgentEvalRunOrchestrator {
         '[on-thread-complete] All test cases done for run %s, triggering finalize',
         runId,
       );
-      void this.finalizeRun({ runId, userId });
+      void this.finalizeRun({ runId, userId }).catch((error) =>
+        this.recordSchedulingFailure(runId, userId, error),
+      );
     }
 
     return { allRunDone, allThreadsDone, success: true };

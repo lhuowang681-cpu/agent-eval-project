@@ -1,7 +1,7 @@
 import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
 import * as childProcess from 'node:child_process';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MAX_TRACE_BYTES } from '../contracts';
 import { getEngineRevision, runPython } from '../python';
@@ -19,7 +19,11 @@ const python =
   process.env.EVAL_ATTRIBUTION_PYTHON ??
   'C:/Users/1/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe';
 
+// Preserve the original v1 wire fixtures as explicit rollback compatibility
+// coverage. The maintained default is tested in fiveDimensions.integration.
+beforeEach(() => vi.stubEnv('EVAL_ATTRIBUTION_REVIEW_ENGINE', 'legacy'));
 afterEach(() => {
+  vi.unstubAllEnvs();
   vi.mocked(childProcess.spawn).mockClear();
 });
 

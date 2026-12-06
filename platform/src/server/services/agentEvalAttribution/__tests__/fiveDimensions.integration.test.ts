@@ -122,14 +122,14 @@ describe('real Python five-dimensional contract integration', () => {
     expect(input.evaluation.status).toBe('failed');
   });
 
-  it('keeps the unconfigured runtime on legacy after the failed promotion gate', async () => {
+  it('uses five-dimensional review in the unconfigured maintained runtime', async () => {
     vi.stubEnv('EVAL_ATTRIBUTION_REVIEW_ENGINE', undefined);
     const input = partialTrajectory();
     const output = await runPython(input, { executable });
     expect(output.jobExecution.status).toBe('completed');
-    expect(output.observations[0].category).toBe('external_transport');
-    expect(output.audit).toBeUndefined();
-    expect(output.review?.support.status).toBe('insufficient');
+    expect(output.observations[0].category).toBe('observed_execution_failure');
+    expect(output.audit?.engine).toBe('five_dimensions');
+    expect(output.review?.support.status).toBe('supported');
     expect(validateDiagnostic(output, input)).toEqual(output);
   }, 20000);
 

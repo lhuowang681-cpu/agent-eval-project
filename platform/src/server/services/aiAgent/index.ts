@@ -16,6 +16,7 @@ import type {
   ChatTopicBotContext,
   ExecAgentParams,
   ExecAgentResult,
+  EvalRunAgentSnapshot,
   ExecGroupAgentParams,
   ExecGroupAgentResult,
   ExecSubAgentTaskParams,
@@ -145,6 +146,8 @@ interface InternalExecAgentParams extends ExecAgentParams {
   discordContext?: any;
   /** Eval context for injecting environment prompts into system message */
   evalContext?: EvalContext;
+  /** Server-internal evaluated settings captured when the evaluation Run was created. */
+  evalConfigSnapshot?: EvalRunAgentSnapshot;
   /**
    * Files to attach to the user message. Either a pre-downloaded `buffer`
    * (bot platform attachments) or an external `url` (downloaded then uploaded).
@@ -292,6 +295,7 @@ export class AiAgentService {
       taskId,
       additionalPluginIds,
       evalContext,
+      evalConfigSnapshot,
       maxSteps,
       userInterventionConfig,
       completionWebhook,
@@ -317,10 +321,27 @@ export class AiAgentService {
     };
 
     // 1. Get agent configuration with default config merged (supports both id and slug)
-    const agentConfig = await this.agentService.getAgentConfig(identifier);
-    if (!agentConfig) {
+    const liveAgentConfig = await this.agentService.getAgentConfig(identifier);
+    if (!liveAgentConfig) {
       throw new Error(`Agent not found: ${identifier}`);
     }
+    // Keep ownership/id and un-snapshotted capabilities from the current owned
+    // agent. Evaluated model/prompt/settings come from the server-captured Run.
+    // Cloning prevents runtime builtin merging from mutating either source.
+    const frozenFields = new Set([
+      'model',
+      'provider',
+      'systemRole',
+      'params',
+      'plugins',
+      'chatConfig',
+      'fewShots',
+    ]);
+    const snapshot = evalConfigSnapshot ? structuredClone(evalConfigSnapshot) : undefined;
+    const overrides = snapshot
+      ? Object.fromEntries(Object.entries(snapshot).filter(([field]) => frozenFields.has(field)))
+      : {};
+    const agentConfig = { ...structuredClone(liveAgentConfig), ...overrides };
 
     // Use actual agent ID from config for subsequent operations
     const resolvedAgentId = agentConfig.id;

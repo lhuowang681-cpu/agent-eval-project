@@ -309,11 +309,11 @@ describe('evaluate - edge cases', () => {
     expect(result.passed).toBe(false);
   });
 
-  it('should handle undefined expected', async () => {
+  it('rejects undefined expected as invalid grading configuration', async () => {
     const testCase: EvalTestCaseContent = { input: '...' };
-    const result = await evaluate({ actual: 'anything', rubrics: [equalsRubric], testCase });
-    // empty string vs 'anything' → fails
-    expect(result.passed).toBe(false);
+    await expect(
+      evaluate({ actual: 'anything', rubrics: [equalsRubric], testCase }),
+    ).rejects.toThrow('expected answer is required');
   });
 
   it('should handle whitespace-only output with extractor', async () => {

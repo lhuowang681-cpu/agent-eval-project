@@ -151,6 +151,33 @@ class AgentEvalService {
     return lambdaClient.agentEval.getRunResults.query({ id });
   }
 
+  // Diagnostics have their own lifecycle; none of these methods starts an Agent
+  // run or updates the original evaluation score.
+  async requestDiagnosis(runId: string) {
+    return lambdaClient.agentEvalExternal.diagnosisRequest.mutate({ runId });
+  }
+
+  async listDiagnoses(runId: string) {
+    return lambdaClient.agentEvalExternal.diagnosisList.query({ runId });
+  }
+
+  async getDiagnosis(id: string) {
+    return lambdaClient.agentEvalExternal.diagnosisGet.query({ id });
+  }
+
+  async getDiagnosisTrace(id: string) {
+    return lambdaClient.agentEvalExternal.diagnosisTrace.query({ id });
+  }
+
+  async getDiagnosisReport(runId: string) {
+    // Do not invent a shared environment; missing context stays unknown.
+    return lambdaClient.agentEvalExternal.diagnosisReport.query({ runId });
+  }
+
+  async processDiagnosis(id: string) {
+    return lambdaClient.agentEvalExternal.diagnosisProcess.mutate({ id });
+  }
+
   async createRun(params: {
     config?: EvalRunInputConfig;
     datasetId: string;

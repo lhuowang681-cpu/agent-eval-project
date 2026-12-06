@@ -15,16 +15,25 @@ import {
   validateDiagnostic,
 } from './contracts';
 import type { Diagnostic, Trajectory } from './contracts';
-import { getEngineRevision, runPython } from './python';
+import { getEngineRevision, getReviewEngine, runPython } from './python';
 import type { PythonOptions } from './python';
 import { extractTrajectory } from './trace';
 import { buildFailureReport } from './report';
 import type { ReportItem } from './report';
+import {
+  addSemanticObservations,
+  createSemanticGenerator,
+  resolveSemanticConfig,
+  withSemanticRevision,
+} from './semantic';
+import type { SemanticConfig, SemanticGenerate } from './semantic';
 
 interface ServiceOptions extends PythonOptions {
   runner?: (input: Trajectory, options: PythonOptions) => Promise<Diagnostic>;
   now?: () => Date;
   engineRevision?: string;
+  semantic?: SemanticConfig;
+  semanticGenerate?: SemanticGenerate;
 }
 interface JobMetadata {
   engineRevision: string;
@@ -32,12 +41,16 @@ interface JobMetadata {
   leaseToken?: string;
   leaseStartedAt?: string;
   result?: Diagnostic;
+  semanticConfig?: SemanticConfig;
+  semanticRequestReserved?: boolean;
 }
 
 /** Diagnostic tasks never write agent_eval_runs, run_topics, messages, or scoring callbacks. */
 export class AgentEvalAttributionService {
   private readonly now: () => Date;
   private readonly runner: NonNullable<ServiceOptions['runner']>;
+  private readonly semanticConfig: SemanticConfig;
+  private readonly semanticGenerate: SemanticGenerate;
 
   constructor(
     private readonly db: LobeChatDatabase,
@@ -57,6 +70,25 @@ export class AgentEvalAttributionService {
     }
     this.now = options.now ?? (() => new Date());
     this.runner = options.runner ?? runPython;
+    this.semanticConfig = resolveSemanticConfig(options.semantic);
+    if (this.semanticConfig.enabled && getReviewEngine() !== 'five_dimensions')
+      throw new AttributionError(
+        'semantic_requires_five_dimensions',
+        'Select five_dimensions before enabling semantic generation',
+      );
+    this.semanticGenerate =
+      options.semanticGenerate ??
+      createSemanticGenerator(async (provider) => {
+        const { initModelRuntimeFromDB } = await import('@/server/modules/ModelRuntime');
+        return initModelRuntimeFromDB(this.db, this.userId, provider);
+      });
+  }
+
+  private async engineFingerprint() {
+    return withSemanticRevision(
+      this.options.engineRevision ?? (await getEngineRevision()),
+      this.semanticConfig,
+    );
   }
 
   private whereOwned() {
@@ -65,11 +97,15 @@ export class AgentEvalAttributionService {
 
   async enqueue(request: { runId: string; caseId: string; threadId?: string | null }) {
     const input = await extractTrajectory(this.db, this.userId, request);
-    const engineRevision = this.options.engineRevision ?? (await getEngineRevision());
+    const engineRevision = await this.engineFingerprint();
     const hash = digest({ userId: this.userId, engineRevision, inputDigest: input.inputDigest });
     // Stable UUID-shaped primary key on the existing async_tasks table provides a database uniqueness boundary.
     const id = `${hash.slice(0, 8)}-${hash.slice(8, 12)}-5${hash.slice(13, 16)}-a${hash.slice(17, 20)}-${hash.slice(20, 32)}`;
-    const metadata: JobMetadata = { engineRevision, input };
+    const metadata: JobMetadata = {
+      engineRevision,
+      input,
+      semanticConfig: structuredClone(this.semanticConfig),
+    };
     const inserted = await this.db
       .insert(asyncTasks)
       .values({
@@ -201,7 +237,8 @@ export class AgentEvalAttributionService {
     };
     let bytes = 0;
     for (const job of jobs) {
-      counts[job.status] = (counts[job.status] ?? 0) + 1;
+      const status = job.status ?? 'unknown';
+      counts[status] = (counts[status] ?? 0) + 1;
       if (job.status !== 'success') continue;
       const metadata = job.metadata as unknown as JobMetadata;
       const input = trajectorySchema.parse(metadata.input);
@@ -223,7 +260,8 @@ export class AgentEvalAttributionService {
     const report = await buildFailureReport(items, {
       executable: this.options.executable,
       timeoutMs: this.options.timeoutMs,
-      environment: options.environment,
+      // A logical within-run analysis scope, not an inferred deployment environment.
+      environment: options.environment ?? `run:${runId}`,
     });
     return {
       ...report,
@@ -247,7 +285,8 @@ export class AgentEvalAttributionService {
         'invalid_timeout',
         'Python deadline must be an integer between 100 and 30000 ms',
       );
-    const expiry = new Date(now.getTime() - timeoutMs - 5_000);
+    const semanticTimeout = this.semanticConfig.enabled ? this.semanticConfig.timeoutMs : 0;
+    const expiry = new Date(now.getTime() - timeoutMs - semanticTimeout - 5_000);
     const [claimed] = await this.db
       .update(asyncTasks)
       .set({
@@ -277,18 +316,50 @@ export class AgentEvalAttributionService {
     );
     try {
       const input = trajectorySchema.parse(metadata.input);
-      const revision = this.options.engineRevision ?? (await getEngineRevision());
+      const revision = await this.engineFingerprint();
       if (revision !== metadata.engineRevision)
         throw new AttributionError(
           'engine_changed',
           'Analyzer code changed after enqueue; request a new versioned diagnostic',
         );
-      const result = validateDiagnostic(
+      let result = validateDiagnostic(
         await this.runner(input, { executable: this.options.executable, timeoutMs }),
         input,
       );
       if (result.jobExecution.status !== 'completed')
         throw new AttributionError('python_analyzer', 'Analyzer returned an execution error');
+      if (this.semanticConfig.enabled) {
+        if (
+          !metadata.semanticConfig ||
+          digest(metadata.semanticConfig) !== digest(this.semanticConfig)
+        )
+          throw new AttributionError(
+            'semantic_config_changed',
+            'Semantic configuration changed after enqueue',
+          );
+        result = await addSemanticObservations(
+          input,
+          result,
+          this.semanticConfig,
+          this.semanticGenerate,
+          async () => {
+            const reserved = await this.db
+              .update(asyncTasks)
+              .set({
+                metadata: sql`jsonb_set(${asyncTasks.metadata}, '{semanticRequestReserved}', 'true'::jsonb)`,
+              })
+              .where(
+                and(
+                  stillOwned,
+                  sql`COALESCE(${asyncTasks.metadata}->>'semanticRequestReserved', 'false') = 'false'`,
+                ),
+              )
+              .returning({ id: asyncTasks.id });
+            return reserved.length === 1;
+          },
+          { executable: this.options.executable, timeoutMs },
+        );
+      }
       const writes = await this.db
         .update(asyncTasks)
         .set({
@@ -320,7 +391,10 @@ export class AgentEvalAttributionService {
   async processPending(limit = 10) {
     if (!Number.isInteger(limit) || limit < 1 || limit > 100)
       throw new AttributionError('invalid_limit', 'Batch limit must be between 1 and 100');
-    const expiry = new Date(this.now().getTime() - (this.options.timeoutMs ?? 15_000) - 5_000);
+    const semanticTimeout = this.semanticConfig.enabled ? this.semanticConfig.timeoutMs : 0;
+    const expiry = new Date(
+      this.now().getTime() - (this.options.timeoutMs ?? 15_000) - semanticTimeout - 5_000,
+    );
     const rows = await this.db
       .select({ id: asyncTasks.id })
       .from(asyncTasks)

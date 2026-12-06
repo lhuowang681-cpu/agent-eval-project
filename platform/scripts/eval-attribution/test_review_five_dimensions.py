@@ -58,6 +58,15 @@ class FiveDimensionTests(unittest.TestCase):
         self.assertNotIn('Planner', o['summary'])
         self.assertNotIn('final task', o['summary'])
 
+    def test_legacy_candidate_metadata_is_audited_without_authorizing_its_status(self):
+        c = candidate(status='resolved', reasonCodes=['model_says_verified'])
+        r = self.run_review(candidates=[c])
+        self.assertEqual(len(r['observations']), 1)
+        self.assertNotIn('status', r['observations'][0])
+        self.assertNotIn('reasonCodes', r['observations'][0])
+        self.assertEqual(r['reviews'][0]['candidate'], c)
+        self.assertEqual(r['reviews'][0]['causalSupport'], 'insufficient')
+
     def test_late_invalid_reference_cannot_leave_earlier_fact(self):
         c = candidate()
         c['evidenceRefs'].append({'nodeId': 'missing', 'field': 'content', 'quote': 'failure'})

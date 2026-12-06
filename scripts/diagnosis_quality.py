@@ -1,4 +1,4 @@
-"""Offline, read-only quality acceptance for the default explicit-rule reviewer.
+"""Offline, read-only regression for the explicit-observation reviewer.
 
 Never imports the historical evaluator's main, writes its dataset, invokes a
 model, or starts services. UNKNOWN truth remains separate from known false.
@@ -244,7 +244,7 @@ def native_candidates(cases, wrapper):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dataset-root', type=Path, default=REPO / 'datasets/diagnostic_eval_v1')
-    parser.add_argument('--output', type=Path, default=REPO / 'docs/diagnosis/results')
+    parser.add_argument('--output', type=Path, default=REPO / 'docs/diagnosis/results/explicit-review-regression')
     args = parser.parse_args()
     dataset = args.dataset_root.resolve()
     out = args.output.resolve()
@@ -324,6 +324,7 @@ def main():
         raise RuntimeError('Dataset or code changed during quality run; discard and rerun final frozen implementation')
     payload = {
         'mode': 'real local deterministic evaluation; no model/DB/network',
+        'method_definitions': {'new_default': 'Historical result key: current explicit-only review, excluding enhanced comparison candidates. Full current pipeline uses scripts/diagnosis_experiments.py.'},
         'source_dataset': str(dataset), 'criteria_sha256': criteria_hash,
         'input_and_algorithm_hashes': frozen,
         'dataset_files_unchanged': unchanged, 'inference_calls': 0, 'api_cost': 0,

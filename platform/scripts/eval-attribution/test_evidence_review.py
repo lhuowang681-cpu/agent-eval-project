@@ -17,7 +17,7 @@ class EvidenceReviewTests(unittest.TestCase):
     def test_reviewed_adapter_retains_observations_and_never_promotes_owner(self):
         request = payload(tools())
         original = adapter.analyze(request)
-        reviewed = adapter.analyze_reviewed(request)
+        reviewed = adapter.analyze_reviewed(request, engine='legacy')
         self.assertEqual(reviewed['observations'], original['observations'])
         self.assertEqual(reviewed['diagnosis']['status'], 'needs_review')
         self.assertIsNone(reviewed['diagnosis']['moduleId'])

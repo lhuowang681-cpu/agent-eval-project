@@ -125,6 +125,41 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
     service = new AiAgentService(mockDb, userId);
   });
 
+  it('executes captured evaluation settings without mutating the current agent or snapshot', async () => {
+    const current = {
+      chatConfig: {},
+      id: 'agent-custom',
+      fewShots: [{ role: 'user', content: 'Later-added example' }],
+      model: 'changed-model',
+      params: { temperature: 1 },
+      plugins: ['changed-tool'],
+      provider: 'changed-provider',
+      slug: 'my-custom-slug',
+      systemRole: 'Changed prompt',
+    };
+    const snapshot = {
+      chatConfig: {},
+      fewShots: [],
+      model: 'gpt-4',
+      params: { temperature: 0.2 },
+      plugins: [],
+      provider: 'openai',
+      systemRole: 'Captured evaluation prompt',
+    };
+    mockGetAgentConfig.mockResolvedValue(current);
+    await service.execAgent({
+      agentId: 'agent-custom',
+      prompt: 'Hello',
+      evalConfigSnapshot: snapshot,
+    });
+    const operation = mockCreateOperation.mock.calls[0][0];
+    expect(operation.agentConfig).toMatchObject(snapshot);
+    expect(operation.agentConfig.id).toBe('agent-custom');
+    expect(current.model).toBe('changed-model');
+    expect(current.systemRole).toBe('Changed prompt');
+    expect(snapshot.plugins).toEqual([]);
+  });
+
   it('should merge runtime systemRole for inbox agent when DB systemRole is empty', async () => {
     // Inbox agent with no user-customized systemRole in DB
     mockGetAgentConfig.mockResolvedValue({
@@ -145,7 +180,7 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
     // Verify createOperation was called with agentConfig containing the runtime systemRole
     expect(mockCreateOperation).toHaveBeenCalledTimes(1);
     const callArgs = mockCreateOperation.mock.calls[0][0];
-    expect(callArgs.agentConfig.systemRole).toContain('You are Lobe');
+    expect(callArgs.agentConfig.systemRole).toContain('You are TripYoYo AI');
     expect(callArgs.agentConfig.systemRole).toContain('{{model}}');
   });
 

@@ -1,9 +1,12 @@
 import { spawn } from 'node:child_process';
 import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { z } from 'zod';
 
 import {
   AttributionError,
+  confirmedObservationSchema,
+  dimensionReviewSchema,
   digest,
   MAX_TRACE_BYTES,
   trajectorySchema,
@@ -12,8 +15,8 @@ import {
 import type { Diagnostic, Trajectory } from './contracts';
 
 const scriptDirectory = () => resolve(process.cwd(), 'scripts/eval-attribution');
-function reviewEngine() {
-  const engine = process.env.EVAL_ATTRIBUTION_REVIEW_ENGINE ?? 'legacy';
+export function getReviewEngine() {
+  const engine = process.env.EVAL_ATTRIBUTION_REVIEW_ENGINE ?? 'five_dimensions';
   if (engine !== 'five_dimensions' && engine !== 'legacy')
     throw new AttributionError('invalid_review_engine', 'Select five_dimensions or legacy');
   return engine;
@@ -27,7 +30,18 @@ export async function getEngineRevision() {
   const sources = await Promise.all(
     files.map(async (name) => [name, await readFile(resolve(directory, name), 'utf8')]),
   );
-  return digest({ sources, reviewEngine: reviewEngine() });
+  const runtimeFiles = [
+    'src/server/services/agentEvalAttribution/contracts.ts',
+    'src/server/services/agentEvalAttribution/semantic.ts',
+    'src/server/services/agentEvalAttribution/python.ts',
+    'src/server/services/agentEvalAttribution/index.ts',
+    'packages/model-runtime/src/types/structureOutput.ts',
+    'packages/model-runtime/src/core/openaiCompatibleFactory/index.ts',
+  ];
+  const runtimeSources = await Promise.all(
+    runtimeFiles.map(async (name) => [name, await readFile(resolve(process.cwd(), name), 'utf8')]),
+  );
+  return digest({ sources, runtimeSources, reviewEngine: getReviewEngine() });
 }
 
 export interface PythonOptions {
@@ -39,7 +53,7 @@ export interface PythonOptions {
 async function runProgram<T>(
   input: unknown,
   options: PythonOptions,
-  script: 'adapter.py' | 'analysis_cli.py',
+  script: 'adapter.py' | 'analysis_cli.py' | 'semantic_review_cli.py',
   maxBytes: number,
   validate: (value: unknown) => T,
 ): Promise<T> {
@@ -57,7 +71,7 @@ async function runProgram<T>(
     PYTHONIOENCODING: 'utf-8',
     PYTHONNOUSERSITE: '1',
     PYTHONDONTWRITEBYTECODE: '1',
-    EVAL_ATTRIBUTION_REVIEW_ENGINE: reviewEngine(),
+    EVAL_ATTRIBUTION_REVIEW_ENGINE: getReviewEngine(),
   };
   for (const name of ['PATH', 'SystemRoot', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'PATHEXT']) {
     if (process.env[name]) environment[name] = process.env[name];
@@ -148,4 +162,27 @@ export async function runPythonAnalysis<T>(
   options: PythonOptions = {},
 ): Promise<T> {
   return runProgram(input, options, 'analysis_cli.py', 16 * MAX_TRACE_BYTES, validate);
+}
+
+const semanticReviewSchema = z
+  .object({
+    schemaVersion: z.literal(2),
+    observations: z.array(confirmedObservationSchema).max(8),
+    reviews: z.array(dimensionReviewSchema).max(8),
+  })
+  .strict();
+
+export async function runSemanticReview(
+  input: Trajectory,
+  candidate: unknown,
+  options: PythonOptions = {},
+) {
+  trajectorySchema.parse(input);
+  return runProgram(
+    { trajectory: input, candidate },
+    options,
+    'semantic_review_cli.py',
+    MAX_TRACE_BYTES,
+    (value) => semanticReviewSchema.parse(value),
+  );
 }

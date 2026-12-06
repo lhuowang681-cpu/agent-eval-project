@@ -8,8 +8,14 @@ export const matchLevenshtein = (
   expected: string | undefined,
   config: RubricConfig,
 ): MatchResult => {
+  if (typeof expected !== 'string') {
+    throw new Error('Invalid levenshtein rubric: expected answer is required');
+  }
   const cfg = config as { threshold?: number };
   const threshold = cfg.threshold ?? 0.8;
+  if (!Number.isFinite(threshold) || threshold < 0 || threshold > 1) {
+    throw new Error('Invalid levenshtein rubric: threshold must be finite and between 0 and 1');
+  }
   const a = normalize(actual);
   const e = normalize(expected ?? '');
   const dist = levenshteinDistance(a, e);

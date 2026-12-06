@@ -7,6 +7,7 @@ import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 
+import DiagnosisPanel from '@/routes/(main)/eval/features/DiagnosisPanel';
 import { runSelectors, useEvalStore } from '@/store/eval';
 
 import CaseResultsTable from './features/CaseResultsTable';
@@ -112,6 +113,8 @@ const RunDetail = memo(() => {
           )}
         </Card>
       )}
+
+      <DiagnosisPanel runId={runId!} runStatus={runDetail.status} />
 
       {/* Case Results (always shown when results exist) */}
       {hasResults && (

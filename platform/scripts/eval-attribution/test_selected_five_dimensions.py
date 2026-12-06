@@ -1,9 +1,4 @@
-"""Selected five-dimension integration and legacy quality-gate regressions.
-
-The candidate did not satisfy the quality promotion gate. Five dimensions must
-be explicitly selected; production retains legacy. Evidence assertions are
-unchanged and do not encode a lower quality threshold.
-"""
+"""Unified five-dimension default and explicit legacy rollback regressions."""
 import copy
 import json
 import os
@@ -162,12 +157,12 @@ class SelectedFiveDimensionTests(unittest.TestCase):
                            capture_output=True, timeout=10, check=False)
         return p, json.loads(p.stdout)
 
-    def test_cli_defaults_to_legacy_due_to_quality_promotion_gate(self):
+    def test_cli_defaults_to_maintained_five_dimensions(self):
         p, result = self.cli()
         self.assertEqual(p.returncode, 0, p.stderr)
-        self.assertEqual(result['observations'][0]['category'], 'external_transport')
-        self.assertEqual(result['review']['support']['status'], 'insufficient')
-        self.assertNotEqual(result.get('audit', {}).get('engine'), 'five_dimensions')
+        self.assertEqual(result['observations'][0]['category'], 'observed_execution_failure')
+        self.assertEqual(result['review']['support']['status'], 'supported')
+        self.assertEqual(result['audit']['engine'], 'five_dimensions')
 
     def test_cli_can_explicitly_select_five_dimensions(self):
         p, result = self.cli('five_dimensions')
@@ -175,9 +170,9 @@ class SelectedFiveDimensionTests(unittest.TestCase):
         self.assertEqual(result['audit']['engine'], 'five_dimensions')
         self.assertEqual(result['observations'][0]['category'], 'observed_execution_failure')
 
-    def test_python_defaults_to_unchanged_legacy(self):
+    def test_python_default_matches_the_maintained_entry(self):
         request = fixture()
-        self.assertEqual(adapter.analyze_reviewed(request), adapter.analyze_reviewed(request, engine='legacy'))
+        self.assertEqual(adapter.analyze_reviewed(request), adapter.analyze_reviewed(request, engine='five_dimensions'))
 
     def test_cli_explicit_legacy_switch_restores_old_gate(self):
         p, result = self.cli('legacy')
