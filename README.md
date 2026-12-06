@@ -1,45 +1,53 @@
-# Agent Eval · 轨迹评测与故障归因
+# Agent Eval · 轨迹评测与故障诊断
 
-面向 LLM Agent 多步执行过程的评测与诊断系统，覆盖 **评测运行 → 轨迹提取 → 异步诊断 → 证据审核 → 故障归并**，将一次任务的评分、工具调用、异常现象和引用证据连接起来。
+实现 Agent 任务评测、执行轨迹提取、异步故障诊断、五维证据审核与批量故障模式报告。项目使用 TypeScript / Python 连接执行记录、异常观察、原文引用与治理分析。
 
-项目围绕既有 Agent 平台完成诊断链路集成，并实现 System VNext sidecar、分层证据审核、ModelRuntime 适配和故障模式分析，配套 PostgreSQL 联调、40 例合成数据对照和真实模型开发实验。
+## 完成的工程工作
 
-## 核心能力
+- 接入 Dataset / Benchmark / Case、规则与 LLM Judge、Run / Thread 评分汇总。
+- 从 PostgreSQL 消息与工具记录重建 Trajectory，保留 Run / Case / Thread、节点、toolCallId 和 inputDigest。
+- 通过独立异步任务、租约与版本指纹运行 Python 诊断，保存结果及逐候选审核记录。
+- 接入证据存在性、来源归属、局部支持性、因果支持性和全局覆盖性五个审核维度，逐条保留受支持的观察。
+- 将已审核观察转换为规范事件，连接身份去重、六维模式分组、TF-IDF / Medoid 代表轨迹和批量报告查询。
+- 整理自建 Diagnostic Evaluation Dataset：180 条来源记录、126 个标准内容代表、140 个候选审核视图，按四个模板族划分 dev/test。
 
-| 模块 | 实现内容 |
-| --- | --- |
-| 评测运行 | Dataset / Benchmark / Case 管理、Judge 配置、Run 执行与结果汇总 |
-| 轨迹提取 | 整理消息和工具调用，保留 Run / Case / Thread 身份、节点引用与 inputDigest |
-| 异步诊断 | 通过 async_tasks 入队，Worker 调用 Python 分析，支持诊断结果与轨迹查询 |
-| 规则诊断 | 结合结构化错误、工具返回和执行上下文，提取故障观察 |
-| Evidence Review | 核验节点、字段、原文引用和任务范围，分别判断局部支持与因果支持 |
-| 语义 Shadow | 通过 ModelRuntime 生成结构化候选，由独立审核器处理，使用调用数、Token 和超时预算 |
-| 归并与优先级 | 事件去重、失败模式归并、代表 Trace 选择、严重度分布与治理建议 |
-
-## 系统架构
+## 诊断架构
 
 ```mermaid
 flowchart TD
-    Dataset[Dataset / Benchmark / Case] --> Run[Agent Run 与工具执行]
-    Run --> Judge[规则 / LLM Judge 与评分]
-    Run --> Trace[消息与工具轨迹 extractTrajectory]
-    Trace --> Queue[诊断请求 / async_tasks / Worker]
-    Queue --> Bridge[TypeScript runPython 桥接]
-    Bridge --> Rules[Python 规则诊断与 Evidence Review]
-    Rules --> Diagnostic[Diagnostic 诊断结果]
-    Bridge -. runner 扩展 .-> Sidecar[System VNext sidecar]
-    Sidecar --> Candidate[增强规则 / 语义候选]
-    Candidate --> Review[独立证据审核]
-    Review --> Artifact[sidecar 分析结果]
-    Events[规范化故障事件] --> Group[去重 / 模式归并 / 代表 Trace]
-    Group --> Report[分布与治理建议]
+    R[Agent Run / Thread] --> S[规则 / LLM Judge 评分]
+    R --> M[数据库消息与工具记录]
+    M --> T[extractTrajectory]
+    T --> Q[诊断请求 / async_tasks / 租约]
+    Q --> W[Worker / 固定 Python 子进程]
+    W --> C[规则候选]
+    C --> E[配置的证据审核引擎]
+    E --> A[受支持的结构化观察]
+    E --> X[原候选 / 拒绝原因 / 五维状态]
+    A --> D[诊断结果保存]
+    X --> D
+    D --> B[Run 批量报告查询]
+    B --> F[审核准入 / 规范事件 / 去重]
+    F --> G[六维故障模式分组]
+    G --> P[典型 / 易排查 / 最严重代表轨迹]
+    P --> O[分布统计与治理建议]
 ```
 
-平台使用 **Next.js、React、TypeScript、tRPC、Drizzle ORM、PostgreSQL**；规则诊断、证据审核和事件归并使用 **Python**。sidecar 通过 runner 扩展接入，独立记录分析结果。
+平台技术栈为 Next.js、React、TypeScript、tRPC、Drizzle ORM、PostgreSQL；诊断、审核与故障分析使用 Python 标准库。
 
-## 快速体验
+### 审核引擎与报告
 
-Python 3.10+ 标准库即可运行离线检查和合成数据演示：
+| 配置 | 当前状态 |
+| --- | --- |
+| `EVAL_ATTRIBUTION_REVIEW_ENGINE=legacy` | 当前默认审核，保留已有诊断合同 |
+| `EVAL_ATTRIBUTION_REVIEW_ENGINE=five_dimensions` | 启用五维审核、逐观察准入和完整审核台账 |
+| `agentEvalExternal.diagnosisReport` | 查询 Run 的任务状态、已审核事件、故障模式和审核索引 |
+
+五维引擎保留全局完整性信息，使用局部证据验证具体执行异常；诊断结果记录局部观察与因果支持状态。批报告统计通过五维审核的事件，旧结果在报告中记录为 `legacy_unreviewed`。引擎配置进入任务版本指纹。
+
+## 快速运行
+
+Python 3.11+：
 
 ```bash
 git clone https://github.com/lhuowang681-cpu/agent-eval-project.git
@@ -48,69 +56,65 @@ python -B scripts/check.py
 python -B scripts/demo.py
 ```
 
-`check.py` 运行三组测试，共 **24 项**：14 项 sidecar 测试、4 项指标测试和 6 项模型结果离线断言。`demo.py` 使用合成轨迹与 Mock 候选，输出结构化诊断和引用证据。
+离线检查运行 **136 项测试**。规则、审核和数据集脚本使用本地确定性处理。
 
-完整 Web 平台使用 Node / pnpm、Python 和 PostgreSQL，包管理器版本为 `pnpm@10.33.4`。环境配置和联调步骤见[数据库实验入口](experiments/postgres-acceptance/README.md)与[平台演示记录](https://github.com/lhuowang681-cpu/agent-eval-project/blob/archive/2026-11-27-before-layout/local_checks/2026-11-08_phase2/DEMO.md)。
+在完整平台环境中启用五维诊断并生成批量报告：
 
-## 验证与实验结果
-
-| 验证项目 | 结果 | 记录 |
-| --- | --- | --- |
-| 平台第二阶段回归 | 945 项去重测试通过 | [回归汇总](https://github.com/lhuowang681-cpu/agent-eval-project/blob/archive/2026-11-27-before-layout/local_checks/2026-11-08_phase2/REGRESSION_SUMMARY.json) |
-| 评分与归因 TypeScript 子树 | 21 个文件，225 / 225 项通过 | [联调回归报告](experiments/postgres-acceptance/REGRESSION_REPORT.md) |
-| PostgreSQL / tRPC / Worker 联调 | 11 个场景通过，覆盖诊断链路与通过轨迹的策略跳过 | [数据库报告](experiments/postgres-acceptance/POSTGRES_E2E_REPORT.md) |
-| 仓库离线检查 | 24 项通过 | [检查入口](scripts/check.py) |
-| 真实模型开发实验 | 6 次请求、4 个不同 Trace，记录三个 Prompt 版本的输出与审核结果 | [模型实验结果](experiments/model-smoke/RESULTS.md) |
-
-### 40 例合成数据：增强规则与证据审核
-
-在同一组 40 例合成轨迹上，对比原规则、增强规则候选和独立审核三种处理流程：
-
-| 方法 | 正确观察 / 输出观察 | Recall | 正常 / 恢复误报 |
-| --- | --- | --- | --- |
-| 原 Python 规则 | 10 / 13 | 10 / 27 | 3 / 14 |
-| 原规则 + 增强规则候选 | 25 / 28 | 25 / 27 | 3 / 14 |
-| 同一候选 + Evidence Review | 25 / 25 | 25 / 27 | 0 / 14 |
-
-Evidence Review 过滤了 3 条错误观察，保留 25 条正确观察，将正常 / 恢复轨迹上的误报从 3 条降至 0 条。实验数据、逐例输出和计算口径见[对照报告](experiments/postgres-acceptance/BASELINE_SHADOW_COMPARISON.md)与[数据集协议](experiments/postgres-acceptance/DATASET_PROTOCOL.md)。
-
-### 真实模型：结构化输出与审核
-
-完成 6 次真实模型开发请求，对比 v1、v2、v3 三个 Prompt 版本。v3 的 3 次请求均通过输出结构校验，覆盖答案矛盾识别、正常轨迹和状态更新后的恢复轨迹。每次请求保存原始脱敏响应、Token、延迟、规则对照和证据审核结果，见[实验分析](experiments/model-smoke/RESULTS.md)。
-
-## 关键设计
-
-- **候选生成与证据审核分层**：Provider 负责生成结构化候选，审核器验证身份、引用原文和结论支持程度。
-- **任务范围与证据身份绑定**：通过 Run / Case / Thread、节点 ID 和 inputDigest 关联轨迹与诊断结果。
-- **诊断链路模块化**：使用异步 Worker 与 Python 桥接执行分析，sidecar 通过 runner 扩展接入。
-- **故障分析保留上下文**：分别记录局部异常、恢复过程、最终任务结果与因果支持等级。
-- **实验可追溯**：保存数据协议、版本化 Prompt、冻结快照、逐例结果和执行记录。
-
-## 仓库结构与源码导航
-
-```text
-agent-eval-project/
-├── platform/                   # Web / Agent 平台、评测服务与数据库模型
-├── diagnostics/                # Python sidecar、证据审核、故障归并与测试
-├── experiments/
-│   ├── postgres-acceptance/     # 数据库联调与 40 例合成数据对照
-│   ├── model-smoke/             # 真实模型开发实验与分析
-│   └── model-smoke-v1/          # 前序输入、接口校验与共享调用账本
-├── docs/                       # 文档、工程教材与离线学习包
-├── source-reference/           # 参考脚本与运行时材料
-└── scripts/                    # 统一检查与演示入口
+```bash
+cd platform
+# 设置 DATABASE_URL、DATABASE_DRIVER、EVAL_ATTRIBUTION_PYTHON
+export EVAL_ATTRIBUTION_REVIEW_ENGINE=five_dimensions
+node --import tsx scripts/local/evalAttribution.ts --user-id USER --run-id RUN
+node --import tsx scripts/local/evalAttribution.ts --user-id USER --run-id RUN --report --environment local
 ```
 
-| 阅读入口 | 内容 |
+Windows PowerShell 使用 `$env:EVAL_ATTRIBUTION_REVIEW_ENGINE='five_dimensions'`。平台依赖与环境配置见 [platform](platform/README.md)；诊断调用和部署步骤见[技术报告](docs/diagnosis/TECHNICAL_REPORT.md)。
+
+## 数据集建设
+
+[Diagnostic Evaluation Dataset v1](datasets/diagnostic_eval_v1/DATASET_CARD_AND_REPORT.md) 完成血缘归并、去提示清洗、双层标签、五维审核期望和模板族划分：
+
+| 数据单位 | 数量 |
+| --- | ---: |
+| 历史来源记录 | 180 |
+| 原始去身份内容 | 171 |
+| 清洗后的标准内容代表 | 126 |
+| 来源输入视图 / 候选审核视图 | 180 / 140 |
+| dev / test | 57 / 69 |
+| 归并专项：原始 / 唯一事件 | 103 / 102 |
+
+数据采用 `retrospective_family_isolated` 划分，保留 LABEL_REVIEW、LABEL_ADDENDUM、ADJUDICATION 修订血缘，导出逐例人工复核表与待签收记录。跨集标准 ID、内容 Hash、模板族和粗结构交集均为 0。
+
+## 测试与实测结果
+
+| 验证项目 | 完成结果 | 记录 |
+| --- | --- | --- |
+| Python 离线检查 | 136 项通过 | [日志](docs/diagnosis/results/offline-check.log) |
+| 诊断、运行管理与评分 TypeScript 回归 | 235 / 235 项通过 | [结果](docs/diagnosis/results/scoring-diagnosis-regression-attempt2.json) |
+| PostgreSQL 诊断与批报告 | 10 场景通过：真实消息、Worker、Python、落库、查询、租约、恢复及回滚 | [结果](docs/diagnosis/results/pg-e2e.json) |
+| 原生五维合同 | 4/4 正例接受，8/8 负例拒绝 | [质量结果](docs/diagnosis/results/quality.json) |
+| 诊断核心 TypeScript 类型 | 合同、桥接、报告及新回归检查通过 | [检查结果](docs/diagnosis/results/typecheck-diagnosis-core.txt) |
+| 真实模型开发实验 | 保存六次供应商请求及版本化输出记录 | [历史记录](experiments/model-smoke/RESULTS.md) |
+
+126 条代表轨迹上的同方法对照：
+
+| 方法 | 已知正确 / 输出 | 未判输出 | 观察 Recall |
+| --- | --- | --- | --- |
+| 原显式规则 | 28 / 40 | 12 | 28 / 88 |
+| 显式规则 + 五维审核 | 26 / 31 | 5 | 26 / 88 |
+
+质量准入记录了两条局部观察缺口：Provider 错误节点、缺 Call 的局部 503。当前默认保持 `legacy`，五维接线通过显式配置使用。逐案例记录和推广决定见[技术报告](docs/diagnosis/TECHNICAL_REPORT.md)。
+
+## 源码入口
+
+| 模块 | 位置 |
 | --- | --- |
-| [诊断服务](platform/src/server/services/agentEvalAttribution/) | 轨迹提取、诊断调度、TypeScript / Python 桥接与数据合同 |
-| [平台 Python 分析](platform/scripts/eval-attribution/) | 规则诊断与证据审核 |
-| [System VNext](diagnostics/README.md) | sidecar、Provider、证据审核与事件归并 |
-| [实验索引](experiments/README.md) | 数据库、合成数据和真实模型实验 |
-| [文档导航](docs/README.md) | 架构说明、路径索引与学习资料 |
+| 诊断任务、轨迹与合同 | [platform/src/server/services/agentEvalAttribution](platform/src/server/services/agentEvalAttribution/) |
+| 规则、审核与事件分析 | [platform/scripts/eval-attribution](platform/scripts/eval-attribution/) |
+| 批报告 API | [agentEvalExternal.ts](platform/src/server/routers/lambda/agentEvalExternal.ts) |
+| 数据集与复核表 | [datasets/diagnostic_eval_v1](datasets/diagnostic_eval_v1/) |
+| 验收口径 | [ACCEPTANCE_CRITERIA.md](docs/diagnosis/ACCEPTANCE_CRITERIA.md) |
+| 技术面试说明 | [INTERVIEW_MODULE.md](docs/diagnosis/INTERVIEW_MODULE.md) |
+| 工程教材 | [docs/book](docs/book/) |
 
-## 来源与归档
-
-平台及参考代码的来源和许可证见[平台许可证](platform/LICENSE)与[参考来源清单](SOURCE_MANIFEST.json)。早期实验、完整平台基线和原路径校验清单保存在[整理前归档](https://github.com/lhuowang681-cpu/agent-eval-project/tree/archive/2026-11-27-before-layout)，目录对应关系见[仓库结构说明](docs/REPOSITORY_LAYOUT.md)。
-
-相关项目：[Job Agent · 长期求职与代码面试工作台](https://github.com/lhuowang681-cpu/stateful-job-agent)。
+平台及参考代码的来源和许可证见 [platform/LICENSE](platform/LICENSE)、[SOURCE_MANIFEST.json](SOURCE_MANIFEST.json)。早期完整基线位于 [archive/2026-11-27-before-layout](https://github.com/lhuowang681-cpu/agent-eval-project/tree/archive/2026-11-27-before-layout)。

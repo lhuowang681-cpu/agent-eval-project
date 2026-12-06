@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Diagnostic evaluation dataset v1 canonical trajectory envelope",
+  "type": "object",
+  "required": ["schema_version", "dataset_case_id", "canonical_trajectory_id", "template_family_id", "split", "split_regime", "quadrant", "origin", "provenance", "trajectory", "case_labels", "observation_labels", "candidate_reviews"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "dataset_case_id": {"type": "string", "minLength": 1},
+    "canonical_trajectory_id": {"type": "string", "minLength": 1},
+    "template_family_id": {"type": "string", "minLength": 1},
+    "split": {"enum": ["dev", "test"]},
+    "split_regime": {"const": "retrospective_family_isolated"},
+    "quadrant": {"enum": ["A_active_fault", "B_confounder_interference", "C_normal_or_recovered", "D_incomplete_or_unproven"]},
+    "origin": {"enum": ["legacy_controlled_synthetic", "deterministic_missing_evidence_projection"]},
+    "provenance": {"type": "object"},
+    "trajectory": {"type": "object", "description": "Original compatible Trajectory structure; declared contract-negative cases need separate disclosure, not silent repair."},
+    "case_labels": {"type": "object", "required": ["task_terminal", "has_unrecovered_fault", "trajectory_completeness", "missing_evidence"], "properties": {"task_terminal": {"enum": ["success", "failed", "partial", "unknown"]}, "has_unrecovered_fault": {"type": ["boolean", "null"]}, "trajectory_completeness": {"enum": ["complete", "partial", "unknown"]}, "missing_evidence": {"type": "array", "items": {"type": "string"}}}},
+    "observation_labels": {"type": "array", "items": {"$ref": "observation_label.schema.json"}},
+    "candidate_reviews": {"type": "array", "items": {"$ref": "candidate_review.schema.json"}},
+    "contract_violations_expected": {"type": "array", "items": {"type": "string"}}
+  }
+}

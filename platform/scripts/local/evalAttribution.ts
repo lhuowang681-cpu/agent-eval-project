@@ -9,9 +9,11 @@ async function main() {
     options: {
       'user-id': { type: 'string' },
       'run-id': { type: 'string' },
-      limit: { type: 'string', default: '10' },
+      'limit': { type: 'string', default: '10' },
       'enqueue-only': { type: 'boolean', default: false },
       'process-only': { type: 'boolean', default: false },
+      'report': { type: 'boolean', default: false },
+      'environment': { type: 'string' },
     },
   });
   const userId = values['user-id'];
@@ -21,6 +23,15 @@ async function main() {
     throw new Error('--limit must be between 1 and 100');
   const db = await getServerDB();
   const service = new AgentEvalAttributionService(db, userId);
+  if (values.report) {
+    if (!values['run-id']) throw new Error('Provide --run-id for the batch report');
+    console.info(
+      JSON.stringify(
+        await service.reportForRun(values['run-id'], { environment: values.environment }),
+      ),
+    );
+    return;
+  }
   const queued = values['process-only'] ? [] : await service.enqueueRun(values['run-id'] ?? '');
   const processed = values['enqueue-only'] ? [] : await service.processPending(limit);
   console.info(

@@ -12,5 +12,6 @@
     "pick"
   ],
   "constant": "PROVIDER_CONTRACTS",
-  "verbatim_extraction": true
+  "verbatim_extraction": true,
+  "localFixture": "fixtures/maintained_rules_source.py.txt"
 }

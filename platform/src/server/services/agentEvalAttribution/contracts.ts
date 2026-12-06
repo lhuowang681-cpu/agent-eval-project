@@ -144,6 +144,34 @@ const referenceSchema = z
 const issueSchema = z
   .object({ code: nonempty, nodeId: z.string().nullable(), message: z.string() })
   .strict();
+const acceptedCategorySchema = z.union([
+  failureCategorySchema,
+  z.literal('observed_execution_failure'),
+]);
+const confirmedObservationSchema = z
+  .object({
+    category: z.literal('observed_execution_failure'),
+    moduleId: z.null(),
+    claimLevel: z.literal('observation'),
+    nodeId: nonempty,
+    summary: z.string(),
+    evidenceRefs: z.array(referenceSchema).min(1).max(32),
+  })
+  .strict();
+const dimensionReviewSchema = z
+  .object({
+    candidateIndex: z.number().int().nonnegative(),
+    candidate: z.unknown(),
+    existence: z.enum(['valid', 'invalid']),
+    source: z.enum(['known_with_partial_trace', 'insufficient']),
+    localSupport: z.enum(['supported', 'insufficient']),
+    causalSupport: z.literal('insufficient'),
+    global: coverageSchema,
+    decision: z.enum(['supported', 'needs_review']),
+    observations: z.array(confirmedObservationSchema).max(500),
+    issues: z.array(z.string()).max(500),
+  })
+  .strict();
 export const diagnosticSchema = z
   .object({
     schemaVersion: z.literal(1),
@@ -159,7 +187,7 @@ export const diagnosticSchema = z
     diagnosis: z
       .object({
         status: z.enum(['resolved', 'unknown', 'needs_review', 'error']),
-        category: failureCategorySchema.nullable(),
+        category: acceptedCategorySchema.nullable(),
         moduleId: moduleIdSchema.nullable(),
         claimLevel: z.enum(['observation', 'root_cause']),
         summary: z.string(),
@@ -170,11 +198,12 @@ export const diagnosticSchema = z
     observations: z.array(
       z
         .object({
-          category: failureCategorySchema,
+          category: acceptedCategorySchema,
           moduleId: moduleIdSchema.nullable(),
           claimLevel: z.literal('observation'),
           summary: z.string(),
           evidenceRefs: z.array(referenceSchema),
+          nodeId: nonempty.optional(),
         })
         .strict(),
     ),
@@ -196,6 +225,14 @@ export const diagnosticSchema = z
             issues: z.array(issueSchema),
           })
           .strict(),
+      })
+      .strict()
+      .optional(),
+    audit: z
+      .object({
+        reviewVersion: z.literal(2),
+        engine: z.literal('five_dimensions'),
+        reviews: z.array(dimensionReviewSchema).max(500),
       })
       .strict()
       .optional(),
@@ -288,6 +325,65 @@ export function validateDiagnostic(value: unknown, input: Trajectory): Diagnosti
     throw new AttributionError('coverage_mismatch', 'Analyzer cannot replace source coverage');
   }
   const nodes = new Map(input.nodes.map((node) => [node.id, node]));
+  if (output.audit) {
+    const admitted = new Map<string, Set<string>>();
+    for (const review of output.audit.reviews) {
+      if (canonicalJson(review.global) !== canonicalJson(input.coverage))
+        throw new AttributionError('coverage_mismatch', 'Review cannot replace source coverage');
+      const supported =
+        review.decision === 'supported' &&
+        review.existence === 'valid' &&
+        review.source === 'known_with_partial_trace' &&
+        review.localSupport === 'supported';
+      if (!supported && review.observations.length)
+        throw new AttributionError(
+          'rejected_observation_leak',
+          'Rejected review contains confirmed observations',
+        );
+      for (const observation of review.observations) {
+        const { evidenceRefs, ...fact } = observation;
+        const key = canonicalJson(fact);
+        const refs = admitted.get(key) ?? new Set<string>();
+        for (const ref of evidenceRefs) {
+          const node = nodes.get(ref.nodeId);
+          if (!node || !evidenceText(node[ref.field]).includes(ref.quote))
+            throw new AttributionError(
+              'invalid_evidence',
+              'Review accepted a missing source reference',
+            );
+          refs.add(canonicalJson(ref));
+        }
+        admitted.set(key, refs);
+      }
+    }
+    for (const observation of output.observations) {
+      const parsed = confirmedObservationSchema.parse(observation);
+      const { evidenceRefs, ...fact } = parsed;
+      const refs = admitted.get(canonicalJson(fact));
+      if (!refs || evidenceRefs.some((ref) => !refs.has(canonicalJson(ref))))
+        throw new AttributionError(
+          'unaudited_observation',
+          'Confirmed observation lacks a supported review',
+        );
+    }
+    if (
+      output.diagnosis.moduleId !== null ||
+      output.diagnosis.claimLevel !== 'observation' ||
+      output.diagnosis.status !== (output.observations.length ? 'needs_review' : 'unknown')
+    )
+      throw new AttributionError(
+        'unsupported_conclusion',
+        'Local observations do not establish a causal owner',
+      );
+    const confirmedRefs = new Set(
+      output.observations.flatMap((o) => o.evidenceRefs.map(canonicalJson)),
+    );
+    if (output.diagnosis.evidenceRefs.some((r) => !confirmedRefs.has(canonicalJson(r))))
+      throw new AttributionError(
+        'unaudited_observation',
+        'Diagnosis quotes an unconfirmed observation',
+      );
+  }
   for (const item of [output.diagnosis, ...output.observations]) {
     if (item.moduleId !== null && !/^L[1-8]\.\d+$/.test(item.moduleId)) {
       throw new AttributionError('invalid_module', 'Invalid module identifier');

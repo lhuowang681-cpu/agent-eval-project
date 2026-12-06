@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gold observation label; not model output",
+  "type": "object",
+  "required": ["category", "evidenceRefs", "recovered", "support_ceiling"],
+  "properties": {
+    "category": {"enum": ["context_window_exceeded", "provider_payload_invalid", "thinking_type_invalid", "model_missing", "builtin_tool_contract_invalid", "builtin_tool_unavailable", "builtin_result_parse_failed", "builtin_tool_failure_unclassified", "external_permission", "external_credential", "external_quota", "external_timeout", "external_transport", "external_tool_failure", "parameter_task_mismatch", "answer_tool_mismatch", "stale_information_use", "execution_failure"]},
+    "truth": {"enum": ["correct", "incorrect", "unknown"]},
+    "human_supportable": {"type": "boolean"},
+    "step": {"type": ["integer", "null"], "minimum": 0},
+    "toolCallId": {"type": ["string", "null"]},
+    "nodeId": {"type": ["string", "null"]},
+    "recovered": {"type": ["boolean", "null"]},
+    "support_ceiling": {"enum": ["local_only", "causal_proven", "insufficient"]},
+    "evidenceRefs": {"type": "array", "items": {"type": "object", "required": ["nodeId", "field", "quote"], "properties": {"nodeId": {"type": "string", "minLength": 1}, "field": {"enum": ["content", "arguments", "error"]}, "quote": {"type": "string", "minLength": 1}}}},
+    "forbidden_claims": {"type": "array", "items": {"type": "string"}}
+  }
+}

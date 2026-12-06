@@ -1,0 +1,23 @@
+{
+  "sources": {
+    "local_checks/2026-11-08_phase3/data/development.jsonl": "bff0c6d21240ff74143453416e6e356abb810bccb9f8a47717c0c2423a10f583",
+    "local_checks/2026-11-08_phase3/data/controlled-replay.jsonl": "863b36a612b7532c4a273918e0d169a7df2eb76961d9d98465c8e78d15624ce6",
+    "local_checks/2026-11-08_phase3/holdout/private/cases.jsonl": "d3cb32b3d319bdfa3998f4eb20052690e79cbeb15a831536e920dfaca1ff1c99",
+    "local_checks/2026-11-10_semantic_vnext/data/dev.jsonl": "77dff0310ab180a3b6cd4b6798738ea7ef768c7ff672a8cfb2ddefde343ecc08",
+    "local_checks/2026-11-10_semantic_vnext/data/holdout.jsonl": "acd924f80d054e85449ac99221c12e5d56721b6e66a390d064544171bcf0c2e9",
+    "local_checks/2026-11-12_semantic_vnext_round2/data/cases.jsonl": "3d6867cf0f5b8cdc1095a37d2ddfc715c77ce4ab9c403df12f201a4924bf5db3",
+    "local_checks/2026-11-14_system_vnext/phases/1-holdout.json": "5409b1a27b202f5dfc551fb7a5cb45bbec4b1857615f583bfd36b5f55c2e8002",
+    "local_checks/2026-11-14_real_acceptance/dataset/holdout.jsonl": "11024d010df603a5af6164457c8eb2af8e2893fc0b2cd07839fb286731b556be"
+  },
+  "data_hashes": {
+    "data/canonical.jsonl": "435c04d70c5759987c7183c48502f860ddc6289f76850d76cb72e548b00da42b",
+    "data/dev.jsonl": "90ffa7220861d0ec6474de19ff71e51edaa7bb27d6b37f67aa9a37e42217e350",
+    "data/grouping_events_v1.jsonl": "4ca39cbd7b971d5a0c8764203ed2d5788bed749debd3291aaf64224d81141913",
+    "data/inputs.jsonl": "016e4a9cf5f93f728f0d319b7deef957b2183e59e16e6932d411f1e3d83872b9",
+    "data/source_views.jsonl": "d0279ae595e98722f9ee0e0554d661bcba4263728b958060118c2dc9a0d686ab",
+    "data/test.jsonl": "84cf6bae0b0d43d8551be7dc937567e8db372aa66dfacf21da599692ad2ea49d"
+  },
+  "stage2_mode": "pure offline consolidation",
+  "inference_calls": 0,
+  "network_requests": 0
+}

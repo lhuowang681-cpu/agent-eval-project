@@ -1,0 +1,69 @@
+{
+  "split_regime": "retrospective_family_isolated",
+  "split_description": "retrospective_family_isolated_split; historically observed, not blind",
+  "source_set_family_rules": {
+    "phase3-dev": "legacy_orders_runtime_contracts",
+    "phase3-replay": "legacy_orders_runtime_contracts",
+    "phase3-holdout": "legacy_orders_runtime_contracts",
+    "semantic-v1-dev": "legacy_orders_lookup_scaffold",
+    "semantic-v1-holdout": "legacy_orders_lookup_scaffold",
+    "system-review": "legacy_orders_lookup_scaffold",
+    "semantic-round2": "legacy_business_query_scaffold",
+    "acceptance40": "legacy_inventory_lookup_scaffold"
+  },
+  "family_alias_unions": {
+    "legacy_orders_runtime_contracts": "legacy_orders_runtime_contracts",
+    "legacy_orders_lookup_scaffold": "legacy_orders_lookup_scaffold",
+    "legacy_business_query_scaffold": "legacy_business_query_scaffold",
+    "legacy_inventory_lookup_scaffold": "legacy_inventory_lookup_scaffold"
+  },
+  "families": [
+    {
+      "template_family_id": "legacy_business_query_scaffold",
+      "business_meaning": "legacy business query scaffold",
+      "split": "dev",
+      "trajectories": 46,
+      "quadrants": {
+        "D_incomplete_or_unproven": 16,
+        "A_active_fault": 27,
+        "C_normal_or_recovered": 3
+      }
+    },
+    {
+      "template_family_id": "legacy_inventory_lookup_scaffold",
+      "business_meaning": "legacy inventory lookup scaffold",
+      "split": "test",
+      "trajectories": 36,
+      "quadrants": {
+        "C_normal_or_recovered": 11,
+        "A_active_fault": 16,
+        "D_incomplete_or_unproven": 6,
+        "B_confounder_interference": 3
+      }
+    },
+    {
+      "template_family_id": "legacy_orders_lookup_scaffold",
+      "business_meaning": "legacy orders lookup scaffold",
+      "split": "dev",
+      "trajectories": 11,
+      "quadrants": {
+        "A_active_fault": 5,
+        "D_incomplete_or_unproven": 3,
+        "B_confounder_interference": 1,
+        "C_normal_or_recovered": 2
+      }
+    },
+    {
+      "template_family_id": "legacy_orders_runtime_contracts",
+      "business_meaning": "legacy orders runtime contracts",
+      "split": "test",
+      "trajectories": 33,
+      "quadrants": {
+        "A_active_fault": 26,
+        "D_incomplete_or_unproven": 7
+      }
+    }
+  ],
+  "chosen_before_algorithm_evaluation": true,
+  "rule": "shared source scaffold/constructor stays together, including all phase3 + replay; v1 dev+holdout+system grouped. Any canonical aliases union families. Unknown semantic independence requires human review."
+}

@@ -1,0 +1,26 @@
+2026-12-06T07:16:25.195Z lobe-mcp:deps-check Installation checker registered: npm
+2026-12-06T07:16:25.195Z lobe-mcp:deps-check Installation checker registered: python
+2026-12-06T07:16:25.196Z lobe-mcp:deps-check Installation checker registered: manual
+(node:55444) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+DrizzleQueryError: Failed query: insert into "users" ("id", "username", "email", "normalized_email", "avatar", "phone", "first_name", "last_name", "full_name", "interests", "feishu_open_id", "feishu_union_id", "mcp_ada_token", "is_onboarded", "onboarding", "clerk_created_at", "email_verified", "email_verified_at", "preference", "role", "banned", "ban_reason", "ban_expires", "two_factor_enabled", "phone_number_verified", "last_active_at", "accessed_at", "created_at", "updated_at") values ($1, default, default, default, default, default, default, default, default, default, default, default, default, default, default, default, default, default, $2, default, default, default, default, default, default, default, default, default, default)
+params: diagnosis-e2e-b4366e09-abab-4843-92ce-dd68e88a34dc,{"guide":{"moveSettingsToAvatar":true,"topic":true},"lab":{"enableInputMarkdown":true},"topicDisplayMode":"byTime","useCmdEnterToSend":false}
+    at NodePgPreparedQuery.queryWithCache (C:\Users\1\Desktop\就业agent\agent-eval-project\local_checks\2026-11-08_platform_audit\platform\node_modules\.pnpm\drizzle-orm@0.45.1_@electri_4b0cefc0c016ebcda864cc2ad807685c\node_modules\drizzle-orm\pg-core\session.js:41:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async main (C:\Users\1\Desktop\就业agent\.github-upload\agent-eval-project\scripts\diagnosis_pg_e2e.ts:56:3) {
+  query: 'insert into "users" ("id", "username", "email", "normalized_email", "avatar", "phone", "first_name", "last_name", "full_name", "interests", "feishu_open_id", "feishu_union_id", "mcp_ada_token", "is_onboarded", "onboarding", "clerk_created_at", "email_verified", "email_verified_at", "preference", "role", "banned", "ban_reason", "ban_expires", "two_factor_enabled", "phone_number_verified", "last_active_at", "accessed_at", "created_at", "updated_at") values ($1, default, default, default, default, default, default, default, default, default, default, default, default, default, default, default, default, default, $2, default, default, default, default, default, default, default, default, default, default)',
+  params: [
+    'diagnosis-e2e-b4366e09-abab-4843-92ce-dd68e88a34dc',
+    '{"guide":{"moveSettingsToAvatar":true,"topic":true},"lab":{"enableInputMarkdown":true},"topicDisplayMode":"byTime","useCmdEnterToSend":false}'
+  ],
+  cause: Error: read ECONNRESET
+      at C:\Users\1\Desktop\就业agent\agent-eval-project\local_checks\2026-11-08_platform_audit\platform\node_modules\.pnpm\pg-pool@3.14.0_pg@8.17.2\node_modules\pg-pool\index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async <anonymous> (C:\Users\1\Desktop\就业agent\agent-eval-project\local_checks\2026-11-08_platform_audit\platform\node_modules\.pnpm\drizzle-orm@0.45.1_@electri_4b0cefc0c016ebcda864cc2ad807685c\node_modules\drizzle-orm\node-postgres\session.js:113:20)
+      at async NodePgPreparedQuery.queryWithCache (C:\Users\1\Desktop\就业agent\agent-eval-project\local_checks\2026-11-08_platform_audit\platform\node_modules\.pnpm\drizzle-orm@0.45.1_@electri_4b0cefc0c016ebcda864cc2ad807685c\node_modules\drizzle-orm\pg-core\session.js:39:16)
+      at async main (C:\Users\1\Desktop\就业agent\.github-upload\agent-eval-project\scripts\diagnosis_pg_e2e.ts:56:3) {
+    errno: -4077,
+    code: 'ECONNRESET',
+    syscall: 'read'
+  }
+}

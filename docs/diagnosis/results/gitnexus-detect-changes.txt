@@ -1,0 +1,12 @@
+
+  GitNexus Detect Changes (1.6.12)
+{"level":40,"time":1796541846863,"name":"gitnexus","msg":"GitNexus: non-ASCII path \"C:\\Users\\1\\Desktop\\就业agent\\agent-eval-project\\local_checks\\2026-11-08_platform_audit\\platform\\.gitnexus\\lbug\" could not be converted to an ASCII-safe form. LadybugDB may fail with \"Cannot open file.\" To fix: move the repo to a path without CJK/Unicode characters, or enable 8.3 short names on this volume (fsutil 8dot3name set 0)."}
+file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_round1/tooling/node_modules/gitnexus/dist/core/lbug/pool-adapter.js:592
+    return new Error(`LadybugDB unavailable for ${repoId}. Another process may be rebuilding the index. ` +
+           ^
+
+Error: LadybugDB unavailable for C:\Users\1\Desktop\就业agent\agent-eval-project\local_checks\2026-11-08_platform_audit\platform\.gitnexus\lbug. Another process may be rebuilding the index. Retry later. (Cannot create an empty database under READ ONLY mode.)
+    at ladybugUnavailableError (file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_round1/tooling/node_modules/gitnexus/dist/core/lbug/pool-adapter.js:592:12)
+    at doInitLbug (file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_round1/tooling/node_modules/gitnexus/dist/core/lbug/pool-adapter.js:736:23)
+
+Node.js v24.19.0

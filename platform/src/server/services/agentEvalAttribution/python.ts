@@ -12,6 +12,12 @@ import {
 import type { Diagnostic, Trajectory } from './contracts';
 
 const scriptDirectory = () => resolve(process.cwd(), 'scripts/eval-attribution');
+function reviewEngine() {
+  const engine = process.env.EVAL_ATTRIBUTION_REVIEW_ENGINE ?? 'legacy';
+  if (engine !== 'five_dimensions' && engine !== 'legacy')
+    throw new AttributionError('invalid_review_engine', 'Select five_dimensions or legacy');
+  return engine;
+}
 /** Code fingerprint makes results from different rule/reviewer versions different jobs. */
 export async function getEngineRevision() {
   const directory = scriptDirectory();
@@ -21,7 +27,7 @@ export async function getEngineRevision() {
   const sources = await Promise.all(
     files.map(async (name) => [name, await readFile(resolve(directory, name), 'utf8')]),
   );
-  return digest(sources);
+  return digest({ sources, reviewEngine: reviewEngine() });
 }
 
 export interface PythonOptions {
@@ -30,13 +36,15 @@ export interface PythonOptions {
 }
 
 /** Local fixed program + bounded JSON pipes. No shell, credentials, dotenv, arbitrary path or network service. */
-export async function runPython(
-  input: Trajectory,
-  options: PythonOptions = {},
-): Promise<Diagnostic> {
-  trajectorySchema.parse(input);
+async function runProgram<T>(
+  input: unknown,
+  options: PythonOptions,
+  script: 'adapter.py' | 'analysis_cli.py',
+  maxBytes: number,
+  validate: (value: unknown) => T,
+): Promise<T> {
   const serialized = JSON.stringify(input);
-  if (Buffer.byteLength(serialized) > MAX_TRACE_BYTES)
+  if (Buffer.byteLength(serialized) > maxBytes)
     throw new AttributionError('trace_too_large', 'Input exceeds the subprocess contract limit');
   const timeoutMs = options.timeoutMs ?? 15_000;
   if (!Number.isInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 30_000)
@@ -49,17 +57,18 @@ export async function runPython(
     PYTHONIOENCODING: 'utf-8',
     PYTHONNOUSERSITE: '1',
     PYTHONDONTWRITEBYTECODE: '1',
+    EVAL_ATTRIBUTION_REVIEW_ENGINE: reviewEngine(),
   };
   for (const name of ['PATH', 'SystemRoot', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'PATHEXT']) {
     if (process.env[name]) environment[name] = process.env[name];
   }
   const executable = options.executable ?? process.env.EVAL_ATTRIBUTION_PYTHON ?? 'python';
-  return new Promise<Diagnostic>((resolveResult, reject) => {
+  return new Promise<T>((resolveResult, reject) => {
     let settled = false;
     let outputBytes = 0;
     let stderrBytes = 0;
     const output: Buffer[] = [];
-    const child = spawn(executable, ['-E', '-s', '-X', 'utf8', resolve(directory, 'adapter.py')], {
+    const child = spawn(executable, ['-E', '-s', '-X', 'utf8', resolve(directory, script)], {
       // The app globally augments ProcessEnv with required browser-only flags. A child
       // process deliberately receives a smaller, credential-free environment instead.
       cwd: directory,
@@ -88,7 +97,7 @@ export async function runPython(
     child.stdin.on('error', () => fail('python_stdin', 'Python attribution input pipe failed'));
     child.stdout.on('data', (chunk: Buffer) => {
       outputBytes += chunk.length;
-      if (outputBytes > MAX_TRACE_BYTES)
+      if (outputBytes > maxBytes)
         fail('python_output_limit', 'Python attribution output exceeded 1 MiB');
       else output.push(chunk);
     });
@@ -106,12 +115,7 @@ export async function runPython(
       }
       try {
         const parsed: unknown = JSON.parse(Buffer.concat(output).toString('utf8'));
-        const diagnostic = validateDiagnostic(parsed, input);
-        if (diagnostic.jobExecution.status !== 'completed')
-          throw new AttributionError(
-            'python_analyzer',
-            'Python analyzer reported an execution error',
-          );
+        const diagnostic = validate(parsed);
         settled = true;
         resolveResult(diagnostic);
       } catch (error) {
@@ -123,4 +127,25 @@ export async function runPython(
     });
     child.stdin.end(serialized, 'utf8');
   });
+}
+
+export async function runPython(
+  input: Trajectory,
+  options: PythonOptions = {},
+): Promise<Diagnostic> {
+  trajectorySchema.parse(input);
+  return runProgram(input, options, 'adapter.py', MAX_TRACE_BYTES, (value) => {
+    const diagnostic = validateDiagnostic(value, input);
+    if (diagnostic.jobExecution.status !== 'completed')
+      throw new AttributionError('python_analyzer', 'Python analyzer reported an execution error');
+    return diagnostic;
+  });
+}
+
+export async function runPythonAnalysis<T>(
+  input: unknown,
+  validate: (value: unknown) => T,
+  options: PythonOptions = {},
+): Promise<T> {
+  return runProgram(input, options, 'analysis_cli.py', 16 * MAX_TRACE_BYTES, validate);
 }

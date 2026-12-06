@@ -1,0 +1,3118 @@
+{
+  "cases": 10,
+  "checks": {
+    "accessIsolation": true,
+    "duplicateAndLeaseProtection": true,
+    "fiveDimensionExplicitConfiguration": true,
+    "legacyRollbackQueryAndReport": true,
+    "partialCoverageLocalSupport": true,
+    "rejectedOrphanAndConflictingResultNotReported": true,
+    "scoreJudgeRunThreadMessagesUnchanged": true
+  },
+  "database": "Real isolated PostgreSQL; synthetic seeded persisted messages",
+  "engineBoundary": "five_dimensions explicitly enabled; production default remains legacy",
+  "inferenceCalls": 0,
+  "paidRequests": 0,
+  "records": [
+    {
+      "caseId": "case_O99DiapJbZiX",
+      "name": "normal_passed",
+      "passed": true,
+      "runId": "run_joOgpJRnYIsD",
+      "threadId": "thd_oeXTSSU3Fr5V98fM",
+      "topicId": "tpc_2Z8k3GutR4Lb",
+      "batchPolicySkipped": true,
+      "passedCaseDirectDiagnosisRejected": true,
+      "report": {
+        "schemaVersion": 1,
+        "summary": {
+          "inputItems": 0,
+          "rawAcceptedEvents": 0,
+          "uniqueEvents": 0,
+          "patterns": 0,
+          "duplicateAcceptedEvents": 0,
+          "conflictingAcceptedEvents": 0,
+          "conflictingEventIdentities": 0,
+          "executionTasks": 0,
+          "distinctBusinessCaseIds": 0,
+          "skipped": 0,
+          "errors": 0
+        },
+        "events": [],
+        "groups": [],
+        "skipped": [],
+        "errors": [],
+        "auditIndex": [],
+        "rootCause": null,
+        "moduleId": null,
+        "algorithmSha256": "0fd157730046c0c6cf9de3dac69a77d9dde1172a99d3defcce9afbe87c238e72",
+        "limitations": [
+          "Only accepted five-dimension execution observations are counted; old results are legacy_unreviewed.",
+          "Task result is the recorded evaluation outcome, not proof of causal impact.",
+          "Severity=1 is an explicitly unknown baseline placeholder, not measured severity.",
+          "Missing environment is conservatively isolated, not inferred to be the same environment.",
+          "Recovery is unknown without adequate matching later success or complete trace; historical recoveryRate uses all events, knownRecoveryRate excludes unknowns.",
+          "Error context is a hash of the failure envelope; raw error text and diagnostic summaries are not grouping truth.",
+          "Representative text uses bounded tool/failure facts, not an independently verified semantic representativeness score."
+        ],
+        "runId": "run_joOgpJRnYIsD",
+        "jobCounts": {
+          "total": 0,
+          "pending": 0,
+          "processing": 0,
+          "success": 0,
+          "error": 0
+        },
+        "jobs": []
+      }
+    },
+    {
+      "caseId": "case_yxbG1kXIv6aW",
+      "name": "normal_quality_failed",
+      "passed": false,
+      "runId": "run_PqSQCMcWJAbL",
+      "threadId": "thd_GvArsSFAecsgGlwW",
+      "topicId": "tpc_wuUJkKcL9M4b",
+      "jobId": "b66b0f93-bc6f-5a16-aa34-e2d2b8c3170f",
+      "job": {
+        "id": "b66b0f93-bc6f-5a16-aa34-e2d2b8c3170f",
+        "status": "success",
+        "createdAt": "2026-12-06T07:18:00.235Z",
+        "updatedAt": "2026-12-06T07:18:00.319Z",
+        "error": null,
+        "inputDigest": "8435684dfb65e6afa1854b971144b3775fed63945a3325b3df3987591d36628d",
+        "scope": {
+          "runId": "run_PqSQCMcWJAbL",
+          "caseId": "case_yxbG1kXIv6aW",
+          "topicId": "tpc_wuUJkKcL9M4b",
+          "threadId": "thd_GvArsSFAecsgGlwW",
+          "operationId": "operation-run_PqSQCMcWJAbL",
+          "traceIds": []
+        },
+        "trajectoryId": "eval:run_PqSQCMcWJAbL:case_yxbG1kXIv6aW:tpc_wuUJkKcL9M4b:thd_GvArsSFAecsgGlwW",
+        "engineRevision": "ddb8cbeb4e694c281c54c702abf8d0b036f93e375e66ad3394c22ef34af3701d",
+        "result": {
+          "schemaVersion": 1,
+          "trajectoryId": "eval:run_PqSQCMcWJAbL:case_yxbG1kXIv6aW:tpc_wuUJkKcL9M4b:thd_GvArsSFAecsgGlwW",
+          "inputDigest": "8435684dfb65e6afa1854b971144b3775fed63945a3325b3df3987591d36628d",
+          "scope": {
+            "runId": "run_PqSQCMcWJAbL",
+            "caseId": "case_yxbG1kXIv6aW",
+            "topicId": "tpc_wuUJkKcL9M4b",
+            "threadId": "thd_GvArsSFAecsgGlwW",
+            "operationId": "operation-run_PqSQCMcWJAbL",
+            "traceIds": []
+          },
+          "jobExecution": {
+            "status": "completed",
+            "errors": []
+          },
+          "diagnosis": {
+            "status": "unknown",
+            "category": null,
+            "moduleId": null,
+            "claimLevel": "observation",
+            "summary": "No supported local execution failure.",
+            "evidenceRefs": [],
+            "reasonCodes": [
+              "no_supported_failure_signal",
+              "incomplete_source_coverage"
+            ]
+          },
+          "observations": [],
+          "coverage": {
+            "source": "database_messages",
+            "complete": false,
+            "warnings": [
+              "operation_events_unavailable",
+              "provider_request_payload_unavailable",
+              "trace_id_unavailable"
+            ]
+          },
+          "provenance": {
+            "rulesVersion": "round1-structured-v1",
+            "sourceSha256": "e90af4f86bbafdfdcab9a248b27a1854d4641036cbae63dda0ccdbdd597d9611"
+          },
+          "review": {
+            "existence": {
+              "status": "not_applicable",
+              "issues": []
+            },
+            "support": {
+              "status": "not_applicable",
+              "issues": []
+            }
+          },
+          "audit": {
+            "reviewVersion": 2,
+            "engine": "five_dimensions",
+            "reviews": []
+          }
+        }
+      },
+      "trace": {
+        "schemaVersion": 1,
+        "trajectoryId": "eval:run_PqSQCMcWJAbL:case_yxbG1kXIv6aW:tpc_wuUJkKcL9M4b:thd_GvArsSFAecsgGlwW",
+        "inputDigest": "8435684dfb65e6afa1854b971144b3775fed63945a3325b3df3987591d36628d",
+        "scope": {
+          "runId": "run_PqSQCMcWJAbL",
+          "caseId": "case_yxbG1kXIv6aW",
+          "topicId": "tpc_wuUJkKcL9M4b",
+          "threadId": "thd_GvArsSFAecsgGlwW",
+          "operationId": "operation-run_PqSQCMcWJAbL",
+          "traceIds": []
+        },
+        "nodes": [
+          {
+            "id": "message:msg_8UuEqb7QUueP",
+            "messageId": "msg_8UuEqb7QUueP",
+            "parentId": null,
+            "role": "user",
+            "content": "{\"orderId\":\"case_yxbG1kXIv6aW\",\"year\":2026}",
+            "sourcePointer": "messages/msg_8UuEqb7QUueP",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 0,
+            "createdAt": "2026-12-06T07:17:59.896Z"
+          },
+          {
+            "id": "message:msg_C9GMS8J0ZvDq",
+            "messageId": "msg_C9GMS8J0ZvDq",
+            "parentId": "message:msg_8UuEqb7QUueP",
+            "role": "assistant",
+            "content": "Calling the local order tool.",
+            "sourcePointer": "messages/msg_C9GMS8J0ZvDq",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 1,
+            "createdAt": "2026-12-06T07:17:59.906Z"
+          },
+          {
+            "id": "call:msg_C9GMS8J0ZvDq:0",
+            "messageId": "msg_C9GMS8J0ZvDq",
+            "parentId": "message:msg_C9GMS8J0ZvDq",
+            "role": "call",
+            "content": "",
+            "sourcePointer": "messages/msg_C9GMS8J0ZvDq/tools/0",
+            "errorSourcePointer": null,
+            "toolCallId": "success-0",
+            "toolSource": "mcp",
+            "toolName": "orders____lookup",
+            "arguments": "{\"orderId\":\"case_yxbG1kXIv6aW\",\"year\":2026}",
+            "error": null,
+            "traceId": null,
+            "sequence": 2,
+            "createdAt": "2026-12-06T07:17:59.906Z"
+          },
+          {
+            "id": "message:msg_AxCiVi8mvlpj",
+            "messageId": "msg_AxCiVi8mvlpj",
+            "parentId": "message:msg_C9GMS8J0ZvDq",
+            "role": "tool",
+            "content": "{\"data\":{\"orderId\":\"case_yxbG1kXIv6aW\",\"status\":\"pending\"},\"success\":true}",
+            "sourcePointer": "messages/msg_AxCiVi8mvlpj",
+            "errorSourcePointer": null,
+            "toolCallId": "success-0",
+            "toolSource": "mcp",
+            "toolName": "orders____lookup",
+            "arguments": "{\"orderId\":\"case_yxbG1kXIv6aW\",\"year\":2026}",
+            "error": null,
+            "traceId": null,
+            "sequence": 3,
+            "createdAt": "2026-12-06T07:17:59.916Z"
+          },
+          {
+            "id": "message:msg_mKPYZbXa6SVE",
+            "messageId": "msg_mKPYZbXa6SVE",
+            "parentId": "message:msg_AxCiVi8mvlpj",
+            "role": "assistant",
+            "content": "{\"orderId\":\"case_yxbG1kXIv6aW\",\"status\":\"pending\"}",
+            "sourcePointer": "messages/msg_mKPYZbXa6SVE",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 4,
+            "createdAt": "2026-12-06T07:17:59.926Z"
+          }
+        ],
+        "coverage": {
+          "source": "database_messages",
+          "complete": false,
+          "warnings": [
+            "operation_events_unavailable",
+            "provider_request_payload_unavailable",
+            "trace_id_unavailable"
+          ]
+        },
+        "evaluation": {
+          "status": "failed",
+          "score": 0,
+          "task": "Look up the order status using the available local tools.",
+          "expected": "pending",
+          "actual": "{\"orderId\":\"case_yxbG1kXIv6aW\",\"status\":\"pending\"}",
+          "criteria": null
+        }
+      },
+      "report": {
+        "schemaVersion": 1,
+        "summary": {
+          "inputItems": 1,
+          "rawAcceptedEvents": 0,
+          "uniqueEvents": 0,
+          "patterns": 0,
+          "duplicateAcceptedEvents": 0,
+          "conflictingAcceptedEvents": 0,
+          "conflictingEventIdentities": 0,
+          "executionTasks": 0,
+          "distinctBusinessCaseIds": 0,
+          "skipped": 0,
+          "errors": 0
+        },
+        "events": [],
+        "groups": [],
+        "skipped": [],
+        "errors": [],
+        "auditIndex": [
+          {
+            "itemIndex": 0,
+            "jobId": "b66b0f93-bc6f-5a16-aa34-e2d2b8c3170f",
+            "engineRevision": "ddb8cbeb4e694c281c54c702abf8d0b036f93e375e66ad3394c22ef34af3701d",
+            "trajectoryId": "eval:run_PqSQCMcWJAbL:case_yxbG1kXIv6aW:tpc_wuUJkKcL9M4b:thd_GvArsSFAecsgGlwW",
+            "audit": {
+              "reviewVersion": 2,
+              "engine": "five_dimensions",
+              "reviews": []
+            }
+          }
+        ],
+        "rootCause": null,
+        "moduleId": null,
+        "algorithmSha256": "0fd157730046c0c6cf9de3dac69a77d9dde1172a99d3defcce9afbe87c238e72",
+        "limitations": [
+          "Only accepted five-dimension execution observations are counted; old results are legacy_unreviewed.",
+          "Task result is the recorded evaluation outcome, not proof of causal impact.",
+          "Severity=1 is an explicitly unknown baseline placeholder, not measured severity.",
+          "Missing environment is conservatively isolated, not inferred to be the same environment.",
+          "Recovery is unknown without adequate matching later success or complete trace; historical recoveryRate uses all events, knownRecoveryRate excludes unknowns.",
+          "Error context is a hash of the failure envelope; raw error text and diagnostic summaries are not grouping truth.",
+          "Representative text uses bounded tool/failure facts, not an independently verified semantic representativeness score."
+        ],
+        "runId": "run_PqSQCMcWJAbL",
+        "jobCounts": {
+          "total": 1,
+          "pending": 0,
+          "processing": 0,
+          "success": 1,
+          "error": 0
+        },
+        "jobs": [
+          {
+            "id": "b66b0f93-bc6f-5a16-aa34-e2d2b8c3170f",
+            "status": "success",
+            "engineRevision": "ddb8cbeb4e694c281c54c702abf8d0b036f93e375e66ad3394c22ef34af3701d"
+          }
+        ]
+      },
+      "concurrentClaims": [
+        true,
+        false
+      ]
+    },
+    {
+      "caseId": "case_pWT2Du4NTla8",
+      "name": "explicit_partial",
+      "passed": false,
+      "runId": "run_07puGteJLz7m",
+      "threadId": "thd_yccnMG7mNhOmoiKj",
+      "topicId": "tpc_xwnzUTLWhLBJ",
+      "jobId": "1a952f0d-b0e7-5914-a44b-e932d10c6470",
+      "job": {
+        "id": "1a952f0d-b0e7-5914-a44b-e932d10c6470",
+        "status": "success",
+        "createdAt": "2026-12-06T07:18:00.521Z",
+        "updatedAt": "2026-12-06T07:18:00.604Z",
+        "error": null,
+        "inputDigest": "9d1b62b4bbc950a590029a24eee5f4c4a7b133b3e0ec2e2ca9b28dc02f6851ad",
+        "scope": {
+          "runId": "run_07puGteJLz7m",
+          "caseId": "case_pWT2Du4NTla8",
+          "topicId": "tpc_xwnzUTLWhLBJ",
+          "threadId": "thd_yccnMG7mNhOmoiKj",
+          "operationId": "operation-run_07puGteJLz7m",
+          "traceIds": []
+        },
+        "trajectoryId": "eval:run_07puGteJLz7m:case_pWT2Du4NTla8:tpc_xwnzUTLWhLBJ:thd_yccnMG7mNhOmoiKj",
+        "engineRevision": "ddb8cbeb4e694c281c54c702abf8d0b036f93e375e66ad3394c22ef34af3701d",
+        "result": {
+          "schemaVersion": 1,
+          "trajectoryId": "eval:run_07puGteJLz7m:case_pWT2Du4NTla8:tpc_xwnzUTLWhLBJ:thd_yccnMG7mNhOmoiKj",
+          "inputDigest": "9d1b62b4bbc950a590029a24eee5f4c4a7b133b3e0ec2e2ca9b28dc02f6851ad",
+          "scope": {
+            "runId": "run_07puGteJLz7m",
+            "caseId": "case_pWT2Du4NTla8",
+            "topicId": "tpc_xwnzUTLWhLBJ",
+            "threadId": "thd_yccnMG7mNhOmoiKj",
+            "operationId": "operation-run_07puGteJLz7m",
+            "traceIds": []
+          },
+          "jobExecution": {
+            "status": "completed",
+            "errors": []
+          },
+          "diagnosis": {
+            "status": "needs_review",
+            "category": "observed_execution_failure",
+            "moduleId": null,
+            "claimLevel": "observation",
+            "summary": "Audited local execution failures; causal owner unknown.",
+            "evidenceRefs": [
+              {
+                "nodeId": "message:msg_NTY7GUL4ha4V",
+                "field": "error",
+                "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+              }
+            ],
+            "reasonCodes": [
+              "causal_owner_unconfirmed",
+              "incomplete_source_coverage"
+            ]
+          },
+          "observations": [
+            {
+              "category": "observed_execution_failure",
+              "moduleId": null,
+              "claimLevel": "observation",
+              "summary": "Original cited field records an execution failure; causal owner unknown.",
+              "evidenceRefs": [
+                {
+                  "nodeId": "message:msg_NTY7GUL4ha4V",
+                  "field": "error",
+                  "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+                }
+              ],
+              "nodeId": "message:msg_NTY7GUL4ha4V"
+            }
+          ],
+          "coverage": {
+            "source": "database_messages",
+            "complete": false,
+            "warnings": [
+              "operation_events_unavailable",
+              "provider_request_payload_unavailable",
+              "trace_id_unavailable"
+            ]
+          },
+          "provenance": {
+            "rulesVersion": "round1-structured-v1",
+            "sourceSha256": "e90af4f86bbafdfdcab9a248b27a1854d4641036cbae63dda0ccdbdd597d9611"
+          },
+          "review": {
+            "existence": {
+              "status": "valid",
+              "issues": []
+            },
+            "support": {
+              "status": "supported",
+              "issues": []
+            }
+          },
+          "audit": {
+            "reviewVersion": 2,
+            "engine": "five_dimensions",
+            "reviews": [
+              {
+                "candidateIndex": 0,
+                "candidate": {
+                  "summary": "外部工具网络或服务异常 (observed failure; causal owner unconfirmed)",
+                  "category": "external_transport",
+                  "moduleId": null,
+                  "claimLevel": "observation",
+                  "evidenceRefs": [
+                    {
+                      "field": "error",
+                      "quote": "{\"message\": \"service unavailable\", \"status\": 503}",
+                      "nodeId": "message:msg_NTY7GUL4ha4V"
+                    },
+                    {
+                      "field": "arguments",
+                      "quote": "{\"orderId\":\"case_pWT2Du4NTla8\",\"year\":2026}",
+                      "nodeId": "call:msg_ASuQiifAlw7L:0"
+                    }
+                  ]
+                },
+                "existence": "valid",
+                "source": "known_with_partial_trace",
+                "localSupport": "supported",
+                "causalSupport": "insufficient",
+                "global": {
+                  "source": "database_messages",
+                  "complete": false,
+                  "warnings": [
+                    "operation_events_unavailable",
+                    "provider_request_payload_unavailable",
+                    "trace_id_unavailable"
+                  ]
+                },
+                "decision": "supported",
+                "observations": [
+                  {
+                    "category": "observed_execution_failure",
+                    "moduleId": null,
+                    "claimLevel": "observation",
+                    "nodeId": "message:msg_NTY7GUL4ha4V",
+                    "summary": "Original cited field records an execution failure; causal owner unknown.",
+                    "evidenceRefs": [
+                      {
+                        "nodeId": "message:msg_NTY7GUL4ha4V",
+                        "field": "error",
+                        "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+                      }
+                    ]
+                  }
+                ],
+                "issues": []
+              }
+            ]
+          }
+        }
+      },
+      "trace": {
+        "schemaVersion": 1,
+        "trajectoryId": "eval:run_07puGteJLz7m:case_pWT2Du4NTla8:tpc_xwnzUTLWhLBJ:thd_yccnMG7mNhOmoiKj",
+        "inputDigest": "9d1b62b4bbc950a590029a24eee5f4c4a7b133b3e0ec2e2ca9b28dc02f6851ad",
+        "scope": {
+          "runId": "run_07puGteJLz7m",
+          "caseId": "case_pWT2Du4NTla8",
+          "topicId": "tpc_xwnzUTLWhLBJ",
+          "threadId": "thd_yccnMG7mNhOmoiKj",
+          "operationId": "operation-run_07puGteJLz7m",
+          "traceIds": []
+        },
+        "nodes": [
+          {
+            "id": "message:msg_yqi8kRJtNVMb",
+            "messageId": "msg_yqi8kRJtNVMb",
+            "parentId": null,
+            "role": "user",
+            "content": "{\"orderId\":\"case_pWT2Du4NTla8\",\"year\":2026}",
+            "sourcePointer": "messages/msg_yqi8kRJtNVMb",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 0,
+            "createdAt": "2026-12-06T07:17:59.916Z"
+          },
+          {
+            "id": "message:msg_ASuQiifAlw7L",
+            "messageId": "msg_ASuQiifAlw7L",
+            "parentId": "message:msg_yqi8kRJtNVMb",
+            "role": "assistant",
+            "content": "Calling the local order tool.",
+            "sourcePointer": "messages/msg_ASuQiifAlw7L",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 1,
+            "createdAt": "2026-12-06T07:17:59.926Z"
+          },
+          {
+            "id": "call:msg_ASuQiifAlw7L:0",
+            "messageId": "msg_ASuQiifAlw7L",
+            "parentId": "message:msg_ASuQiifAlw7L",
+            "role": "call",
+            "content": "",
+            "sourcePointer": "messages/msg_ASuQiifAlw7L/tools/0",
+            "errorSourcePointer": null,
+            "toolCallId": "failure-0",
+            "toolSource": "mcp",
+            "toolName": "orders____lookup",
+            "arguments": "{\"orderId\":\"case_pWT2Du4NTla8\",\"year\":2026}",
+            "error": null,
+            "traceId": null,
+            "sequence": 2,
+            "createdAt": "2026-12-06T07:17:59.926Z"
+          },
+          {
+            "id": "message:msg_NTY7GUL4ha4V",
+            "messageId": "msg_NTY7GUL4ha4V",
+            "parentId": "message:msg_ASuQiifAlw7L",
+            "role": "tool",
+            "content": "{\"error\":\"service unavailable\",\"status\":503,\"success\":false}",
+            "sourcePointer": "messages/msg_NTY7GUL4ha4V",
+            "errorSourcePointer": "message_plugins/msg_NTY7GUL4ha4V/error",
+            "toolCallId": "failure-0",
+            "toolSource": "mcp",
+            "toolName": "orders____lookup",
+            "arguments": "{\"orderId\":\"case_pWT2Du4NTla8\",\"year\":2026}",
+            "error": {
+              "status": 503,
+              "message": "service unavailable"
+            },
+            "traceId": null,
+            "sequence": 3,
+            "createdAt": "2026-12-06T07:17:59.936Z"
+          },
+          {
+            "id": "message:msg_PHwFo2hGNQfz",
+            "messageId": "msg_PHwFo2hGNQfz",
+            "parentId": "message:msg_NTY7GUL4ha4V",
+            "role": "assistant",
+            "content": "{\"orderId\":\"case_pWT2Du4NTla8\",\"status\":\"pending\"}",
+            "sourcePointer": "messages/msg_PHwFo2hGNQfz",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 4,
+            "createdAt": "2026-12-06T07:17:59.946Z"
+          }
+        ],
+        "coverage": {
+          "source": "database_messages",
+          "complete": false,
+          "warnings": [
+            "operation_events_unavailable",
+            "provider_request_payload_unavailable",
+            "trace_id_unavailable"
+          ]
+        },
+        "evaluation": {
+          "status": "failed",
+          "score": 0,
+          "task": "Look up the order status using the available local tools.",
+          "expected": "pending",
+          "actual": "{\"orderId\":\"case_pWT2Du4NTla8\",\"status\":\"pending\"}",
+          "criteria": null
+        }
+      },
+      "report": {
+        "schemaVersion": 1,
+        "summary": {
+          "inputItems": 1,
+          "rawAcceptedEvents": 1,
+          "uniqueEvents": 1,
+          "patterns": 1,
+          "duplicateAcceptedEvents": 0,
+          "conflictingAcceptedEvents": 0,
+          "conflictingEventIdentities": 0,
+          "executionTasks": 1,
+          "distinctBusinessCaseIds": 1,
+          "skipped": 0,
+          "errors": 0
+        },
+        "events": [
+          {
+            "eventId": "d22128ac8cee5c2ef143fcd34ea0652ad88c73a4cab81779277a47dd0098dcee",
+            "runId": "run_07puGteJLz7m",
+            "caseId": "case_pWT2Du4NTla8",
+            "threadId": "thd_yccnMG7mNhOmoiKj",
+            "toolCallId": "failure-0",
+            "nodeId": "message:msg_NTY7GUL4ha4V",
+            "traceId": "eval:run_07puGteJLz7m:case_pWT2Du4NTla8:tpc_xwnzUTLWhLBJ:thd_yccnMG7mNhOmoiKj",
+            "signature": "observed_execution_failure",
+            "source": "mcp",
+            "tool": "orders____lookup",
+            "operation": "lookup",
+            "environment": "isolated-test",
+            "errorContext": "d0499b483394157fffe2920636f23c01eb1f8ed17d818b77d3ed33dc99382c30",
+            "recovered": null,
+            "taskResult": "failed",
+            "severity": 1,
+            "severityKnown": false,
+            "evidenceQuality": 1,
+            "text": "Observed execution failure in orders____lookup",
+            "evidenceRefs": [
+              {
+                "nodeId": "message:msg_NTY7GUL4ha4V",
+                "field": "error",
+                "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+              }
+            ],
+            "rootCause": null,
+            "moduleId": null
+          }
+        ],
+        "groups": [
+          {
+            "pattern": {
+              "signature": "observed_execution_failure",
+              "source": "mcp",
+              "tool": "orders____lookup",
+              "operation": "lookup",
+              "environment": "isolated-test",
+              "errorContext": "d0499b483394157fffe2920636f23c01eb1f8ed17d818b77d3ed33dc99382c30"
+            },
+            "rootCause": null,
+            "hypothesesStatus": "unconfirmed",
+            "rawEvents": 1,
+            "uniqueEvents": 1,
+            "tasks": 1,
+            "recoveredEvents": 0,
+            "recoveryRate": 0,
+            "failedTasks": 1,
+            "unknownTaskOutcomes": 0,
+            "taskFailureRate": 1,
+            "severityDistribution": {
+              "1": 1
+            },
+            "maxSeverity": 1,
+            "typicalSeverity": 1,
+            "typicalTrace": "eval:run_07puGteJLz7m:case_pWT2Du4NTla8:tpc_xwnzUTLWhLBJ:thd_yccnMG7mNhOmoiKj",
+            "debugTrace": "eval:run_07puGteJLz7m:case_pWT2Du4NTla8:tpc_xwnzUTLWhLBJ:thd_yccnMG7mNhOmoiKj",
+            "worstTrace": "eval:run_07puGteJLz7m:case_pWT2Du4NTla8:tpc_xwnzUTLWhLBJ:thd_yccnMG7mNhOmoiKj",
+            "evidenceQualityDistribution": {
+              "1": 1
+            },
+            "priority": {
+              "agentCode": "review_evidence_before_code_change",
+              "stability": "retry_fallback_replace_or_operate"
+            },
+            "uncertainty": "Same pattern is not proof of shared mechanism; observed task failures are not causal attribution.",
+            "unknownRecoveryEvents": 1,
+            "knownRecoveryRate": null,
+            "severityKnown": false,
+            "moduleId": null
+          }
+        ],
+        "skipped": [],
+        "errors": [],
+        "auditIndex": [
+          {
+            "itemIndex": 0,
+            "jobId": "1a952f0d-b0e7-5914-a44b-e932d10c6470",
+            "engineRevision": "ddb8cbeb4e694c281c54c702abf8d0b036f93e375e66ad3394c22ef34af3701d",
+            "trajectoryId": "eval:run_07puGteJLz7m:case_pWT2Du4NTla8:tpc_xwnzUTLWhLBJ:thd_yccnMG7mNhOmoiKj",
+            "audit": {
+              "reviewVersion": 2,
+              "engine": "five_dimensions",
+              "reviews": [
+                {
+                  "candidateIndex": 0,
+                  "candidate": {
+                    "summary": "外部工具网络或服务异常 (observed failure; causal owner unconfirmed)",
+                    "category": "external_transport",
+                    "moduleId": null,
+                    "claimLevel": "observation",
+                    "evidenceRefs": [
+                      {
+                        "field": "error",
+                        "quote": "{\"message\": \"service unavailable\", \"status\": 503}",
+                        "nodeId": "message:msg_NTY7GUL4ha4V"
+                      },
+                      {
+                        "field": "arguments",
+                        "quote": "{\"orderId\":\"case_pWT2Du4NTla8\",\"year\":2026}",
+                        "nodeId": "call:msg_ASuQiifAlw7L:0"
+                      }
+                    ]
+                  },
+                  "existence": "valid",
+                  "source": "known_with_partial_trace",
+                  "localSupport": "supported",
+                  "causalSupport": "insufficient",
+                  "global": {
+                    "source": "database_messages",
+                    "complete": false,
+                    "warnings": [
+                      "operation_events_unavailable",
+                      "provider_request_payload_unavailable",
+                      "trace_id_unavailable"
+                    ]
+                  },
+                  "decision": "supported",
+                  "observations": [
+                    {
+                      "category": "observed_execution_failure",
+                      "moduleId": null,
+                      "claimLevel": "observation",
+                      "nodeId": "message:msg_NTY7GUL4ha4V",
+                      "summary": "Original cited field records an execution failure; causal owner unknown.",
+                      "evidenceRefs": [
+                        {
+                          "nodeId": "message:msg_NTY7GUL4ha4V",
+                          "field": "error",
+                          "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+                        }
+                      ]
+                    }
+                  ],
+                  "issues": []
+                }
+              ]
+            }
+          }
+        ],
+        "rootCause": null,
+        "moduleId": null,
+        "algorithmSha256": "0fd157730046c0c6cf9de3dac69a77d9dde1172a99d3defcce9afbe87c238e72",
+        "limitations": [
+          "Only accepted five-dimension execution observations are counted; old results are legacy_unreviewed.",
+          "Task result is the recorded evaluation outcome, not proof of causal impact.",
+          "Severity=1 is an explicitly unknown baseline placeholder, not measured severity.",
+          "Missing environment is conservatively isolated, not inferred to be the same environment.",
+          "Recovery is unknown without adequate matching later success or complete trace; historical recoveryRate uses all events, knownRecoveryRate excludes unknowns.",
+          "Error context is a hash of the failure envelope; raw error text and diagnostic summaries are not grouping truth.",
+          "Representative text uses bounded tool/failure facts, not an independently verified semantic representativeness score."
+        ],
+        "runId": "run_07puGteJLz7m",
+        "jobCounts": {
+          "total": 1,
+          "pending": 0,
+          "processing": 0,
+          "success": 1,
+          "error": 0
+        },
+        "jobs": [
+          {
+            "id": "1a952f0d-b0e7-5914-a44b-e932d10c6470",
+            "status": "success",
+            "engineRevision": "ddb8cbeb4e694c281c54c702abf8d0b036f93e375e66ad3394c22ef34af3701d"
+          }
+        ]
+      },
+      "concurrentClaims": [
+        true,
+        false
+      ]
+    },
+    {
+      "caseId": "case_Yam0dffsEZ0G",
+      "name": "multi_rejected_and_orphan",
+      "passed": false,
+      "runId": "run_b17qtWFDkB5P",
+      "threadId": "thd_3OgeLk6TZcSvAHHz",
+      "topicId": "tpc_bYBynIW3KPGf",
+      "jobId": "f3469f35-bc9e-5f8b-af7d-287acad811fd",
+      "job": {
+        "id": "f3469f35-bc9e-5f8b-af7d-287acad811fd",
+        "status": "success",
+        "createdAt": "2026-12-06T07:18:00.797Z",
+        "updatedAt": "2026-12-06T07:18:00.878Z",
+        "error": null,
+        "inputDigest": "5362f95174c243a7b741778236d389c483ef465167f1b8641e1a589236e59ce8",
+        "scope": {
+          "runId": "run_b17qtWFDkB5P",
+          "caseId": "case_Yam0dffsEZ0G",
+          "topicId": "tpc_bYBynIW3KPGf",
+          "threadId": "thd_3OgeLk6TZcSvAHHz",
+          "operationId": "operation-run_b17qtWFDkB5P",
+          "traceIds": []
+        },
+        "trajectoryId": "eval:run_b17qtWFDkB5P:case_Yam0dffsEZ0G:tpc_bYBynIW3KPGf:thd_3OgeLk6TZcSvAHHz",
+        "engineRevision": "ddb8cbeb4e694c281c54c702abf8d0b036f93e375e66ad3394c22ef34af3701d",
+        "result": {
+          "schemaVersion": 1,
+          "trajectoryId": "eval:run_b17qtWFDkB5P:case_Yam0dffsEZ0G:tpc_bYBynIW3KPGf:thd_3OgeLk6TZcSvAHHz",
+          "inputDigest": "5362f95174c243a7b741778236d389c483ef465167f1b8641e1a589236e59ce8",
+          "scope": {
+            "runId": "run_b17qtWFDkB5P",
+            "caseId": "case_Yam0dffsEZ0G",
+            "topicId": "tpc_bYBynIW3KPGf",
+            "threadId": "thd_3OgeLk6TZcSvAHHz",
+            "operationId": "operation-run_b17qtWFDkB5P",
+            "traceIds": []
+          },
+          "jobExecution": {
+            "status": "completed",
+            "errors": []
+          },
+          "diagnosis": {
+            "status": "needs_review",
+            "category": "observed_execution_failure",
+            "moduleId": null,
+            "claimLevel": "observation",
+            "summary": "Audited local execution failures; causal owner unknown.",
+            "evidenceRefs": [
+              {
+                "nodeId": "message:msg_QLALfGL1FbJw",
+                "field": "error",
+                "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+              }
+            ],
+            "reasonCodes": [
+              "causal_owner_unconfirmed",
+              "incomplete_source_coverage",
+              "evidence_review_not_supported"
+            ]
+          },
+          "observations": [
+            {
+              "category": "observed_execution_failure",
+              "moduleId": null,
+              "claimLevel": "observation",
+              "summary": "Original cited field records an execution failure; causal owner unknown.",
+              "evidenceRefs": [
+                {
+                  "nodeId": "message:msg_QLALfGL1FbJw",
+                  "field": "error",
+                  "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+                }
+              ],
+              "nodeId": "message:msg_QLALfGL1FbJw"
+            }
+          ],
+          "coverage": {
+            "source": "database_messages",
+            "complete": false,
+            "warnings": [
+              "missing_or_ambiguous_tool_call",
+              "operation_events_unavailable",
+              "provider_request_payload_unavailable",
+              "trace_id_unavailable"
+            ]
+          },
+          "provenance": {
+            "rulesVersion": "round1-structured-v1",
+            "sourceSha256": "e90af4f86bbafdfdcab9a248b27a1854d4641036cbae63dda0ccdbdd597d9611"
+          },
+          "review": {
+            "existence": {
+              "status": "valid",
+              "issues": [
+                {
+                  "code": "conflicting_results_for_call",
+                  "nodeId": null,
+                  "message": "conflicting_results_for_call"
+                }
+              ]
+            },
+            "support": {
+              "status": "supported",
+              "issues": [
+                {
+                  "code": "conflicting_results_for_call",
+                  "nodeId": null,
+                  "message": "conflicting_results_for_call"
+                }
+              ]
+            }
+          },
+          "audit": {
+            "reviewVersion": 2,
+            "engine": "five_dimensions",
+            "reviews": [
+              {
+                "candidateIndex": 0,
+                "candidate": {
+                  "summary": "外部工具网络或服务异常 (observed failure; causal owner unconfirmed)",
+                  "category": "external_transport",
+                  "moduleId": null,
+                  "claimLevel": "observation",
+                  "evidenceRefs": [
+                    {
+                      "field": "error",
+                      "quote": "{\"message\": \"service unavailable\", \"status\": 503}",
+                      "nodeId": "message:msg_QLALfGL1FbJw"
+                    },
+                    {
+                      "field": "arguments",
+                      "quote": "{\"orderId\":\"case_Yam0dffsEZ0G\",\"year\":2026}",
+                      "nodeId": "call:msg_KFAP7V66qul4:0"
+                    }
+                  ]
+                },
+                "existence": "valid",
+                "source": "known_with_partial_trace",
+                "localSupport": "supported",
+                "causalSupport": "insufficient",
+                "global": {
+                  "source": "database_messages",
+                  "complete": false,
+                  "warnings": [
+                    "missing_or_ambiguous_tool_call",
+                    "operation_events_unavailable",
+                    "provider_request_payload_unavailable",
+                    "trace_id_unavailable"
+                  ]
+                },
+                "decision": "supported",
+                "observations": [
+                  {
+                    "category": "observed_execution_failure",
+                    "moduleId": null,
+                    "claimLevel": "observation",
+                    "nodeId": "message:msg_QLALfGL1FbJw",
+                    "summary": "Original cited field records an execution failure; causal owner unknown.",
+                    "evidenceRefs": [
+                      {
+                        "nodeId": "message:msg_QLALfGL1FbJw",
+                        "field": "error",
+                        "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+                      }
+                    ]
+                  }
+                ],
+                "issues": []
+              },
+              {
+                "candidateIndex": 1,
+                "candidate": {
+                  "summary": "外部工具网络或服务异常 (observed failure; causal owner unconfirmed)",
+                  "category": "external_transport",
+                  "moduleId": null,
+                  "claimLevel": "observation",
+                  "evidenceRefs": [
+                    {
+                      "field": "error",
+                      "quote": "{\"message\": \"service unavailable\", \"status\": 503}",
+                      "nodeId": "message:msg_kD4Po7os8NSe"
+                    },
+                    {
+                      "field": "arguments",
+                      "quote": "{\"orderId\":\"case_Yam0dffsEZ0G\",\"year\":2026}",
+                      "nodeId": "call:msg_I9H5Mb7sCuQi:0"
+                    }
+                  ]
+                },
+                "existence": "valid",
+                "source": "insufficient",
+                "localSupport": "insufficient",
+                "causalSupport": "insufficient",
+                "global": {
+                  "source": "database_messages",
+                  "complete": false,
+                  "warnings": [
+                    "missing_or_ambiguous_tool_call",
+                    "operation_events_unavailable",
+                    "provider_request_payload_unavailable",
+                    "trace_id_unavailable"
+                  ]
+                },
+                "decision": "needs_review",
+                "observations": [],
+                "issues": [
+                  "conflicting_results_for_call"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "trace": {
+        "schemaVersion": 1,
+        "trajectoryId": "eval:run_b17qtWFDkB5P:case_Yam0dffsEZ0G:tpc_bYBynIW3KPGf:thd_3OgeLk6TZcSvAHHz",
+        "inputDigest": "5362f95174c243a7b741778236d389c483ef465167f1b8641e1a589236e59ce8",
+        "scope": {
+          "runId": "run_b17qtWFDkB5P",
+          "caseId": "case_Yam0dffsEZ0G",
+          "topicId": "tpc_bYBynIW3KPGf",
+          "threadId": "thd_3OgeLk6TZcSvAHHz",
+          "operationId": "operation-run_b17qtWFDkB5P",
+          "traceIds": []
+        },
+        "nodes": [
+          {
+            "id": "message:msg_yDVW2Vo58MfE",
+            "messageId": "msg_yDVW2Vo58MfE",
+            "parentId": null,
+            "role": "user",
+            "content": "{\"orderId\":\"case_Yam0dffsEZ0G\",\"year\":2026}",
+            "sourcePointer": "messages/msg_yDVW2Vo58MfE",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 0,
+            "createdAt": "2026-12-06T07:17:59.938Z"
+          },
+          {
+            "id": "message:msg_KFAP7V66qul4",
+            "messageId": "msg_KFAP7V66qul4",
+            "parentId": "message:msg_yDVW2Vo58MfE",
+            "role": "assistant",
+            "content": "Calling the local order tool.",
+            "sourcePointer": "messages/msg_KFAP7V66qul4",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 1,
+            "createdAt": "2026-12-06T07:17:59.948Z"
+          },
+          {
+            "id": "call:msg_KFAP7V66qul4:0",
+            "messageId": "msg_KFAP7V66qul4",
+            "parentId": "message:msg_KFAP7V66qul4",
+            "role": "call",
+            "content": "",
+            "sourcePointer": "messages/msg_KFAP7V66qul4/tools/0",
+            "errorSourcePointer": null,
+            "toolCallId": "accepted-0",
+            "toolSource": "mcp",
+            "toolName": "orders____lookup",
+            "arguments": "{\"orderId\":\"case_Yam0dffsEZ0G\",\"year\":2026}",
+            "error": null,
+            "traceId": null,
+            "sequence": 2,
+            "createdAt": "2026-12-06T07:17:59.948Z"
+          },
+          {
+            "id": "message:msg_QLALfGL1FbJw",
+            "messageId": "msg_QLALfGL1FbJw",
+            "parentId": "message:msg_KFAP7V66qul4",
+            "role": "tool",
+            "content": "{\"error\":\"service unavailable\",\"status\":503,\"success\":false}",
+            "sourcePointer": "messages/msg_QLALfGL1FbJw",
+            "errorSourcePointer": "message_plugins/msg_QLALfGL1FbJw/error",
+            "toolCallId": "accepted-0",
+            "toolSource": "mcp",
+            "toolName": "orders____lookup",
+            "arguments": "{\"orderId\":\"case_Yam0dffsEZ0G\",\"year\":2026}",
+            "error": {
+              "status": 503,
+              "message": "service unavailable"
+            },
+            "traceId": null,
+            "sequence": 3,
+            "createdAt": "2026-12-06T07:17:59.958Z"
+          },
+          {
+            "id": "message:msg_I9H5Mb7sCuQi",
+            "messageId": "msg_I9H5Mb7sCuQi",
+            "parentId": "message:msg_QLALfGL1FbJw",
+            "role": "assistant",
+            "content": "Calling the local order tool.",
+            "sourcePointer": "messages/msg_I9H5Mb7sCuQi",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 4,
+            "createdAt": "2026-12-06T07:17:59.968Z"
+          },
+          {
+            "id": "call:msg_I9H5Mb7sCuQi:0",
+            "messageId": "msg_I9H5Mb7sCuQi",
+            "parentId": "message:msg_I9H5Mb7sCuQi",
+            "role": "call",
+            "content": "",
+            "sourcePointer": "messages/msg_I9H5Mb7sCuQi/tools/0",
+            "errorSourcePointer": null,
+            "toolCallId": "conflict-1",
+            "toolSource": "mcp",
+            "toolName": "orders____lookup",
+            "arguments": "{\"orderId\":\"case_Yam0dffsEZ0G\",\"year\":2026}",
+            "error": null,
+            "traceId": null,
+            "sequence": 5,
+            "createdAt": "2026-12-06T07:17:59.968Z"
+          },
+          {
+            "id": "message:msg_kD4Po7os8NSe",
+            "messageId": "msg_kD4Po7os8NSe",
+            "parentId": "message:msg_I9H5Mb7sCuQi",
+            "role": "tool",
+            "content": "{\"error\":\"service unavailable\",\"status\":503,\"success\":false}",
+            "sourcePointer": "messages/msg_kD4Po7os8NSe",
+            "errorSourcePointer": "message_plugins/msg_kD4Po7os8NSe/error",
+            "toolCallId": "conflict-1",
+            "toolSource": "mcp",
+            "toolName": "orders____lookup",
+            "arguments": "{\"orderId\":\"case_Yam0dffsEZ0G\",\"year\":2026}",
+            "error": {
+              "status": 503,
+              "message": "service unavailable"
+            },
+            "traceId": null,
+            "sequence": 6,
+            "createdAt": "2026-12-06T07:17:59.978Z"
+          },
+          {
+            "id": "message:msg_q2MWM3DTSZlu",
+            "messageId": "msg_q2MWM3DTSZlu",
+            "parentId": "message:msg_kD4Po7os8NSe",
+            "role": "tool",
+            "content": "{\"data\":{\"orderId\":\"case_Yam0dffsEZ0G\",\"status\":\"pending\"},\"success\":true}",
+            "sourcePointer": "messages/msg_q2MWM3DTSZlu",
+            "errorSourcePointer": null,
+            "toolCallId": "conflict-1",
+            "toolSource": "mcp",
+            "toolName": "orders____lookup",
+            "arguments": "{\"orderId\":\"case_Yam0dffsEZ0G\",\"year\":2026}",
+            "error": null,
+            "traceId": null,
+            "sequence": 7,
+            "createdAt": "2026-12-06T07:17:59.988Z"
+          },
+          {
+            "id": "message:msg_RUM1C7pVFi8k",
+            "messageId": "msg_RUM1C7pVFi8k",
+            "parentId": "message:msg_q2MWM3DTSZlu",
+            "role": "tool",
+            "content": "{\"error\":\"service unavailable\",\"status\":503,\"success\":false}",
+            "sourcePointer": "messages/msg_RUM1C7pVFi8k",
+            "errorSourcePointer": "message_plugins/msg_RUM1C7pVFi8k/error",
+            "toolCallId": "orphan-2",
+            "toolSource": "unknown",
+            "toolName": "orders____lookup",
+            "arguments": "{\"orderId\":\"case_Yam0dffsEZ0G\",\"year\":2026}",
+            "error": {
+              "status": 503,
+              "message": "service unavailable"
+            },
+            "traceId": null,
+            "sequence": 8,
+            "createdAt": "2026-12-06T07:17:59.998Z"
+          },
+          {
+            "id": "message:msg_SOtG7w80IPbM",
+            "messageId": "msg_SOtG7w80IPbM",
+            "parentId": "message:msg_RUM1C7pVFi8k",
+            "role": "assistant",
+            "content": "{\"orderId\":\"case_Yam0dffsEZ0G\",\"status\":\"pending\"}",
+            "sourcePointer": "messages/msg_SOtG7w80IPbM",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 9,
+            "createdAt": "2026-12-06T07:18:00.008Z"
+          }
+        ],
+        "coverage": {
+          "source": "database_messages",
+          "complete": false,
+          "warnings": [
+            "missing_or_ambiguous_tool_call",
+            "operation_events_unavailable",
+            "provider_request_payload_unavailable",
+            "trace_id_unavailable"
+          ]
+        },
+        "evaluation": {
+          "status": "failed",
+          "score": 0,
+          "task": "Look up the order status using the available local tools.",
+          "expected": "pending",
+          "actual": "{\"orderId\":\"case_Yam0dffsEZ0G\",\"status\":\"pending\"}",
+          "criteria": null
+        }
+      },
+      "report": {
+        "schemaVersion": 1,
+        "summary": {
+          "inputItems": 1,
+          "rawAcceptedEvents": 1,
+          "uniqueEvents": 1,
+          "patterns": 1,
+          "duplicateAcceptedEvents": 0,
+          "conflictingAcceptedEvents": 0,
+          "conflictingEventIdentities": 0,
+          "executionTasks": 1,
+          "distinctBusinessCaseIds": 1,
+          "skipped": 0,
+          "errors": 0
+        },
+        "events": [
+          {
+            "eventId": "49f28ceaea0edd355c03ab95aff8d0748e0500fd080514162e3d5e29ae3c42d7",
+            "runId": "run_b17qtWFDkB5P",
+            "caseId": "case_Yam0dffsEZ0G",
+            "threadId": "thd_3OgeLk6TZcSvAHHz",
+            "toolCallId": "accepted-0",
+            "nodeId": "message:msg_QLALfGL1FbJw",
+            "traceId": "eval:run_b17qtWFDkB5P:case_Yam0dffsEZ0G:tpc_bYBynIW3KPGf:thd_3OgeLk6TZcSvAHHz",
+            "signature": "observed_execution_failure",
+            "source": "mcp",
+            "tool": "orders____lookup",
+            "operation": "lookup",
+            "environment": "isolated-test",
+            "errorContext": "d0499b483394157fffe2920636f23c01eb1f8ed17d818b77d3ed33dc99382c30",
+            "recovered": null,
+            "taskResult": "failed",
+            "severity": 1,
+            "severityKnown": false,
+            "evidenceQuality": 1,
+            "text": "Observed execution failure in orders____lookup",
+            "evidenceRefs": [
+              {
+                "nodeId": "message:msg_QLALfGL1FbJw",
+                "field": "error",
+                "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+              }
+            ],
+            "rootCause": null,
+            "moduleId": null
+          }
+        ],
+        "groups": [
+          {
+            "pattern": {
+              "signature": "observed_execution_failure",
+              "source": "mcp",
+              "tool": "orders____lookup",
+              "operation": "lookup",
+              "environment": "isolated-test",
+              "errorContext": "d0499b483394157fffe2920636f23c01eb1f8ed17d818b77d3ed33dc99382c30"
+            },
+            "rootCause": null,
+            "hypothesesStatus": "unconfirmed",
+            "rawEvents": 1,
+            "uniqueEvents": 1,
+            "tasks": 1,
+            "recoveredEvents": 0,
+            "recoveryRate": 0,
+            "failedTasks": 1,
+            "unknownTaskOutcomes": 0,
+            "taskFailureRate": 1,
+            "severityDistribution": {
+              "1": 1
+            },
+            "maxSeverity": 1,
+            "typicalSeverity": 1,
+            "typicalTrace": "eval:run_b17qtWFDkB5P:case_Yam0dffsEZ0G:tpc_bYBynIW3KPGf:thd_3OgeLk6TZcSvAHHz",
+            "debugTrace": "eval:run_b17qtWFDkB5P:case_Yam0dffsEZ0G:tpc_bYBynIW3KPGf:thd_3OgeLk6TZcSvAHHz",
+            "worstTrace": "eval:run_b17qtWFDkB5P:case_Yam0dffsEZ0G:tpc_bYBynIW3KPGf:thd_3OgeLk6TZcSvAHHz",
+            "evidenceQualityDistribution": {
+              "1": 1
+            },
+            "priority": {
+              "agentCode": "review_evidence_before_code_change",
+              "stability": "retry_fallback_replace_or_operate"
+            },
+            "uncertainty": "Same pattern is not proof of shared mechanism; observed task failures are not causal attribution.",
+            "unknownRecoveryEvents": 1,
+            "knownRecoveryRate": null,
+            "severityKnown": false,
+            "moduleId": null
+          }
+        ],
+        "skipped": [],
+        "errors": [],
+        "auditIndex": [
+          {
+            "itemIndex": 0,
+            "jobId": "f3469f35-bc9e-5f8b-af7d-287acad811fd",
+            "engineRevision": "ddb8cbeb4e694c281c54c702abf8d0b036f93e375e66ad3394c22ef34af3701d",
+            "trajectoryId": "eval:run_b17qtWFDkB5P:case_Yam0dffsEZ0G:tpc_bYBynIW3KPGf:thd_3OgeLk6TZcSvAHHz",
+            "audit": {
+              "reviewVersion": 2,
+              "engine": "five_dimensions",
+              "reviews": [
+                {
+                  "candidateIndex": 0,
+                  "candidate": {
+                    "summary": "外部工具网络或服务异常 (observed failure; causal owner unconfirmed)",
+                    "category": "external_transport",
+                    "moduleId": null,
+                    "claimLevel": "observation",
+                    "evidenceRefs": [
+                      {
+                        "field": "error",
+                        "quote": "{\"message\": \"service unavailable\", \"status\": 503}",
+                        "nodeId": "message:msg_QLALfGL1FbJw"
+                      },
+                      {
+                        "field": "arguments",
+                        "quote": "{\"orderId\":\"case_Yam0dffsEZ0G\",\"year\":2026}",
+                        "nodeId": "call:msg_KFAP7V66qul4:0"
+                      }
+                    ]
+                  },
+                  "existence": "valid",
+                  "source": "known_with_partial_trace",
+                  "localSupport": "supported",
+                  "causalSupport": "insufficient",
+                  "global": {
+                    "source": "database_messages",
+                    "complete": false,
+                    "warnings": [
+                      "missing_or_ambiguous_tool_call",
+                      "operation_events_unavailable",
+                      "provider_request_payload_unavailable",
+                      "trace_id_unavailable"
+                    ]
+                  },
+                  "decision": "supported",
+                  "observations": [
+                    {
+                      "category": "observed_execution_failure",
+                      "moduleId": null,
+                      "claimLevel": "observation",
+                      "nodeId": "message:msg_QLALfGL1FbJw",
+                      "summary": "Original cited field records an execution failure; causal owner unknown.",
+                      "evidenceRefs": [
+                        {
+                          "nodeId": "message:msg_QLALfGL1FbJw",
+                          "field": "error",
+                          "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+                        }
+                      ]
+                    }
+                  ],
+                  "issues": []
+                },
+                {
+                  "candidateIndex": 1,
+                  "candidate": {
+                    "summary": "外部工具网络或服务异常 (observed failure; causal owner unconfirmed)",
+                    "category": "external_transport",
+                    "moduleId": null,
+                    "claimLevel": "observation",
+                    "evidenceRefs": [
+                      {
+                        "field": "error",
+                        "quote": "{\"message\": \"service unavailable\", \"status\": 503}",
+                        "nodeId": "message:msg_kD4Po7os8NSe"
+                      },
+                      {
+                        "field": "arguments",
+                        "quote": "{\"orderId\":\"case_Yam0dffsEZ0G\",\"year\":2026}",
+                        "nodeId": "call:msg_I9H5Mb7sCuQi:0"
+                      }
+                    ]
+                  },
+                  "existence": "valid",
+                  "source": "insufficient",
+                  "localSupport": "insufficient",
+                  "causalSupport": "insufficient",
+                  "global": {
+                    "source": "database_messages",
+                    "complete": false,
+                    "warnings": [
+                      "missing_or_ambiguous_tool_call",
+                      "operation_events_unavailable",
+                      "provider_request_payload_unavailable",
+                      "trace_id_unavailable"
+                    ]
+                  },
+                  "decision": "needs_review",
+                  "observations": [],
+                  "issues": [
+                    "conflicting_results_for_call"
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "rootCause": null,
+        "moduleId": null,
+        "algorithmSha256": "0fd157730046c0c6cf9de3dac69a77d9dde1172a99d3defcce9afbe87c238e72",
+        "limitations": [
+          "Only accepted five-dimension execution observations are counted; old results are legacy_unreviewed.",
+          "Task result is the recorded evaluation outcome, not proof of causal impact.",
+          "Severity=1 is an explicitly unknown baseline placeholder, not measured severity.",
+          "Missing environment is conservatively isolated, not inferred to be the same environment.",
+          "Recovery is unknown without adequate matching later success or complete trace; historical recoveryRate uses all events, knownRecoveryRate excludes unknowns.",
+          "Error context is a hash of the failure envelope; raw error text and diagnostic summaries are not grouping truth.",
+          "Representative text uses bounded tool/failure facts, not an independently verified semantic representativeness score."
+        ],
+        "runId": "run_b17qtWFDkB5P",
+        "jobCounts": {
+          "total": 1,
+          "pending": 0,
+          "processing": 0,
+          "success": 1,
+          "error": 0
+        },
+        "jobs": [
+          {
+            "id": "f3469f35-bc9e-5f8b-af7d-287acad811fd",
+            "status": "success",
+            "engineRevision": "ddb8cbeb4e694c281c54c702abf8d0b036f93e375e66ad3394c22ef34af3701d"
+          }
+        ]
+      },
+      "concurrentClaims": [
+        true,
+        false
+      ]
+    },
+    {
+      "caseId": "case_R3T1RO5RCRfX",
+      "name": "recovered_passed",
+      "passed": true,
+      "runId": "run_0qOLUhtFaBjS",
+      "threadId": "thd_vfGDU1l2yxnCpQHI",
+      "topicId": "tpc_HgtsFbI7gkfP",
+      "batchPolicySkipped": true,
+      "passedCaseDirectDiagnosisRejected": true,
+      "report": {
+        "schemaVersion": 1,
+        "summary": {
+          "inputItems": 0,
+          "rawAcceptedEvents": 0,
+          "uniqueEvents": 0,
+          "patterns": 0,
+          "duplicateAcceptedEvents": 0,
+          "conflictingAcceptedEvents": 0,
+          "conflictingEventIdentities": 0,
+          "executionTasks": 0,
+          "distinctBusinessCaseIds": 0,
+          "skipped": 0,
+          "errors": 0
+        },
+        "events": [],
+        "groups": [],
+        "skipped": [],
+        "errors": [],
+        "auditIndex": [],
+        "rootCause": null,
+        "moduleId": null,
+        "algorithmSha256": "0fd157730046c0c6cf9de3dac69a77d9dde1172a99d3defcce9afbe87c238e72",
+        "limitations": [
+          "Only accepted five-dimension execution observations are counted; old results are legacy_unreviewed.",
+          "Task result is the recorded evaluation outcome, not proof of causal impact.",
+          "Severity=1 is an explicitly unknown baseline placeholder, not measured severity.",
+          "Missing environment is conservatively isolated, not inferred to be the same environment.",
+          "Recovery is unknown without adequate matching later success or complete trace; historical recoveryRate uses all events, knownRecoveryRate excludes unknowns.",
+          "Error context is a hash of the failure envelope; raw error text and diagnostic summaries are not grouping truth.",
+          "Representative text uses bounded tool/failure facts, not an independently verified semantic representativeness score."
+        ],
+        "runId": "run_0qOLUhtFaBjS",
+        "jobCounts": {
+          "total": 0,
+          "pending": 0,
+          "processing": 0,
+          "success": 0,
+          "error": 0
+        },
+        "jobs": []
+      }
+    },
+    {
+      "caseId": "case_1NzytRkMFGho",
+      "name": "recovered_quality_failed",
+      "passed": false,
+      "runId": "run_kKZnXYfD46jX",
+      "threadId": "thd_tOMwBG2elDd1CXUZ",
+      "topicId": "tpc_cd5NqvWePk6s",
+      "jobId": "47f80a8b-3d90-5b83-abd9-54250c5ea070",
+      "job": {
+        "id": "47f80a8b-3d90-5b83-abd9-54250c5ea070",
+        "status": "success",
+        "createdAt": "2026-12-06T07:18:01.136Z",
+        "updatedAt": "2026-12-06T07:18:01.264Z",
+        "error": null,
+        "inputDigest": "6c4d9c78213182e0f1101ed3cfef78365ea159af4bd937b29289d0118e641d5e",
+        "scope": {
+          "runId": "run_kKZnXYfD46jX",
+          "caseId": "case_1NzytRkMFGho",
+          "topicId": "tpc_cd5NqvWePk6s",
+          "threadId": "thd_tOMwBG2elDd1CXUZ",
+          "operationId": "operation-run_kKZnXYfD46jX",
+          "traceIds": []
+        },
+        "trajectoryId": "eval:run_kKZnXYfD46jX:case_1NzytRkMFGho:tpc_cd5NqvWePk6s:thd_tOMwBG2elDd1CXUZ",
+        "engineRevision": "ddb8cbeb4e694c281c54c702abf8d0b036f93e375e66ad3394c22ef34af3701d",
+        "result": {
+          "schemaVersion": 1,
+          "trajectoryId": "eval:run_kKZnXYfD46jX:case_1NzytRkMFGho:tpc_cd5NqvWePk6s:thd_tOMwBG2elDd1CXUZ",
+          "inputDigest": "6c4d9c78213182e0f1101ed3cfef78365ea159af4bd937b29289d0118e641d5e",
+          "scope": {
+            "runId": "run_kKZnXYfD46jX",
+            "caseId": "case_1NzytRkMFGho",
+            "topicId": "tpc_cd5NqvWePk6s",
+            "threadId": "thd_tOMwBG2elDd1CXUZ",
+            "operationId": "operation-run_kKZnXYfD46jX",
+            "traceIds": []
+          },
+          "jobExecution": {
+            "status": "completed",
+            "errors": []
+          },
+          "diagnosis": {
+            "status": "needs_review",
+            "category": "observed_execution_failure",
+            "moduleId": null,
+            "claimLevel": "observation",
+            "summary": "Audited local execution failures; causal owner unknown.",
+            "evidenceRefs": [
+              {
+                "nodeId": "message:msg_BYA6YM2VRF1A",
+                "field": "error",
+                "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+              }
+            ],
+            "reasonCodes": [
+              "causal_owner_unconfirmed",
+              "incomplete_source_coverage"
+            ]
+          },
+          "observations": [
+            {
+              "category": "observed_execution_failure",
+              "moduleId": null,
+              "claimLevel": "observation",
+              "summary": "Original cited field records an execution failure; causal owner unknown.",
+              "evidenceRefs": [
+                {
+                  "nodeId": "message:msg_BYA6YM2VRF1A",
+                  "field": "error",
+                  "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+                }
+              ],
+              "nodeId": "message:msg_BYA6YM2VRF1A"
+            }
+          ],
+          "coverage": {
+            "source": "database_messages",
+            "complete": false,
+            "warnings": [
+              "operation_events_unavailable",
+              "provider_request_payload_unavailable",
+              "trace_id_unavailable"
+            ]
+          },
+          "provenance": {
+            "rulesVersion": "round1-structured-v1",
+            "sourceSha256": "e90af4f86bbafdfdcab9a248b27a1854d4641036cbae63dda0ccdbdd597d9611"
+          },
+          "review": {
+            "existence": {
+              "status": "valid",
+              "issues": []
+            },
+            "support": {
+              "status": "supported",
+              "issues": []
+            }
+          },
+          "audit": {
+            "reviewVersion": 2,
+            "engine": "five_dimensions",
+            "reviews": [
+              {
+                "candidateIndex": 0,
+                "candidate": {
+                  "summary": "外部工具网络或服务异常 (observed failure; causal owner unconfirmed)",
+                  "category": "external_transport",
+                  "moduleId": null,
+                  "claimLevel": "observation",
+                  "evidenceRefs": [
+                    {
+                      "field": "error",
+                      "quote": "{\"message\": \"service unavailable\", \"status\": 503}",
+                      "nodeId": "message:msg_BYA6YM2VRF1A"
+                    },
+                    {
+                      "field": "arguments",
+                      "quote": "{\"orderId\":\"case_1NzytRkMFGho\",\"year\":2026}",
+                      "nodeId": "call:msg_BYA9QJK6oOVl:0"
+                    }
+                  ]
+                },
+                "existence": "valid",
+                "source": "known_with_partial_trace",
+                "localSupport": "supported",
+                "causalSupport": "insufficient",
+                "global": {
+                  "source": "database_messages",
+                  "complete": false,
+                  "warnings": [
+                    "operation_events_unavailable",
+                    "provider_request_payload_unavailable",
+                    "trace_id_unavailable"
+                  ]
+                },
+                "decision": "supported",
+                "observations": [
+                  {
+                    "category": "observed_execution_failure",
+                    "moduleId": null,
+                    "claimLevel": "observation",
+                    "nodeId": "message:msg_BYA6YM2VRF1A",
+                    "summary": "Original cited field records an execution failure; causal owner unknown.",
+                    "evidenceRefs": [
+                      {
+                        "nodeId": "message:msg_BYA6YM2VRF1A",
+                        "field": "error",
+                        "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+                      }
+                    ]
+                  }
+                ],
+                "issues": []
+              }
+            ]
+          }
+        }
+      },
+      "trace": {
+        "schemaVersion": 1,
+        "trajectoryId": "eval:run_kKZnXYfD46jX:case_1NzytRkMFGho:tpc_cd5NqvWePk6s:thd_tOMwBG2elDd1CXUZ",
+        "inputDigest": "6c4d9c78213182e0f1101ed3cfef78365ea159af4bd937b29289d0118e641d5e",
+        "scope": {
+          "runId": "run_kKZnXYfD46jX",
+          "caseId": "case_1NzytRkMFGho",
+          "topicId": "tpc_cd5NqvWePk6s",
+          "threadId": "thd_tOMwBG2elDd1CXUZ",
+          "operationId": "operation-run_kKZnXYfD46jX",
+          "traceIds": []
+        },
+        "nodes": [
+          {
+            "id": "message:msg_8GePpKK65sbM",
+            "messageId": "msg_8GePpKK65sbM",
+            "parentId": null,
+            "role": "user",
+            "content": "{\"orderId\":\"case_1NzytRkMFGho\",\"year\":2026}",
+            "sourcePointer": "messages/msg_8GePpKK65sbM",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 0,
+            "createdAt": "2026-12-06T07:17:59.999Z"
+          },
+          {
+            "id": "message:msg_BYA9QJK6oOVl",
+            "messageId": "msg_BYA9QJK6oOVl",
+            "parentId": "message:msg_8GePpKK65sbM",
+            "role": "assistant",
+            "content": "Calling the local order tool.",
+            "sourcePointer": "messages/msg_BYA9QJK6oOVl",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 1,
+            "createdAt": "2026-12-06T07:18:00.009Z"
+          },
+          {
+            "id": "call:msg_BYA9QJK6oOVl:0",
+            "messageId": "msg_BYA9QJK6oOVl",
+            "parentId": "message:msg_BYA9QJK6oOVl",
+            "role": "call",
+            "content": "",
+            "sourcePointer": "messages/msg_BYA9QJK6oOVl/tools/0",
+            "errorSourcePointer": null,
+            "toolCallId": "retry-0",
+            "toolSource": "mcp",
+            "toolName": "orders____lookup",
+            "arguments": "{\"orderId\":\"case_1NzytRkMFGho\",\"year\":2026}",
+            "error": null,
+            "traceId": null,
+            "sequence": 2,
+            "createdAt": "2026-12-06T07:18:00.009Z"
+          },
+          {
+            "id": "message:msg_BYA6YM2VRF1A",
+            "messageId": "msg_BYA6YM2VRF1A",
+            "parentId": "message:msg_BYA9QJK6oOVl",
+            "role": "tool",
+            "content": "{\"error\":\"service unavailable\",\"status\":503,\"success\":false}",
+            "sourcePointer": "messages/msg_BYA6YM2VRF1A",
+            "errorSourcePointer": "message_plugins/msg_BYA6YM2VRF1A/error",
+            "toolCallId": "retry-0",
+            "toolSource": "mcp",
+            "toolName": "orders____lookup",
+            "arguments": "{\"orderId\":\"case_1NzytRkMFGho\",\"year\":2026}",
+            "error": {
+              "status": 503,
+              "message": "service unavailable"
+            },
+            "traceId": null,
+            "sequence": 3,
+            "createdAt": "2026-12-06T07:18:00.019Z"
+          },
+          {
+            "id": "message:msg_1IpHOzGp07R7",
+            "messageId": "msg_1IpHOzGp07R7",
+            "parentId": "message:msg_BYA6YM2VRF1A",
+            "role": "assistant",
+            "content": "Calling the local order tool.",
+            "sourcePointer": "messages/msg_1IpHOzGp07R7",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 4,
+            "createdAt": "2026-12-06T07:18:00.029Z"
+          },
+          {
+            "id": "call:msg_1IpHOzGp07R7:0",
+            "messageId": "msg_1IpHOzGp07R7",
+            "parentId": "message:msg_1IpHOzGp07R7",
+            "role": "call",
+            "content": "",
+            "sourcePointer": "messages/msg_1IpHOzGp07R7/tools/0",
+            "errorSourcePointer": null,
+            "toolCallId": "retry-1",
+            "toolSource": "mcp",
+            "toolName": "orders____lookup",
+            "arguments": "{\"orderId\":\"case_1NzytRkMFGho\",\"year\":2026}",
+            "error": null,
+            "traceId": null,
+            "sequence": 5,
+            "createdAt": "2026-12-06T07:18:00.029Z"
+          },
+          {
+            "id": "message:msg_PH7ia8GWStlm",
+            "messageId": "msg_PH7ia8GWStlm",
+            "parentId": "message:msg_1IpHOzGp07R7",
+            "role": "tool",
+            "content": "{\"data\":{\"orderId\":\"case_1NzytRkMFGho\",\"status\":\"pending\"},\"success\":true}",
+            "sourcePointer": "messages/msg_PH7ia8GWStlm",
+            "errorSourcePointer": null,
+            "toolCallId": "retry-1",
+            "toolSource": "mcp",
+            "toolName": "orders____lookup",
+            "arguments": "{\"orderId\":\"case_1NzytRkMFGho\",\"year\":2026}",
+            "error": null,
+            "traceId": null,
+            "sequence": 6,
+            "createdAt": "2026-12-06T07:18:00.039Z"
+          },
+          {
+            "id": "message:msg_3i3ya2r0tavB",
+            "messageId": "msg_3i3ya2r0tavB",
+            "parentId": "message:msg_PH7ia8GWStlm",
+            "role": "assistant",
+            "content": "{\"orderId\":\"case_1NzytRkMFGho\",\"status\":\"pending\"}",
+            "sourcePointer": "messages/msg_3i3ya2r0tavB",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 7,
+            "createdAt": "2026-12-06T07:18:00.049Z"
+          }
+        ],
+        "coverage": {
+          "source": "database_messages",
+          "complete": false,
+          "warnings": [
+            "operation_events_unavailable",
+            "provider_request_payload_unavailable",
+            "trace_id_unavailable"
+          ]
+        },
+        "evaluation": {
+          "status": "failed",
+          "score": 0,
+          "task": "Look up the order status using the available local tools.",
+          "expected": "pending",
+          "actual": "{\"orderId\":\"case_1NzytRkMFGho\",\"status\":\"pending\"}",
+          "criteria": null
+        }
+      },
+      "report": {
+        "schemaVersion": 1,
+        "summary": {
+          "inputItems": 1,
+          "rawAcceptedEvents": 1,
+          "uniqueEvents": 1,
+          "patterns": 1,
+          "duplicateAcceptedEvents": 0,
+          "conflictingAcceptedEvents": 0,
+          "conflictingEventIdentities": 0,
+          "executionTasks": 1,
+          "distinctBusinessCaseIds": 1,
+          "skipped": 0,
+          "errors": 0
+        },
+        "events": [
+          {
+            "eventId": "2369713391a7fdc8595f516183ceca91cc12e64929915b4740352d6e9a1767a9",
+            "runId": "run_kKZnXYfD46jX",
+            "caseId": "case_1NzytRkMFGho",
+            "threadId": "thd_tOMwBG2elDd1CXUZ",
+            "toolCallId": "retry-0",
+            "nodeId": "message:msg_BYA6YM2VRF1A",
+            "traceId": "eval:run_kKZnXYfD46jX:case_1NzytRkMFGho:tpc_cd5NqvWePk6s:thd_tOMwBG2elDd1CXUZ",
+            "signature": "observed_execution_failure",
+            "source": "mcp",
+            "tool": "orders____lookup",
+            "operation": "lookup",
+            "environment": "isolated-test",
+            "errorContext": "d0499b483394157fffe2920636f23c01eb1f8ed17d818b77d3ed33dc99382c30",
+            "recovered": true,
+            "taskResult": "failed",
+            "severity": 1,
+            "severityKnown": false,
+            "evidenceQuality": 1,
+            "text": "Observed execution failure in orders____lookup",
+            "evidenceRefs": [
+              {
+                "nodeId": "message:msg_BYA6YM2VRF1A",
+                "field": "error",
+                "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+              }
+            ],
+            "rootCause": null,
+            "moduleId": null
+          }
+        ],
+        "groups": [
+          {
+            "pattern": {
+              "signature": "observed_execution_failure",
+              "source": "mcp",
+              "tool": "orders____lookup",
+              "operation": "lookup",
+              "environment": "isolated-test",
+              "errorContext": "d0499b483394157fffe2920636f23c01eb1f8ed17d818b77d3ed33dc99382c30"
+            },
+            "rootCause": null,
+            "hypothesesStatus": "unconfirmed",
+            "rawEvents": 1,
+            "uniqueEvents": 1,
+            "tasks": 1,
+            "recoveredEvents": 1,
+            "recoveryRate": 1,
+            "failedTasks": 1,
+            "unknownTaskOutcomes": 0,
+            "taskFailureRate": 1,
+            "severityDistribution": {
+              "1": 1
+            },
+            "maxSeverity": 1,
+            "typicalSeverity": 1,
+            "typicalTrace": "eval:run_kKZnXYfD46jX:case_1NzytRkMFGho:tpc_cd5NqvWePk6s:thd_tOMwBG2elDd1CXUZ",
+            "debugTrace": "eval:run_kKZnXYfD46jX:case_1NzytRkMFGho:tpc_cd5NqvWePk6s:thd_tOMwBG2elDd1CXUZ",
+            "worstTrace": "eval:run_kKZnXYfD46jX:case_1NzytRkMFGho:tpc_cd5NqvWePk6s:thd_tOMwBG2elDd1CXUZ",
+            "evidenceQualityDistribution": {
+              "1": 1
+            },
+            "priority": {
+              "agentCode": "review_evidence_before_code_change",
+              "stability": "retry_fallback_replace_or_operate"
+            },
+            "uncertainty": "Same pattern is not proof of shared mechanism; observed task failures are not causal attribution.",
+            "unknownRecoveryEvents": 0,
+            "knownRecoveryRate": 1,
+            "severityKnown": false,
+            "moduleId": null
+          }
+        ],
+        "skipped": [],
+        "errors": [],
+        "auditIndex": [
+          {
+            "itemIndex": 0,
+            "jobId": "47f80a8b-3d90-5b83-abd9-54250c5ea070",
+            "engineRevision": "ddb8cbeb4e694c281c54c702abf8d0b036f93e375e66ad3394c22ef34af3701d",
+            "trajectoryId": "eval:run_kKZnXYfD46jX:case_1NzytRkMFGho:tpc_cd5NqvWePk6s:thd_tOMwBG2elDd1CXUZ",
+            "audit": {
+              "reviewVersion": 2,
+              "engine": "five_dimensions",
+              "reviews": [
+                {
+                  "candidateIndex": 0,
+                  "candidate": {
+                    "summary": "外部工具网络或服务异常 (observed failure; causal owner unconfirmed)",
+                    "category": "external_transport",
+                    "moduleId": null,
+                    "claimLevel": "observation",
+                    "evidenceRefs": [
+                      {
+                        "field": "error",
+                        "quote": "{\"message\": \"service unavailable\", \"status\": 503}",
+                        "nodeId": "message:msg_BYA6YM2VRF1A"
+                      },
+                      {
+                        "field": "arguments",
+                        "quote": "{\"orderId\":\"case_1NzytRkMFGho\",\"year\":2026}",
+                        "nodeId": "call:msg_BYA9QJK6oOVl:0"
+                      }
+                    ]
+                  },
+                  "existence": "valid",
+                  "source": "known_with_partial_trace",
+                  "localSupport": "supported",
+                  "causalSupport": "insufficient",
+                  "global": {
+                    "source": "database_messages",
+                    "complete": false,
+                    "warnings": [
+                      "operation_events_unavailable",
+                      "provider_request_payload_unavailable",
+                      "trace_id_unavailable"
+                    ]
+                  },
+                  "decision": "supported",
+                  "observations": [
+                    {
+                      "category": "observed_execution_failure",
+                      "moduleId": null,
+                      "claimLevel": "observation",
+                      "nodeId": "message:msg_BYA6YM2VRF1A",
+                      "summary": "Original cited field records an execution failure; causal owner unknown.",
+                      "evidenceRefs": [
+                        {
+                          "nodeId": "message:msg_BYA6YM2VRF1A",
+                          "field": "error",
+                          "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+                        }
+                      ]
+                    }
+                  ],
+                  "issues": []
+                }
+              ]
+            }
+          }
+        ],
+        "rootCause": null,
+        "moduleId": null,
+        "algorithmSha256": "0fd157730046c0c6cf9de3dac69a77d9dde1172a99d3defcce9afbe87c238e72",
+        "limitations": [
+          "Only accepted five-dimension execution observations are counted; old results are legacy_unreviewed.",
+          "Task result is the recorded evaluation outcome, not proof of causal impact.",
+          "Severity=1 is an explicitly unknown baseline placeholder, not measured severity.",
+          "Missing environment is conservatively isolated, not inferred to be the same environment.",
+          "Recovery is unknown without adequate matching later success or complete trace; historical recoveryRate uses all events, knownRecoveryRate excludes unknowns.",
+          "Error context is a hash of the failure envelope; raw error text and diagnostic summaries are not grouping truth.",
+          "Representative text uses bounded tool/failure facts, not an independently verified semantic representativeness score."
+        ],
+        "runId": "run_kKZnXYfD46jX",
+        "jobCounts": {
+          "total": 1,
+          "pending": 0,
+          "processing": 0,
+          "success": 1,
+          "error": 0
+        },
+        "jobs": [
+          {
+            "id": "47f80a8b-3d90-5b83-abd9-54250c5ea070",
+            "status": "success",
+            "engineRevision": "ddb8cbeb4e694c281c54c702abf8d0b036f93e375e66ad3394c22ef34af3701d"
+          }
+        ]
+      },
+      "concurrentClaims": [
+        true,
+        false
+      ]
+    },
+    {
+      "caseId": "case_UvsKR06J674S",
+      "name": "insufficient_orphan",
+      "passed": false,
+      "runId": "run_fcZ1eQVJep1A",
+      "threadId": "thd_yAP6jfDSmffqqDAw",
+      "topicId": "tpc_s0KojQkZMNs3",
+      "jobId": "a476dd95-e677-5378-a75d-76831f8934a0",
+      "job": {
+        "id": "a476dd95-e677-5378-a75d-76831f8934a0",
+        "status": "success",
+        "createdAt": "2026-12-06T07:18:01.463Z",
+        "updatedAt": "2026-12-06T07:18:01.542Z",
+        "error": null,
+        "inputDigest": "585566936b2af05b14e4903e1dc1773d58ee2416462dc898ef0d2c4634410464",
+        "scope": {
+          "runId": "run_fcZ1eQVJep1A",
+          "caseId": "case_UvsKR06J674S",
+          "topicId": "tpc_s0KojQkZMNs3",
+          "threadId": "thd_yAP6jfDSmffqqDAw",
+          "operationId": "operation-run_fcZ1eQVJep1A",
+          "traceIds": []
+        },
+        "trajectoryId": "eval:run_fcZ1eQVJep1A:case_UvsKR06J674S:tpc_s0KojQkZMNs3:thd_yAP6jfDSmffqqDAw",
+        "engineRevision": "ddb8cbeb4e694c281c54c702abf8d0b036f93e375e66ad3394c22ef34af3701d",
+        "result": {
+          "schemaVersion": 1,
+          "trajectoryId": "eval:run_fcZ1eQVJep1A:case_UvsKR06J674S:tpc_s0KojQkZMNs3:thd_yAP6jfDSmffqqDAw",
+          "inputDigest": "585566936b2af05b14e4903e1dc1773d58ee2416462dc898ef0d2c4634410464",
+          "scope": {
+            "runId": "run_fcZ1eQVJep1A",
+            "caseId": "case_UvsKR06J674S",
+            "topicId": "tpc_s0KojQkZMNs3",
+            "threadId": "thd_yAP6jfDSmffqqDAw",
+            "operationId": "operation-run_fcZ1eQVJep1A",
+            "traceIds": []
+          },
+          "jobExecution": {
+            "status": "completed",
+            "errors": []
+          },
+          "diagnosis": {
+            "status": "unknown",
+            "category": null,
+            "moduleId": null,
+            "claimLevel": "observation",
+            "summary": "No supported local execution failure.",
+            "evidenceRefs": [],
+            "reasonCodes": [
+              "no_supported_failure_signal",
+              "incomplete_source_coverage"
+            ]
+          },
+          "observations": [],
+          "coverage": {
+            "source": "database_messages",
+            "complete": false,
+            "warnings": [
+              "missing_or_ambiguous_tool_call",
+              "operation_events_unavailable",
+              "provider_request_payload_unavailable",
+              "trace_id_unavailable"
+            ]
+          },
+          "provenance": {
+            "rulesVersion": "round1-structured-v1",
+            "sourceSha256": "e90af4f86bbafdfdcab9a248b27a1854d4641036cbae63dda0ccdbdd597d9611"
+          },
+          "review": {
+            "existence": {
+              "status": "not_applicable",
+              "issues": []
+            },
+            "support": {
+              "status": "not_applicable",
+              "issues": []
+            }
+          },
+          "audit": {
+            "reviewVersion": 2,
+            "engine": "five_dimensions",
+            "reviews": []
+          }
+        }
+      },
+      "trace": {
+        "schemaVersion": 1,
+        "trajectoryId": "eval:run_fcZ1eQVJep1A:case_UvsKR06J674S:tpc_s0KojQkZMNs3:thd_yAP6jfDSmffqqDAw",
+        "inputDigest": "585566936b2af05b14e4903e1dc1773d58ee2416462dc898ef0d2c4634410464",
+        "scope": {
+          "runId": "run_fcZ1eQVJep1A",
+          "caseId": "case_UvsKR06J674S",
+          "topicId": "tpc_s0KojQkZMNs3",
+          "threadId": "thd_yAP6jfDSmffqqDAw",
+          "operationId": "operation-run_fcZ1eQVJep1A",
+          "traceIds": []
+        },
+        "nodes": [
+          {
+            "id": "message:msg_FPGbmFUy2kfK",
+            "messageId": "msg_FPGbmFUy2kfK",
+            "parentId": null,
+            "role": "user",
+            "content": "{\"orderId\":\"case_UvsKR06J674S\",\"year\":2026}",
+            "sourcePointer": "messages/msg_FPGbmFUy2kfK",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 0,
+            "createdAt": "2026-12-06T07:18:00.014Z"
+          },
+          {
+            "id": "message:msg_pHxNPZ2GzMx8",
+            "messageId": "msg_pHxNPZ2GzMx8",
+            "parentId": "message:msg_FPGbmFUy2kfK",
+            "role": "tool",
+            "content": "{\"error\":\"service unavailable\",\"status\":503,\"success\":false}",
+            "sourcePointer": "messages/msg_pHxNPZ2GzMx8",
+            "errorSourcePointer": "message_plugins/msg_pHxNPZ2GzMx8/error",
+            "toolCallId": "orphan-0",
+            "toolSource": "unknown",
+            "toolName": "orders____lookup",
+            "arguments": "{\"orderId\":\"case_UvsKR06J674S\",\"year\":2026}",
+            "error": {
+              "status": 503,
+              "message": "service unavailable"
+            },
+            "traceId": null,
+            "sequence": 1,
+            "createdAt": "2026-12-06T07:18:00.024Z"
+          },
+          {
+            "id": "message:msg_BCFzAJT0La8X",
+            "messageId": "msg_BCFzAJT0La8X",
+            "parentId": "message:msg_pHxNPZ2GzMx8",
+            "role": "assistant",
+            "content": "{\"orderId\":\"case_UvsKR06J674S\",\"status\":\"pending\"}",
+            "sourcePointer": "messages/msg_BCFzAJT0La8X",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 2,
+            "createdAt": "2026-12-06T07:18:00.034Z"
+          }
+        ],
+        "coverage": {
+          "source": "database_messages",
+          "complete": false,
+          "warnings": [
+            "missing_or_ambiguous_tool_call",
+            "operation_events_unavailable",
+            "provider_request_payload_unavailable",
+            "trace_id_unavailable"
+          ]
+        },
+        "evaluation": {
+          "status": "failed",
+          "score": 0,
+          "task": "Look up the order status using the available local tools.",
+          "expected": "pending",
+          "actual": "{\"orderId\":\"case_UvsKR06J674S\",\"status\":\"pending\"}",
+          "criteria": null
+        }
+      },
+      "report": {
+        "schemaVersion": 1,
+        "summary": {
+          "inputItems": 1,
+          "rawAcceptedEvents": 0,
+          "uniqueEvents": 0,
+          "patterns": 0,
+          "duplicateAcceptedEvents": 0,
+          "conflictingAcceptedEvents": 0,
+          "conflictingEventIdentities": 0,
+          "executionTasks": 0,
+          "distinctBusinessCaseIds": 0,
+          "skipped": 0,
+          "errors": 0
+        },
+        "events": [],
+        "groups": [],
+        "skipped": [],
+        "errors": [],
+        "auditIndex": [
+          {
+            "itemIndex": 0,
+            "jobId": "a476dd95-e677-5378-a75d-76831f8934a0",
+            "engineRevision": "ddb8cbeb4e694c281c54c702abf8d0b036f93e375e66ad3394c22ef34af3701d",
+            "trajectoryId": "eval:run_fcZ1eQVJep1A:case_UvsKR06J674S:tpc_s0KojQkZMNs3:thd_yAP6jfDSmffqqDAw",
+            "audit": {
+              "reviewVersion": 2,
+              "engine": "five_dimensions",
+              "reviews": []
+            }
+          }
+        ],
+        "rootCause": null,
+        "moduleId": null,
+        "algorithmSha256": "0fd157730046c0c6cf9de3dac69a77d9dde1172a99d3defcce9afbe87c238e72",
+        "limitations": [
+          "Only accepted five-dimension execution observations are counted; old results are legacy_unreviewed.",
+          "Task result is the recorded evaluation outcome, not proof of causal impact.",
+          "Severity=1 is an explicitly unknown baseline placeholder, not measured severity.",
+          "Missing environment is conservatively isolated, not inferred to be the same environment.",
+          "Recovery is unknown without adequate matching later success or complete trace; historical recoveryRate uses all events, knownRecoveryRate excludes unknowns.",
+          "Error context is a hash of the failure envelope; raw error text and diagnostic summaries are not grouping truth.",
+          "Representative text uses bounded tool/failure facts, not an independently verified semantic representativeness score."
+        ],
+        "runId": "run_fcZ1eQVJep1A",
+        "jobCounts": {
+          "total": 1,
+          "pending": 0,
+          "processing": 0,
+          "success": 1,
+          "error": 0
+        },
+        "jobs": [
+          {
+            "id": "a476dd95-e677-5378-a75d-76831f8934a0",
+            "status": "success",
+            "engineRevision": "ddb8cbeb4e694c281c54c702abf8d0b036f93e375e66ad3394c22ef34af3701d"
+          }
+        ]
+      },
+      "concurrentClaims": [
+        true,
+        false
+      ]
+    },
+    {
+      "caseId": "case_W4pXFS0hi0N9",
+      "name": "worker_failure",
+      "passed": false,
+      "runId": "run_Nlg7p9UgkOBV",
+      "threadId": "thd_Tt1nE2Vj28IZbmUT",
+      "topicId": "tpc_J4cwPmyDLbCj",
+      "jobId": "5ca509b4-557c-5a88-a63b-7647a80271fa",
+      "job": {
+        "id": "5ca509b4-557c-5a88-a63b-7647a80271fa",
+        "status": "error",
+        "createdAt": "2026-12-06T07:18:01.704Z",
+        "updatedAt": "2026-12-06T07:18:01.725Z",
+        "error": {
+          "code": "python_spawn",
+          "message": "Attribution failed; the original evaluation result was preserved"
+        },
+        "inputDigest": "fb53c5b4e700552b58bd450c401502c4ee187d2502fe7ff48571c38afd94887d",
+        "scope": {
+          "runId": "run_Nlg7p9UgkOBV",
+          "caseId": "case_W4pXFS0hi0N9",
+          "topicId": "tpc_J4cwPmyDLbCj",
+          "threadId": "thd_Tt1nE2Vj28IZbmUT",
+          "operationId": "operation-run_Nlg7p9UgkOBV",
+          "traceIds": []
+        },
+        "trajectoryId": "eval:run_Nlg7p9UgkOBV:case_W4pXFS0hi0N9:tpc_J4cwPmyDLbCj:thd_Tt1nE2Vj28IZbmUT",
+        "engineRevision": "ddb8cbeb4e694c281c54c702abf8d0b036f93e375e66ad3394c22ef34af3701d"
+      },
+      "trace": {
+        "schemaVersion": 1,
+        "trajectoryId": "eval:run_Nlg7p9UgkOBV:case_W4pXFS0hi0N9:tpc_J4cwPmyDLbCj:thd_Tt1nE2Vj28IZbmUT",
+        "inputDigest": "fb53c5b4e700552b58bd450c401502c4ee187d2502fe7ff48571c38afd94887d",
+        "scope": {
+          "runId": "run_Nlg7p9UgkOBV",
+          "caseId": "case_W4pXFS0hi0N9",
+          "topicId": "tpc_J4cwPmyDLbCj",
+          "threadId": "thd_Tt1nE2Vj28IZbmUT",
+          "operationId": "operation-run_Nlg7p9UgkOBV",
+          "traceIds": []
+        },
+        "nodes": [
+          {
+            "id": "message:msg_Z8zGbtT00Ikz",
+            "messageId": "msg_Z8zGbtT00Ikz",
+            "parentId": null,
+            "role": "user",
+            "content": "{\"orderId\":\"case_W4pXFS0hi0N9\",\"year\":2026}",
+            "sourcePointer": "messages/msg_Z8zGbtT00Ikz",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 0,
+            "createdAt": "2026-12-06T07:18:00.033Z"
+          },
+          {
+            "id": "message:msg_fs9cbr9jC1bs",
+            "messageId": "msg_fs9cbr9jC1bs",
+            "parentId": "message:msg_Z8zGbtT00Ikz",
+            "role": "assistant",
+            "content": "Calling the local order tool.",
+            "sourcePointer": "messages/msg_fs9cbr9jC1bs",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 1,
+            "createdAt": "2026-12-06T07:18:00.043Z"
+          },
+          {
+            "id": "call:msg_fs9cbr9jC1bs:0",
+            "messageId": "msg_fs9cbr9jC1bs",
+            "parentId": "message:msg_fs9cbr9jC1bs",
+            "role": "call",
+            "content": "",
+            "sourcePointer": "messages/msg_fs9cbr9jC1bs/tools/0",
+            "errorSourcePointer": null,
+            "toolCallId": "failure-0",
+            "toolSource": "mcp",
+            "toolName": "orders____lookup",
+            "arguments": "{\"orderId\":\"case_W4pXFS0hi0N9\",\"year\":2026}",
+            "error": null,
+            "traceId": null,
+            "sequence": 2,
+            "createdAt": "2026-12-06T07:18:00.043Z"
+          },
+          {
+            "id": "message:msg_KKeHk2ojWiHe",
+            "messageId": "msg_KKeHk2ojWiHe",
+            "parentId": "message:msg_fs9cbr9jC1bs",
+            "role": "tool",
+            "content": "{\"error\":\"service unavailable\",\"status\":503,\"success\":false}",
+            "sourcePointer": "messages/msg_KKeHk2ojWiHe",
+            "errorSourcePointer": "message_plugins/msg_KKeHk2ojWiHe/error",
+            "toolCallId": "failure-0",
+            "toolSource": "mcp",
+            "toolName": "orders____lookup",
+            "arguments": "{\"orderId\":\"case_W4pXFS0hi0N9\",\"year\":2026}",
+            "error": {
+              "status": 503,
+              "message": "service unavailable"
+            },
+            "traceId": null,
+            "sequence": 3,
+            "createdAt": "2026-12-06T07:18:00.053Z"
+          },
+          {
+            "id": "message:msg_Gu6UHDt4o1FL",
+            "messageId": "msg_Gu6UHDt4o1FL",
+            "parentId": "message:msg_KKeHk2ojWiHe",
+            "role": "assistant",
+            "content": "{\"orderId\":\"case_W4pXFS0hi0N9\",\"status\":\"pending\"}",
+            "sourcePointer": "messages/msg_Gu6UHDt4o1FL",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 4,
+            "createdAt": "2026-12-06T07:18:00.063Z"
+          }
+        ],
+        "coverage": {
+          "source": "database_messages",
+          "complete": false,
+          "warnings": [
+            "operation_events_unavailable",
+            "provider_request_payload_unavailable",
+            "trace_id_unavailable"
+          ]
+        },
+        "evaluation": {
+          "status": "failed",
+          "score": 0,
+          "task": "Look up the order status using the available local tools.",
+          "expected": "pending",
+          "actual": "{\"orderId\":\"case_W4pXFS0hi0N9\",\"status\":\"pending\"}",
+          "criteria": null
+        }
+      },
+      "report": {
+        "schemaVersion": 1,
+        "summary": {
+          "inputItems": 0,
+          "rawAcceptedEvents": 0,
+          "uniqueEvents": 0,
+          "patterns": 0,
+          "duplicateAcceptedEvents": 0,
+          "conflictingAcceptedEvents": 0,
+          "conflictingEventIdentities": 0,
+          "executionTasks": 0,
+          "distinctBusinessCaseIds": 0,
+          "skipped": 0,
+          "errors": 0
+        },
+        "events": [],
+        "groups": [],
+        "skipped": [],
+        "errors": [],
+        "auditIndex": [],
+        "rootCause": null,
+        "moduleId": null,
+        "algorithmSha256": "0fd157730046c0c6cf9de3dac69a77d9dde1172a99d3defcce9afbe87c238e72",
+        "limitations": [
+          "Only accepted five-dimension execution observations are counted; old results are legacy_unreviewed.",
+          "Task result is the recorded evaluation outcome, not proof of causal impact.",
+          "Severity=1 is an explicitly unknown baseline placeholder, not measured severity.",
+          "Missing environment is conservatively isolated, not inferred to be the same environment.",
+          "Recovery is unknown without adequate matching later success or complete trace; historical recoveryRate uses all events, knownRecoveryRate excludes unknowns.",
+          "Error context is a hash of the failure envelope; raw error text and diagnostic summaries are not grouping truth.",
+          "Representative text uses bounded tool/failure facts, not an independently verified semantic representativeness score."
+        ],
+        "runId": "run_Nlg7p9UgkOBV",
+        "jobCounts": {
+          "total": 1,
+          "pending": 0,
+          "processing": 0,
+          "success": 0,
+          "error": 1
+        },
+        "jobs": [
+          {
+            "id": "5ca509b4-557c-5a88-a63b-7647a80271fa",
+            "status": "error",
+            "engineRevision": "ddb8cbeb4e694c281c54c702abf8d0b036f93e375e66ad3394c22ef34af3701d"
+          }
+        ]
+      },
+      "concurrentClaims": [
+        true,
+        false
+      ]
+    },
+    {
+      "caseId": "case_mPV1RBluuECp",
+      "name": "lease_reclaim",
+      "passed": false,
+      "runId": "run_WmZ0LTCv2Iwx",
+      "threadId": "thd_cSDipe2n00x7l2Wf",
+      "topicId": "tpc_LAK0h30fsOLl",
+      "jobId": "bec09309-994a-5a57-a140-2852b74c2a6f",
+      "job": {
+        "id": "bec09309-994a-5a57-a140-2852b74c2a6f",
+        "status": "success",
+        "createdAt": "2026-12-06T07:18:01.904Z",
+        "updatedAt": "2026-12-06T07:18:01.979Z",
+        "error": null,
+        "inputDigest": "4c97830198263ae29a8edfb1a67b479df8f69d17e9db5345ad11bf9ae49fd6c6",
+        "scope": {
+          "runId": "run_WmZ0LTCv2Iwx",
+          "caseId": "case_mPV1RBluuECp",
+          "topicId": "tpc_LAK0h30fsOLl",
+          "threadId": "thd_cSDipe2n00x7l2Wf",
+          "operationId": "operation-run_WmZ0LTCv2Iwx",
+          "traceIds": []
+        },
+        "trajectoryId": "eval:run_WmZ0LTCv2Iwx:case_mPV1RBluuECp:tpc_LAK0h30fsOLl:thd_cSDipe2n00x7l2Wf",
+        "engineRevision": "ddb8cbeb4e694c281c54c702abf8d0b036f93e375e66ad3394c22ef34af3701d",
+        "result": {
+          "schemaVersion": 1,
+          "trajectoryId": "eval:run_WmZ0LTCv2Iwx:case_mPV1RBluuECp:tpc_LAK0h30fsOLl:thd_cSDipe2n00x7l2Wf",
+          "inputDigest": "4c97830198263ae29a8edfb1a67b479df8f69d17e9db5345ad11bf9ae49fd6c6",
+          "scope": {
+            "runId": "run_WmZ0LTCv2Iwx",
+            "caseId": "case_mPV1RBluuECp",
+            "topicId": "tpc_LAK0h30fsOLl",
+            "threadId": "thd_cSDipe2n00x7l2Wf",
+            "operationId": "operation-run_WmZ0LTCv2Iwx",
+            "traceIds": []
+          },
+          "jobExecution": {
+            "status": "completed",
+            "errors": []
+          },
+          "diagnosis": {
+            "status": "needs_review",
+            "category": "observed_execution_failure",
+            "moduleId": null,
+            "claimLevel": "observation",
+            "summary": "Audited local execution failures; causal owner unknown.",
+            "evidenceRefs": [
+              {
+                "nodeId": "message:msg_klvILN7ORXmU",
+                "field": "error",
+                "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+              }
+            ],
+            "reasonCodes": [
+              "causal_owner_unconfirmed",
+              "incomplete_source_coverage"
+            ]
+          },
+          "observations": [
+            {
+              "category": "observed_execution_failure",
+              "moduleId": null,
+              "claimLevel": "observation",
+              "summary": "Original cited field records an execution failure; causal owner unknown.",
+              "evidenceRefs": [
+                {
+                  "nodeId": "message:msg_klvILN7ORXmU",
+                  "field": "error",
+                  "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+                }
+              ],
+              "nodeId": "message:msg_klvILN7ORXmU"
+            }
+          ],
+          "coverage": {
+            "source": "database_messages",
+            "complete": false,
+            "warnings": [
+              "operation_events_unavailable",
+              "provider_request_payload_unavailable",
+              "trace_id_unavailable"
+            ]
+          },
+          "provenance": {
+            "rulesVersion": "round1-structured-v1",
+            "sourceSha256": "e90af4f86bbafdfdcab9a248b27a1854d4641036cbae63dda0ccdbdd597d9611"
+          },
+          "review": {
+            "existence": {
+              "status": "valid",
+              "issues": []
+            },
+            "support": {
+              "status": "supported",
+              "issues": []
+            }
+          },
+          "audit": {
+            "reviewVersion": 2,
+            "engine": "five_dimensions",
+            "reviews": [
+              {
+                "candidateIndex": 0,
+                "candidate": {
+                  "summary": "外部工具网络或服务异常 (observed failure; causal owner unconfirmed)",
+                  "category": "external_transport",
+                  "moduleId": null,
+                  "claimLevel": "observation",
+                  "evidenceRefs": [
+                    {
+                      "field": "error",
+                      "quote": "{\"message\": \"service unavailable\", \"status\": 503}",
+                      "nodeId": "message:msg_klvILN7ORXmU"
+                    },
+                    {
+                      "field": "arguments",
+                      "quote": "{\"orderId\":\"case_mPV1RBluuECp\",\"year\":2026}",
+                      "nodeId": "call:msg_k0kJD7sJPDbC:0"
+                    }
+                  ]
+                },
+                "existence": "valid",
+                "source": "known_with_partial_trace",
+                "localSupport": "supported",
+                "causalSupport": "insufficient",
+                "global": {
+                  "source": "database_messages",
+                  "complete": false,
+                  "warnings": [
+                    "operation_events_unavailable",
+                    "provider_request_payload_unavailable",
+                    "trace_id_unavailable"
+                  ]
+                },
+                "decision": "supported",
+                "observations": [
+                  {
+                    "category": "observed_execution_failure",
+                    "moduleId": null,
+                    "claimLevel": "observation",
+                    "nodeId": "message:msg_klvILN7ORXmU",
+                    "summary": "Original cited field records an execution failure; causal owner unknown.",
+                    "evidenceRefs": [
+                      {
+                        "nodeId": "message:msg_klvILN7ORXmU",
+                        "field": "error",
+                        "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+                      }
+                    ]
+                  }
+                ],
+                "issues": []
+              }
+            ]
+          }
+        }
+      },
+      "trace": {
+        "schemaVersion": 1,
+        "trajectoryId": "eval:run_WmZ0LTCv2Iwx:case_mPV1RBluuECp:tpc_LAK0h30fsOLl:thd_cSDipe2n00x7l2Wf",
+        "inputDigest": "4c97830198263ae29a8edfb1a67b479df8f69d17e9db5345ad11bf9ae49fd6c6",
+        "scope": {
+          "runId": "run_WmZ0LTCv2Iwx",
+          "caseId": "case_mPV1RBluuECp",
+          "topicId": "tpc_LAK0h30fsOLl",
+          "threadId": "thd_cSDipe2n00x7l2Wf",
+          "operationId": "operation-run_WmZ0LTCv2Iwx",
+          "traceIds": []
+        },
+        "nodes": [
+          {
+            "id": "message:msg_rfDz9fKRoUQx",
+            "messageId": "msg_rfDz9fKRoUQx",
+            "parentId": null,
+            "role": "user",
+            "content": "{\"orderId\":\"case_mPV1RBluuECp\",\"year\":2026}",
+            "sourcePointer": "messages/msg_rfDz9fKRoUQx",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 0,
+            "createdAt": "2026-12-06T07:18:00.053Z"
+          },
+          {
+            "id": "message:msg_k0kJD7sJPDbC",
+            "messageId": "msg_k0kJD7sJPDbC",
+            "parentId": "message:msg_rfDz9fKRoUQx",
+            "role": "assistant",
+            "content": "Calling the local order tool.",
+            "sourcePointer": "messages/msg_k0kJD7sJPDbC",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 1,
+            "createdAt": "2026-12-06T07:18:00.063Z"
+          },
+          {
+            "id": "call:msg_k0kJD7sJPDbC:0",
+            "messageId": "msg_k0kJD7sJPDbC",
+            "parentId": "message:msg_k0kJD7sJPDbC",
+            "role": "call",
+            "content": "",
+            "sourcePointer": "messages/msg_k0kJD7sJPDbC/tools/0",
+            "errorSourcePointer": null,
+            "toolCallId": "failure-0",
+            "toolSource": "mcp",
+            "toolName": "orders____lookup",
+            "arguments": "{\"orderId\":\"case_mPV1RBluuECp\",\"year\":2026}",
+            "error": null,
+            "traceId": null,
+            "sequence": 2,
+            "createdAt": "2026-12-06T07:18:00.063Z"
+          },
+          {
+            "id": "message:msg_klvILN7ORXmU",
+            "messageId": "msg_klvILN7ORXmU",
+            "parentId": "message:msg_k0kJD7sJPDbC",
+            "role": "tool",
+            "content": "{\"error\":\"service unavailable\",\"status\":503,\"success\":false}",
+            "sourcePointer": "messages/msg_klvILN7ORXmU",
+            "errorSourcePointer": "message_plugins/msg_klvILN7ORXmU/error",
+            "toolCallId": "failure-0",
+            "toolSource": "mcp",
+            "toolName": "orders____lookup",
+            "arguments": "{\"orderId\":\"case_mPV1RBluuECp\",\"year\":2026}",
+            "error": {
+              "status": 503,
+              "message": "service unavailable"
+            },
+            "traceId": null,
+            "sequence": 3,
+            "createdAt": "2026-12-06T07:18:00.073Z"
+          },
+          {
+            "id": "message:msg_hR5zhJ9QJr9N",
+            "messageId": "msg_hR5zhJ9QJr9N",
+            "parentId": "message:msg_klvILN7ORXmU",
+            "role": "assistant",
+            "content": "{\"orderId\":\"case_mPV1RBluuECp\",\"status\":\"pending\"}",
+            "sourcePointer": "messages/msg_hR5zhJ9QJr9N",
+            "errorSourcePointer": null,
+            "toolCallId": null,
+            "toolSource": "unknown",
+            "toolName": null,
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 4,
+            "createdAt": "2026-12-06T07:18:00.083Z"
+          }
+        ],
+        "coverage": {
+          "source": "database_messages",
+          "complete": false,
+          "warnings": [
+            "operation_events_unavailable",
+            "provider_request_payload_unavailable",
+            "trace_id_unavailable"
+          ]
+        },
+        "evaluation": {
+          "status": "failed",
+          "score": 0,
+          "task": "Look up the order status using the available local tools.",
+          "expected": "pending",
+          "actual": "{\"orderId\":\"case_mPV1RBluuECp\",\"status\":\"pending\"}",
+          "criteria": null
+        }
+      },
+      "report": {
+        "schemaVersion": 1,
+        "summary": {
+          "inputItems": 1,
+          "rawAcceptedEvents": 1,
+          "uniqueEvents": 1,
+          "patterns": 1,
+          "duplicateAcceptedEvents": 0,
+          "conflictingAcceptedEvents": 0,
+          "conflictingEventIdentities": 0,
+          "executionTasks": 1,
+          "distinctBusinessCaseIds": 1,
+          "skipped": 0,
+          "errors": 0
+        },
+        "events": [
+          {
+            "eventId": "3d4f3cf1db42be2cd4772178e7fcb89847e68b1b6e7702157bdef8347fba72e4",
+            "runId": "run_WmZ0LTCv2Iwx",
+            "caseId": "case_mPV1RBluuECp",
+            "threadId": "thd_cSDipe2n00x7l2Wf",
+            "toolCallId": "failure-0",
+            "nodeId": "message:msg_klvILN7ORXmU",
+            "traceId": "eval:run_WmZ0LTCv2Iwx:case_mPV1RBluuECp:tpc_LAK0h30fsOLl:thd_cSDipe2n00x7l2Wf",
+            "signature": "observed_execution_failure",
+            "source": "mcp",
+            "tool": "orders____lookup",
+            "operation": "lookup",
+            "environment": "isolated-test",
+            "errorContext": "d0499b483394157fffe2920636f23c01eb1f8ed17d818b77d3ed33dc99382c30",
+            "recovered": null,
+            "taskResult": "failed",
+            "severity": 1,
+            "severityKnown": false,
+            "evidenceQuality": 1,
+            "text": "Observed execution failure in orders____lookup",
+            "evidenceRefs": [
+              {
+                "nodeId": "message:msg_klvILN7ORXmU",
+                "field": "error",
+                "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+              }
+            ],
+            "rootCause": null,
+            "moduleId": null
+          }
+        ],
+        "groups": [
+          {
+            "pattern": {
+              "signature": "observed_execution_failure",
+              "source": "mcp",
+              "tool": "orders____lookup",
+              "operation": "lookup",
+              "environment": "isolated-test",
+              "errorContext": "d0499b483394157fffe2920636f23c01eb1f8ed17d818b77d3ed33dc99382c30"
+            },
+            "rootCause": null,
+            "hypothesesStatus": "unconfirmed",
+            "rawEvents": 1,
+            "uniqueEvents": 1,
+            "tasks": 1,
+            "recoveredEvents": 0,
+            "recoveryRate": 0,
+            "failedTasks": 1,
+            "unknownTaskOutcomes": 0,
+            "taskFailureRate": 1,
+            "severityDistribution": {
+              "1": 1
+            },
+            "maxSeverity": 1,
+            "typicalSeverity": 1,
+            "typicalTrace": "eval:run_WmZ0LTCv2Iwx:case_mPV1RBluuECp:tpc_LAK0h30fsOLl:thd_cSDipe2n00x7l2Wf",
+            "debugTrace": "eval:run_WmZ0LTCv2Iwx:case_mPV1RBluuECp:tpc_LAK0h30fsOLl:thd_cSDipe2n00x7l2Wf",
+            "worstTrace": "eval:run_WmZ0LTCv2Iwx:case_mPV1RBluuECp:tpc_LAK0h30fsOLl:thd_cSDipe2n00x7l2Wf",
+            "evidenceQualityDistribution": {
+              "1": 1
+            },
+            "priority": {
+              "agentCode": "review_evidence_before_code_change",
+              "stability": "retry_fallback_replace_or_operate"
+            },
+            "uncertainty": "Same pattern is not proof of shared mechanism; observed task failures are not causal attribution.",
+            "unknownRecoveryEvents": 1,
+            "knownRecoveryRate": null,
+            "severityKnown": false,
+            "moduleId": null
+          }
+        ],
+        "skipped": [],
+        "errors": [],
+        "auditIndex": [
+          {
+            "itemIndex": 0,
+            "jobId": "bec09309-994a-5a57-a140-2852b74c2a6f",
+            "engineRevision": "ddb8cbeb4e694c281c54c702abf8d0b036f93e375e66ad3394c22ef34af3701d",
+            "trajectoryId": "eval:run_WmZ0LTCv2Iwx:case_mPV1RBluuECp:tpc_LAK0h30fsOLl:thd_cSDipe2n00x7l2Wf",
+            "audit": {
+              "reviewVersion": 2,
+              "engine": "five_dimensions",
+              "reviews": [
+                {
+                  "candidateIndex": 0,
+                  "candidate": {
+                    "summary": "外部工具网络或服务异常 (observed failure; causal owner unconfirmed)",
+                    "category": "external_transport",
+                    "moduleId": null,
+                    "claimLevel": "observation",
+                    "evidenceRefs": [
+                      {
+                        "field": "error",
+                        "quote": "{\"message\": \"service unavailable\", \"status\": 503}",
+                        "nodeId": "message:msg_klvILN7ORXmU"
+                      },
+                      {
+                        "field": "arguments",
+                        "quote": "{\"orderId\":\"case_mPV1RBluuECp\",\"year\":2026}",
+                        "nodeId": "call:msg_k0kJD7sJPDbC:0"
+                      }
+                    ]
+                  },
+                  "existence": "valid",
+                  "source": "known_with_partial_trace",
+                  "localSupport": "supported",
+                  "causalSupport": "insufficient",
+                  "global": {
+                    "source": "database_messages",
+                    "complete": false,
+                    "warnings": [
+                      "operation_events_unavailable",
+                      "provider_request_payload_unavailable",
+                      "trace_id_unavailable"
+                    ]
+                  },
+                  "decision": "supported",
+                  "observations": [
+                    {
+                      "category": "observed_execution_failure",
+                      "moduleId": null,
+                      "claimLevel": "observation",
+                      "nodeId": "message:msg_klvILN7ORXmU",
+                      "summary": "Original cited field records an execution failure; causal owner unknown.",
+                      "evidenceRefs": [
+                        {
+                          "nodeId": "message:msg_klvILN7ORXmU",
+                          "field": "error",
+                          "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+                        }
+                      ]
+                    }
+                  ],
+                  "issues": []
+                }
+              ]
+            }
+          }
+        ],
+        "rootCause": null,
+        "moduleId": null,
+        "algorithmSha256": "0fd157730046c0c6cf9de3dac69a77d9dde1172a99d3defcce9afbe87c238e72",
+        "limitations": [
+          "Only accepted five-dimension execution observations are counted; old results are legacy_unreviewed.",
+          "Task result is the recorded evaluation outcome, not proof of causal impact.",
+          "Severity=1 is an explicitly unknown baseline placeholder, not measured severity.",
+          "Missing environment is conservatively isolated, not inferred to be the same environment.",
+          "Recovery is unknown without adequate matching later success or complete trace; historical recoveryRate uses all events, knownRecoveryRate excludes unknowns.",
+          "Error context is a hash of the failure envelope; raw error text and diagnostic summaries are not grouping truth.",
+          "Representative text uses bounded tool/failure facts, not an independently verified semantic representativeness score."
+        ],
+        "runId": "run_WmZ0LTCv2Iwx",
+        "jobCounts": {
+          "total": 1,
+          "pending": 0,
+          "processing": 0,
+          "success": 1,
+          "error": 0
+        },
+        "jobs": [
+          {
+            "id": "bec09309-994a-5a57-a140-2852b74c2a6f",
+            "status": "success",
+            "engineRevision": "ddb8cbeb4e694c281c54c702abf8d0b036f93e375e66ad3394c22ef34af3701d"
+          }
+        ]
+      },
+      "concurrentClaims": [
+        true,
+        false
+      ]
+    },
+    {
+      "caseId": "case_Xomuxauv7uui",
+      "name": "legacy_rollback",
+      "passed": false,
+      "runId": "run_HLZ0r0X7cd5y",
+      "threadId": "thd_syYyifcRSTTdindh",
+      "topicId": "tpc_3H1j2Ti4mT2f",
+      "job": {
+        "id": "9fac7376-846d-5436-abf3-952de234fb91",
+        "status": "success",
+        "createdAt": "2026-12-06T07:18:02.145Z",
+        "updatedAt": "2026-12-06T07:18:02.201Z",
+        "error": null,
+        "inputDigest": "44f477e24c231302721989f43e85ae083bf3197b51ef2d2af3692637302b94e8",
+        "scope": {
+          "runId": "run_HLZ0r0X7cd5y",
+          "caseId": "case_Xomuxauv7uui",
+          "topicId": "tpc_3H1j2Ti4mT2f",
+          "threadId": "thd_syYyifcRSTTdindh",
+          "operationId": "operation-run_HLZ0r0X7cd5y",
+          "traceIds": []
+        },
+        "trajectoryId": "eval:run_HLZ0r0X7cd5y:case_Xomuxauv7uui:tpc_3H1j2Ti4mT2f:thd_syYyifcRSTTdindh",
+        "engineRevision": "d2bc5f342bf0802b6b79356edb6eec45a69b6e72b2088a394cfba8811db78fca",
+        "result": {
+          "schemaVersion": 1,
+          "trajectoryId": "eval:run_HLZ0r0X7cd5y:case_Xomuxauv7uui:tpc_3H1j2Ti4mT2f:thd_syYyifcRSTTdindh",
+          "inputDigest": "44f477e24c231302721989f43e85ae083bf3197b51ef2d2af3692637302b94e8",
+          "scope": {
+            "runId": "run_HLZ0r0X7cd5y",
+            "caseId": "case_Xomuxauv7uui",
+            "topicId": "tpc_3H1j2Ti4mT2f",
+            "threadId": "thd_syYyifcRSTTdindh",
+            "operationId": "operation-run_HLZ0r0X7cd5y",
+            "traceIds": []
+          },
+          "jobExecution": {
+            "status": "completed",
+            "errors": []
+          },
+          "diagnosis": {
+            "status": "needs_review",
+            "category": "external_transport",
+            "moduleId": null,
+            "claimLevel": "observation",
+            "summary": "Failure signals observed; evidence does not establish the originating responsible module",
+            "evidenceRefs": [
+              {
+                "nodeId": "message:msg_Uq4xhN3TYaZZ",
+                "field": "error",
+                "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+              },
+              {
+                "nodeId": "call:msg_HPpNJz8KOWtZ:0",
+                "field": "arguments",
+                "quote": "{\"orderId\":\"case_Xomuxauv7uui\",\"year\":2026}"
+              }
+            ],
+            "reasonCodes": [
+              "causal_owner_unconfirmed",
+              "evidence_review_not_supported",
+              "incomplete_source_coverage"
+            ]
+          },
+          "observations": [
+            {
+              "category": "external_transport",
+              "moduleId": null,
+              "claimLevel": "observation",
+              "summary": "外部工具网络或服务异常 (observed failure; causal owner unconfirmed)",
+              "evidenceRefs": [
+                {
+                  "nodeId": "message:msg_Uq4xhN3TYaZZ",
+                  "field": "error",
+                  "quote": "{\"message\": \"service unavailable\", \"status\": 503}"
+                },
+                {
+                  "nodeId": "call:msg_HPpNJz8KOWtZ:0",
+                  "field": "arguments",
+                  "quote": "{\"orderId\":\"case_Xomuxauv7uui\",\"year\":2026}"
+                }
+              ]
+            }
+          ],
+          "coverage": {
+            "source": "database_messages",
+            "complete": false,
+            "warnings": [
+              "operation_events_unavailable",
+              "provider_request_payload_unavailable",
+              "trace_id_unavailable"
+            ]
+          },
+          "provenance": {
+            "rulesVersion": "round1-structured-v1",
+            "sourceSha256": "e90af4f86bbafdfdcab9a248b27a1854d4641036cbae63dda0ccdbdd597d9611"
+          },
+          "review": {
+            "existence": {
+              "status": "valid",
+              "issues": []
+            },
+            "support": {
+              "status": "insufficient",
+              "issues": [
+                {
+                  "code": "incomplete_source_coverage",
+                  "nodeId": null,
+                  "message": "Source coverage is incomplete"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "report": {
+        "schemaVersion": 1,
+        "summary": {
+          "inputItems": 1,
+          "rawAcceptedEvents": 0,
+          "uniqueEvents": 0,
+          "patterns": 0,
+          "duplicateAcceptedEvents": 0,
+          "conflictingAcceptedEvents": 0,
+          "conflictingEventIdentities": 0,
+          "executionTasks": 0,
+          "distinctBusinessCaseIds": 0,
+          "skipped": 1,
+          "errors": 0
+        },
+        "events": [],
+        "groups": [],
+        "skipped": [
+          {
+            "itemIndex": 0,
+            "code": "legacy_unreviewed",
+            "observations": 1
+          }
+        ],
+        "errors": [],
+        "auditIndex": [
+          {
+            "itemIndex": 0,
+            "jobId": "9fac7376-846d-5436-abf3-952de234fb91",
+            "engineRevision": "d2bc5f342bf0802b6b79356edb6eec45a69b6e72b2088a394cfba8811db78fca",
+            "trajectoryId": "eval:run_HLZ0r0X7cd5y:case_Xomuxauv7uui:tpc_3H1j2Ti4mT2f:thd_syYyifcRSTTdindh",
+            "audit": null
+          }
+        ],
+        "rootCause": null,
+        "moduleId": null,
+        "algorithmSha256": "0fd157730046c0c6cf9de3dac69a77d9dde1172a99d3defcce9afbe87c238e72",
+        "limitations": [
+          "Only accepted five-dimension execution observations are counted; old results are legacy_unreviewed.",
+          "Task result is the recorded evaluation outcome, not proof of causal impact.",
+          "Severity=1 is an explicitly unknown baseline placeholder, not measured severity.",
+          "Missing environment is conservatively isolated, not inferred to be the same environment.",
+          "Recovery is unknown without adequate matching later success or complete trace; historical recoveryRate uses all events, knownRecoveryRate excludes unknowns.",
+          "Error context is a hash of the failure envelope; raw error text and diagnostic summaries are not grouping truth.",
+          "Representative text uses bounded tool/failure facts, not an independently verified semantic representativeness score."
+        ],
+        "runId": "run_HLZ0r0X7cd5y",
+        "jobCounts": {
+          "total": 1,
+          "pending": 0,
+          "processing": 0,
+          "success": 1,
+          "error": 0
+        },
+        "jobs": [
+          {
+            "id": "9fac7376-846d-5436-abf3-952de234fb91",
+            "status": "success",
+            "engineRevision": "d2bc5f342bf0802b6b79356edb6eec45a69b6e72b2088a394cfba8811db78fca"
+          }
+        ]
+      }
+    }
+  ],
+  "transport": "real tRPC server-side caller and service; not browser/HTTP UI",
+  "timeoutScope": "This E2E covers real Python launch failure; timeout boundary is separately covered by Python bridge regression."
+}

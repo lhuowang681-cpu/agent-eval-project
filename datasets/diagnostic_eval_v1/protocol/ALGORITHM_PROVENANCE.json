@@ -1,0 +1,50 @@
+[
+  {
+    "snapshot": "platform_rules/adapter.py",
+    "original_project_path": "local_checks/2026-11-08_platform_audit/platform/scripts/eval-attribution/adapter.py",
+    "sha256": "b01d67cbc49778e60e5e0abdf748610514a001930fe15764521fad10d4624d2b",
+    "byte_identical": true
+  },
+  {
+    "snapshot": "platform_rules/rules_pure.py",
+    "original_project_path": "local_checks/2026-11-08_platform_audit/platform/scripts/eval-attribution/rules_pure.py",
+    "sha256": "c8c2984316aa0e56d283bdeb3afa7f2d0ed53b87f02b0a9d2a4fbc8d2980767e",
+    "byte_identical": true
+  },
+  {
+    "snapshot": "platform_rules/evidence_review.py",
+    "original_project_path": "local_checks/2026-11-08_platform_audit/platform/scripts/eval-attribution/evidence_review.py",
+    "sha256": "d9ea1fb10ade950a05118904cade82882fba26227735bb0474eeff67aa986f29",
+    "byte_identical": true
+  },
+  {
+    "snapshot": "baseline/candidate/facts.py",
+    "original_project_path": "local_checks/2026-11-14_system_vnext/baseline/candidate/facts.py",
+    "sha256": "46ac60691cbf162a39967527e5fd1bc0ebd3e348c8fdb7f33284f7dec27a9d49",
+    "byte_identical": true
+  },
+  {
+    "snapshot": "baseline/candidate/review.py",
+    "original_project_path": "local_checks/2026-11-14_system_vnext/baseline/candidate/review.py",
+    "sha256": "2fb2fe203e974826ff7eece1276bd507fa93006daae1daebe8a48a6ff8526de2",
+    "byte_identical": true
+  },
+  {
+    "snapshot": "baseline/candidate/baseline.py",
+    "original_project_path": "local_checks/2026-11-14_system_vnext/baseline/candidate/baseline.py",
+    "sha256": "d512cb1c9fbe274f1fae75bf1983e332e0e64e2a059ac8eda1d37f4aa6146a7e",
+    "byte_identical": true
+  },
+  {
+    "snapshot": "vnext/review.py",
+    "original_project_path": "local_checks/2026-11-14_system_vnext/vnext/review.py",
+    "sha256": "a105cc8fe311e087fc74096d25bdc60182cc60a141e2a023ee770b5acfbe2665",
+    "byte_identical": true
+  },
+  {
+    "snapshot": "vnext/grouping.py",
+    "original_project_path": "local_checks/2026-11-14_system_vnext/vnext/grouping.py",
+    "sha256": "0fd157730046c0c6cf9de3dac69a77d9dde1172a99d3defcce9afbe87c238e72",
+    "byte_identical": true
+  }
+]

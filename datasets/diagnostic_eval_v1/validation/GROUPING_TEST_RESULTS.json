@@ -1,0 +1,8 @@
+{
+  "command": "python -B scripts/test_grouping_dataset.py",
+  "chunk_id": "5d7ead",
+  "wall_time_seconds": 0.5738151,
+  "exit_code": 0,
+  "original_token_count": 284,
+  "output": "test_all_raw_indices_map_exactly_once (__main__.GroupingDatasetTests.test_all_raw_indices_map_exactly_once) ... ok\r\ntest_conflicting_identity_raises (__main__.GroupingDatasetTests.test_conflicting_identity_raises) ... ok\r\ntest_counts_use_events_not_trajectories (__main__.GroupingDatasetTests.test_counts_use_events_not_trajectories) ... ok\r\ntest_identical_duplicate_is_one_event (__main__.GroupingDatasetTests.test_identical_duplicate_is_one_event) ... ok\r\ntest_normalize_is_deterministic_and_does_not_mutate (__main__.GroupingDatasetTests.test_normalize_is_deterministic_and_does_not_mutate) ... ok\r\ntest_source_rows_preserved_with_identity_and_hash (__main__.GroupingDatasetTests.test_source_rows_preserved_with_identity_and_hash) ... ok\r\ntest_unchanged_algorithm_matches_historical_result (__main__.GroupingDatasetTests.test_unchanged_algorithm_matches_historical_result) ... ok\r\ntest_unique_replay_denominators_and_source_unchanged (__main__.GroupingDatasetTests.test_unique_replay_denominators_and_source_unchanged) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.042s\r\n\r\nOK\r\n"
+}

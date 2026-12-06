@@ -18,6 +18,8 @@ import type { Diagnostic, Trajectory } from './contracts';
 import { getEngineRevision, runPython } from './python';
 import type { PythonOptions } from './python';
 import { extractTrajectory } from './trace';
+import { buildFailureReport } from './report';
+import type { ReportItem } from './report';
 
 interface ServiceOptions extends PythonOptions {
   runner?: (input: Trajectory, options: PythonOptions) => Promise<Diagnostic>;
@@ -165,6 +167,74 @@ export class AgentEvalAttributionService {
       .orderBy(asc(asyncTasks.createdAt))
       .limit(500);
     return Promise.all(rows.map((row) => this.getJob(row.id)));
+  }
+
+  /** Read-only run report: consume only persisted, owner-scoped diagnostic jobs. */
+  async reportForRun(runId: string, options: { environment?: string } = {}) {
+    if (!(await new AgentEvalRunModel(this.db, this.userId).findById(runId)))
+      throw new AttributionError('not_found', 'Evaluation run not found');
+    if (
+      options.environment !== undefined &&
+      (!options.environment.trim() || options.environment.length > 100)
+    )
+      throw new AttributionError(
+        'invalid_environment',
+        'Environment must contain 1 to 100 characters',
+      );
+    const jobs = await this.db
+      .select()
+      .from(asyncTasks)
+      .where(
+        and(this.whereOwned(), sql`${asyncTasks.metadata}->'input'->'scope'->>'runId' = ${runId}`),
+      )
+      .orderBy(asc(asyncTasks.createdAt))
+      .limit(501);
+    if (jobs.length > 500)
+      throw new AttributionError('report_too_large', 'A report supports up to 500 diagnostic jobs');
+    const items: ReportItem[] = [];
+    const counts: Record<string, number> = {
+      total: jobs.length,
+      pending: 0,
+      processing: 0,
+      success: 0,
+      error: 0,
+    };
+    let bytes = 0;
+    for (const job of jobs) {
+      counts[job.status] = (counts[job.status] ?? 0) + 1;
+      if (job.status !== 'success') continue;
+      const metadata = job.metadata as unknown as JobMetadata;
+      const input = trajectorySchema.parse(metadata.input);
+      const diagnostic = validateDiagnostic(metadata.result, input);
+      const item = {
+        trajectory: input,
+        diagnostic,
+        jobId: job.id,
+        engineRevision: metadata.engineRevision,
+      };
+      bytes += Buffer.byteLength(JSON.stringify(item));
+      if (bytes > 15 * 1024 * 1024)
+        throw new AttributionError(
+          'report_too_large',
+          'Batch diagnostic input exceeds the report byte limit',
+        );
+      items.push(item);
+    }
+    const report = await buildFailureReport(items, {
+      executable: this.options.executable,
+      timeoutMs: this.options.timeoutMs,
+      environment: options.environment,
+    });
+    return {
+      ...report,
+      runId,
+      jobCounts: counts,
+      jobs: jobs.map((job) => ({
+        id: job.id,
+        status: job.status,
+        engineRevision: (job.metadata as unknown as JobMetadata).engineRevision,
+      })),
+    };
   }
 
   /** Claim with a unique lease; recovered/duplicate workers cannot overwrite a newer attempt. */

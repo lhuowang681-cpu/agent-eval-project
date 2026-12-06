@@ -1,0 +1,7 @@
+{
+  "extractedArchiveEvaluated": true,
+  "networkRequests": 0,
+  "modelCalls": 0,
+  "allNonTimingMetricsMatch": true,
+  "standaloneScope": "evaluate_deterministic only; full source/Frozen verification needs original repository"
+}

@@ -337,6 +337,28 @@ export const agentEvalExternalRouter = router({
         throw error;
       }
     }),
+  diagnosisReport: agentEvalExternalProcedure
+    .input(
+      z.object({
+        runId: z.string().min(1),
+        environment: z.string().trim().min(1).max(100).optional(),
+      }),
+    )
+    .query(async ({ ctx, input }) => {
+      try {
+        return await new AgentEvalAttributionService(ctx.serverDB, ctx.userId).reportForRun(
+          input.runId,
+          { environment: input.environment },
+        );
+      } catch (error) {
+        if (error instanceof AttributionError)
+          throw new TRPCError({
+            code: error.code === 'not_found' ? 'NOT_FOUND' : 'BAD_REQUEST',
+            message: error.message,
+          });
+        throw error;
+      }
+    }),
   datasetGet: agentEvalExternalProcedure
     .input(z.object({ datasetId: z.string() }))
     .query(async ({ ctx, input }) => {

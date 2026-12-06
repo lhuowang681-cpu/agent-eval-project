@@ -2,6 +2,7 @@
 from __future__ import annotations
 import json
 import math
+import os
 import re
 import sys
 from rules_pure import SOURCE_SHA256, RULES_VERSION, PROVIDER_CONTRACTS, failure_envelope, classify_builtin, classify_external
@@ -149,7 +150,7 @@ def analyze(payload):
     return result
 
 
-def analyze_reviewed(payload):
+def analyze_reviewed_legacy(payload):
     """Keep pure rule observations, then attach an independent evidence gate."""
     from evidence_review import audited_candidate
     result = analyze(payload)
@@ -161,6 +162,40 @@ def analyze_reviewed(payload):
         diagnosis = result['diagnosis']
         diagnosis.update(status='needs_review' if result['observations'] else 'unknown', moduleId=None)
         diagnosis['reasonCodes'] = sorted(set(diagnosis['reasonCodes'] + ['evidence_review_not_supported']))
+    return result
+
+
+def analyze_reviewed(payload, engine='legacy'):
+    """The confirmed observation list is the only downstream business result."""
+    if engine == 'legacy':
+        return analyze_reviewed_legacy(payload)
+    require(engine == 'five_dimensions', 'Unknown evidence review engine')
+    from review_five_dimensions import review_observations
+    result = analyze(payload)
+    reviewed = review_observations(payload, result['observations'])
+    result['observations'] = reviewed['observations']
+    result['audit'] = {'reviewVersion': 2, 'engine': 'five_dimensions', 'reviews': reviewed['reviews']}
+    count = len(result['observations'])
+    result['diagnosis'] = {
+        'status': 'needs_review' if count else 'unknown',
+        'category': 'observed_execution_failure' if count else None,
+        'moduleId': None, 'claimLevel': 'observation',
+        'summary': 'Audited local execution failures; causal owner unknown.' if count else 'No supported local execution failure.',
+        'evidenceRefs': [ref for obs in result['observations'] for ref in obs['evidenceRefs']],
+        'reasonCodes': ['causal_owner_unconfirmed'] if count else ['no_supported_failure_signal'],
+    }
+    if not payload['coverage']['complete']:
+        result['diagnosis']['reasonCodes'].append('incomplete_source_coverage')
+    rejected = [r for r in reviewed['reviews'] if r['decision'] != 'supported']
+    if rejected:
+        result['diagnosis']['reasonCodes'].append('evidence_review_not_supported')
+    # Compatibility view for existing readers; all decisions come from five dimensions.
+    invalid = [r for r in reviewed['reviews'] if r['existence'] == 'invalid']
+    issues = [{'code': code, 'nodeId': None, 'message': code} for r in reviewed['reviews'] for code in r['issues']]
+    result['review'] = {
+        'existence': {'status': 'invalid' if invalid else 'valid' if reviewed['reviews'] else 'not_applicable', 'issues': issues},
+        'support': {'status': 'supported' if count else 'insufficient' if reviewed['reviews'] else 'not_applicable', 'issues': issues},
+    }
     return result
 
 
@@ -178,7 +213,7 @@ def main():
         data = sys.stdin.buffer.read(MAX_BYTES + 1)
         require(len(data) <= MAX_BYTES, 'Input exceeds 1 MiB')
         payload = json.loads(data.decode('utf-8'), parse_constant=lambda _: (_ for _ in ()).throw(ContractError('Nonfinite JSON number')))
-        result = analyze_reviewed(payload)
+        result = analyze_reviewed(payload, os.environ.get('EVAL_ATTRIBUTION_REVIEW_ENGINE', 'legacy'))
         exit_code = 0
     except (ContractError, ValueError, TypeError, KeyError, RecursionError):
         result = failed_result(payload, 'invalid_input', 'Input failed version, size, shape or value validation')

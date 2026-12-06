@@ -7,7 +7,10 @@
 | 目录 | 用途 | 从哪里开始 |
 | --- | --- | --- |
 | `platform/` | 完整上游平台与已集成的评测/诊断服务 | [诊断服务](../platform/src/server/services/agentEvalAttribution/) |
-| `diagnostics/` | System VNext Python sidecar、证据审核与模式归并 | [模块说明](../diagnostics/README.md) |
+| `platform/scripts/eval-attribution/` | 平台规则、证据审核、规范事件与批报告 | [模块说明](../platform/scripts/eval-attribution/README.md) |
+| `diagnostics/` | 语义辅助入口与历史回归对照 | [模块说明](../diagnostics/README.md) |
+| `datasets/diagnostic_eval_v1/` | 故障诊断评测数据、双层标签、血缘与复核表 | [数据集说明](../datasets/diagnostic_eval_v1/DATASET_CARD_AND_REPORT.md) |
+| `docs/diagnosis/` | 集成设计、质量准入、真实数据库联调与测试收据 | [技术报告](diagnosis/TECHNICAL_REPORT.md) |
 | `experiments/postgres-acceptance/` | 真实 PG 联调记录、40 例数据与离线对照 | [实验说明](../experiments/postgres-acceptance/README.md) |
 | `experiments/model-smoke/` | 最新模型开发 Smoke 的 Prompt、输出与分析 | [实验结果](../experiments/model-smoke/RESULTS.md) |
 | `experiments/model-smoke-v1/` | Smoke 的前序输入、冻结副本及共享预算账本 | [实验说明](../experiments/model-smoke-v1/README.md) |
@@ -45,7 +48,7 @@ git clone --branch archive/2026-11-27-before-layout https://github.com/lhuowang6
 
 ## 检查与复现
 
-- `python -B scripts/check.py`：运行 14 项 sidecar 测试、4 项指标测试和 6 项模型结果离线断言。
+- `python -B scripts/check.py`：运行辅助诊断、指标、历史模型记录、平台规则/审核/报告和数据治理测试。
 - `python -B scripts/demo.py`：读取合成轨迹与 Mock 候选，将结构化分析结果输出到终端。
 - 实验目录保存数据协议、Prompt、输入快照、逐例输出和执行记录。
 - 归档标签保存原目录结构及对应的 `FREEZE`、`FINAL_MANIFEST` 和校验器，可用于按原路径复现各阶段实验。

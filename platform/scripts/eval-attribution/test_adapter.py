@@ -54,7 +54,7 @@ class AdapterTests(unittest.TestCase):
         import rules_pure
         project = HERE.parents[4]
         provenance = json.loads((HERE / 'provenance.json').read_text())
-        original = project / provenance['source']
+        original = HERE / provenance['localFixture'] if 'localFixture' in provenance else project / provenance['source']
         self.assertEqual(hashlib.sha256(original.read_bytes()).hexdigest(), rules_pure.SOURCE_SHA256)
         original_tree = ast.parse(original.read_text(encoding='utf-8'))
         copied_tree = ast.parse((HERE / 'rules_pure.py').read_text(encoding='utf-8'))

@@ -1,0 +1,28 @@
+{
+  "runs": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "scripts/test_dataset.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_adjudication_add_and_exclude (__main__.DatasetRegressionTests.test_adjudication_add_and_exclude) ... ok\ntest_all_gold_citations_exist (__main__.DatasetRegressionTests.test_all_gold_citations_exist) ... ok\ntest_cleaned_unique_and_split (__main__.DatasetRegressionTests.test_cleaned_unique_and_split) ... ok\ntest_dangling_parent_not_silently_fixed (__main__.DatasetRegressionTests.test_dangling_parent_not_silently_fixed) ... ok\ntest_eight_label_revisions_retained (__main__.DatasetRegressionTests.test_eight_label_revisions_retained) ... ok\ntest_execution_error_not_counted_abstention (__main__.DatasetRegressionTests.test_execution_error_not_counted_abstention) ... ok\ntest_fake_candidate_does_not_delete_true_observation (__main__.DatasetRegressionTests.test_fake_candidate_does_not_delete_true_observation) ... ok\ntest_fpr_upper_uses_union (__main__.DatasetRegressionTests.test_fpr_upper_uses_union) ... ok\ntest_lineage_conservation (__main__.DatasetRegressionTests.test_lineage_conservation) ... ok\ntest_no_fake_human_signatures (__main__.DatasetRegressionTests.test_no_fake_human_signatures) ... ok\ntest_offline_guard (__main__.DatasetRegressionTests.test_offline_guard) ... ok\ntest_parameter_fault_has_call_location (__main__.DatasetRegressionTests.test_parameter_fault_has_call_location) ... ok\ntest_partial_scope_views_not_erased_by_content_merge (__main__.DatasetRegressionTests.test_partial_scope_views_not_erased_by_content_merge) ... ok\ntest_root_claim_cannot_borrow_observation_truth (__main__.DatasetRegressionTests.test_root_claim_cannot_borrow_observation_truth) ... ok\ntest_root_unknown_does_not_erase_added_observation (__main__.DatasetRegressionTests.test_root_unknown_does_not_erase_added_observation) ... ok\ntest_round2_diagnostic_prompts_removed (__main__.DatasetRegressionTests.test_round2_diagnostic_prompts_removed) ... ok\ntest_unrelated_failure_not_recovered (__main__.DatasetRegressionTests.test_unrelated_failure_not_recovered) ... ok\ntest_wrong_candidate_scope_stays_wrong (__main__.DatasetRegressionTests.test_wrong_candidate_scope_stays_wrong) ... ok\ntest_zero_predictions_precision_is_na (__main__.DatasetRegressionTests.test_zero_predictions_precision_is_na) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 0.026s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "scripts/test_grouping_dataset.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_all_raw_indices_map_exactly_once (__main__.GroupingDatasetTests.test_all_raw_indices_map_exactly_once) ... ok\ntest_conflicting_identity_raises (__main__.GroupingDatasetTests.test_conflicting_identity_raises) ... ok\ntest_counts_use_events_not_trajectories (__main__.GroupingDatasetTests.test_counts_use_events_not_trajectories) ... ok\ntest_identical_duplicate_is_one_event (__main__.GroupingDatasetTests.test_identical_duplicate_is_one_event) ... ok\ntest_normalize_is_deterministic_and_does_not_mutate (__main__.GroupingDatasetTests.test_normalize_is_deterministic_and_does_not_mutate) ... ok\ntest_source_rows_preserved_with_identity_and_hash (__main__.GroupingDatasetTests.test_source_rows_preserved_with_identity_and_hash) ... ok\ntest_unchanged_algorithm_matches_historical_result (__main__.GroupingDatasetTests.test_unchanged_algorithm_matches_historical_result) ... ok\ntest_unique_replay_denominators_and_source_unchanged (__main__.GroupingDatasetTests.test_unique_replay_denominators_and_source_unchanged) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.025s\n\nOK\n"
+    }
+  ],
+  "tests": 27,
+  "passed": 27,
+  "network_requests": 0,
+  "model_calls": 0
+}

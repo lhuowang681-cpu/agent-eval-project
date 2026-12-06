@@ -1,0 +1,6 @@
+2026-12-06T07:12:23.274Z lobe-mcp:deps-check Installation checker registered: npm
+2026-12-06T07:12:23.275Z lobe-mcp:deps-check Installation checker registered: python
+2026-12-06T07:12:23.275Z lobe-mcp:deps-check Installation checker registered: manual
+(node:33236) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+{"status":"passed","cases":10,"output":"C:\\Users\\1\\Desktop\\就业agent\\.github-upload\\agent-eval-project\\docs\\diagnosis\\results\\pg-e2e.json"}

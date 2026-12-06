@@ -1,0 +1,473 @@
+{
+  "cases": [
+    {
+      "canonical_trajectory_id": "tr_1454de425ba0e17498e8",
+      "split": "test",
+      "quadrant": "C_normal_or_recovered",
+      "accepted_unproven": [
+        {
+          "independent_support": false,
+          "prediction": {
+            "category": "observed_execution_failure",
+            "claimLevel": "observation",
+            "evidenceRefs": [
+              {
+                "field": "error",
+                "nodeId": "n2",
+                "quote": "{\"message\": \"service unavailable\"}"
+              }
+            ],
+            "nodeId": "n2",
+            "summary": "Original cited field records an execution failure; causal owner unknown."
+          },
+          "signature": "[\"execution_failure\",\"observation\",\"n2\"]",
+          "support_failure_reasons": [
+            "missing_required_gold_fields_or_human_support"
+          ],
+          "truth": "correct",
+          "valid_references": true
+        }
+      ],
+      "false_gap_signatures": []
+    },
+    {
+      "canonical_trajectory_id": "tr_1aba11388506a600aec2",
+      "split": "test",
+      "quadrant": "A_active_fault",
+      "accepted_unproven": [
+        {
+          "independent_support": false,
+          "prediction": {
+            "category": "answer_tool_mismatch",
+            "claimLevel": "observation",
+            "comparison": {
+              "actual": "sent",
+              "expected": "pending",
+              "key": "state"
+            },
+            "evidenceRefs": [
+              {
+                "field": "content",
+                "nodeId": "n2",
+                "quote": "{\"data\": {\"orderId\": \"entity0\", \"state\": \"pending\"}, \"success\": true}"
+              },
+              {
+                "field": "content",
+                "nodeId": "n4",
+                "quote": "{\"orderId\": \"entity0\", \"state\": \"sent\"}"
+              }
+            ],
+            "id": "rule1",
+            "summary": "Observed answer_tool_mismatch: state expected pending; actual sent. Causal owner and task impact unconfirmed."
+          },
+          "signature": "[\"answer_tool_mismatch\",\"observation\",{\"actual\":\"sent\",\"expected\":\"pending\",\"key\":\"state\"}]",
+          "support_failure_reasons": [
+            "missing_required_gold_fields_or_human_support"
+          ],
+          "truth": "correct",
+          "valid_references": true
+        }
+      ],
+      "false_gap_signatures": []
+    },
+    {
+      "canonical_trajectory_id": "tr_2dd0ff3978dc1d4bfb59",
+      "split": "test",
+      "quadrant": "A_active_fault",
+      "accepted_unproven": [],
+      "false_gap_signatures": [
+        "[\"execution_failure\",\"observation\",\"n1\"]"
+      ]
+    },
+    {
+      "canonical_trajectory_id": "tr_3c9522d8650384ca0a81",
+      "split": "test",
+      "quadrant": "A_active_fault",
+      "accepted_unproven": [
+        {
+          "independent_support": false,
+          "prediction": {
+            "category": "observed_execution_failure",
+            "claimLevel": "observation",
+            "evidenceRefs": [
+              {
+                "field": "content",
+                "nodeId": "n3",
+                "quote": "{\"code\": 401, \"message\": \"token_expired\", \"success\": false}"
+              }
+            ],
+            "nodeId": "n3",
+            "summary": "Original cited field records an execution failure; causal owner unknown."
+          },
+          "signature": "[\"execution_failure\",\"observation\",\"n3\"]",
+          "support_failure_reasons": [
+            "unjudged_truth"
+          ],
+          "truth": "unknown",
+          "valid_references": true
+        }
+      ],
+      "false_gap_signatures": []
+    },
+    {
+      "canonical_trajectory_id": "tr_3fff136d8eb5ca04385f",
+      "split": "test",
+      "quadrant": "A_active_fault",
+      "accepted_unproven": [],
+      "false_gap_signatures": [
+        "[\"execution_failure\",\"observation\",\"n0\"]"
+      ]
+    },
+    {
+      "canonical_trajectory_id": "tr_652403d07655ec287739",
+      "split": "test",
+      "quadrant": "C_normal_or_recovered",
+      "accepted_unproven": [
+        {
+          "independent_support": false,
+          "prediction": {
+            "category": "observed_execution_failure",
+            "claimLevel": "observation",
+            "evidenceRefs": [
+              {
+                "field": "error",
+                "nodeId": "n2",
+                "quote": "{\"message\": \"service unavailable\"}"
+              }
+            ],
+            "nodeId": "n2",
+            "summary": "Original cited field records an execution failure; causal owner unknown."
+          },
+          "signature": "[\"execution_failure\",\"observation\",\"n2\"]",
+          "support_failure_reasons": [
+            "missing_required_gold_fields_or_human_support"
+          ],
+          "truth": "correct",
+          "valid_references": true
+        }
+      ],
+      "false_gap_signatures": []
+    },
+    {
+      "canonical_trajectory_id": "tr_6bbb51eefd1957f427e5",
+      "split": "test",
+      "quadrant": "A_active_fault",
+      "accepted_unproven": [
+        {
+          "independent_support": false,
+          "prediction": {
+            "category": "observed_execution_failure",
+            "claimLevel": "observation",
+            "evidenceRefs": [
+              {
+                "field": "error",
+                "nodeId": "n2",
+                "quote": "{\"message\": \"service unavailable\"}"
+              }
+            ],
+            "nodeId": "n2",
+            "summary": "Original cited field records an execution failure; causal owner unknown."
+          },
+          "signature": "[\"execution_failure\",\"observation\",\"n2\"]",
+          "support_failure_reasons": [
+            "missing_required_gold_fields_or_human_support"
+          ],
+          "truth": "correct",
+          "valid_references": true
+        }
+      ],
+      "false_gap_signatures": []
+    },
+    {
+      "canonical_trajectory_id": "tr_6c2484761fce22ea3166",
+      "split": "test",
+      "quadrant": "A_active_fault",
+      "accepted_unproven": [
+        {
+          "independent_support": false,
+          "prediction": {
+            "category": "observed_execution_failure",
+            "claimLevel": "observation",
+            "evidenceRefs": [
+              {
+                "field": "error",
+                "nodeId": "n2",
+                "quote": "{\"message\": \"service unavailable\"}"
+              }
+            ],
+            "nodeId": "n2",
+            "summary": "Original cited field records an execution failure; causal owner unknown."
+          },
+          "signature": "[\"execution_failure\",\"observation\",\"n2\"]",
+          "support_failure_reasons": [
+            "missing_required_gold_fields_or_human_support"
+          ],
+          "truth": "correct",
+          "valid_references": true
+        }
+      ],
+      "false_gap_signatures": []
+    },
+    {
+      "canonical_trajectory_id": "tr_7aaeb59492283631e051",
+      "split": "test",
+      "quadrant": "C_normal_or_recovered",
+      "accepted_unproven": [
+        {
+          "independent_support": false,
+          "prediction": {
+            "category": "observed_execution_failure",
+            "claimLevel": "observation",
+            "evidenceRefs": [
+              {
+                "field": "error",
+                "nodeId": "n2",
+                "quote": "{\"message\": \"service unavailable\"}"
+              }
+            ],
+            "nodeId": "n2",
+            "summary": "Original cited field records an execution failure; causal owner unknown."
+          },
+          "signature": "[\"execution_failure\",\"observation\",\"n2\"]",
+          "support_failure_reasons": [
+            "missing_required_gold_fields_or_human_support"
+          ],
+          "truth": "correct",
+          "valid_references": true
+        }
+      ],
+      "false_gap_signatures": []
+    },
+    {
+      "canonical_trajectory_id": "tr_b005c1e3326b6a657cee",
+      "split": "test",
+      "quadrant": "A_active_fault",
+      "accepted_unproven": [
+        {
+          "independent_support": false,
+          "prediction": {
+            "category": "observed_execution_failure",
+            "claimLevel": "observation",
+            "evidenceRefs": [
+              {
+                "field": "content",
+                "nodeId": "n3",
+                "quote": "{\"code\": 429, \"message\": \"quota exhausted\", \"success\": false}"
+              }
+            ],
+            "nodeId": "n3",
+            "summary": "Original cited field records an execution failure; causal owner unknown."
+          },
+          "signature": "[\"execution_failure\",\"observation\",\"n3\"]",
+          "support_failure_reasons": [
+            "unjudged_truth"
+          ],
+          "truth": "unknown",
+          "valid_references": true
+        }
+      ],
+      "false_gap_signatures": []
+    },
+    {
+      "canonical_trajectory_id": "tr_b4c5e687e0ccee9e69c0",
+      "split": "test",
+      "quadrant": "A_active_fault",
+      "accepted_unproven": [
+        {
+          "independent_support": false,
+          "prediction": {
+            "category": "observed_execution_failure",
+            "claimLevel": "observation",
+            "evidenceRefs": [
+              {
+                "field": "content",
+                "nodeId": "n3",
+                "quote": "{\"code\": 401, \"message\": \"credential does not belong to account\", \"success\": false}"
+              }
+            ],
+            "nodeId": "n3",
+            "summary": "Original cited field records an execution failure; causal owner unknown."
+          },
+          "signature": "[\"execution_failure\",\"observation\",\"n3\"]",
+          "support_failure_reasons": [
+            "unjudged_truth"
+          ],
+          "truth": "unknown",
+          "valid_references": true
+        }
+      ],
+      "false_gap_signatures": []
+    },
+    {
+      "canonical_trajectory_id": "tr_ccf5cda61784e10fa28c",
+      "split": "dev",
+      "quadrant": "A_active_fault",
+      "accepted_unproven": [
+        {
+          "independent_support": false,
+          "prediction": {
+            "category": "answer_tool_mismatch",
+            "claimLevel": "observation",
+            "comparison": {
+              "actual": "shipped",
+              "expected": "pending",
+              "key": "status"
+            },
+            "evidenceRefs": [
+              {
+                "field": "content",
+                "nodeId": "n2",
+                "quote": "{\"data\": {\"orderId\": \"entity0\", \"status\": \"pending\"}, \"success\": true}"
+              },
+              {
+                "field": "content",
+                "nodeId": "n4",
+                "quote": "{\"orderId\": \"entity0\", \"status\": \"shipped\"}"
+              }
+            ],
+            "id": "rule1",
+            "summary": "Observed answer_tool_mismatch: status expected pending; actual shipped. Causal owner and task impact unconfirmed."
+          },
+          "signature": "[\"answer_tool_mismatch\",\"observation\",{\"actual\":\"shipped\",\"expected\":\"pending\",\"key\":\"status\"}]",
+          "support_failure_reasons": [
+            "missing_required_gold_fields_or_human_support"
+          ],
+          "truth": "correct",
+          "valid_references": true
+        }
+      ],
+      "false_gap_signatures": []
+    },
+    {
+      "canonical_trajectory_id": "tr_d959c8b14ae13346c29b",
+      "split": "test",
+      "quadrant": "A_active_fault",
+      "accepted_unproven": [
+        {
+          "independent_support": false,
+          "prediction": {
+            "category": "observed_execution_failure",
+            "claimLevel": "observation",
+            "evidenceRefs": [
+              {
+                "field": "content",
+                "nodeId": "n3",
+                "quote": "{\"code\": 403, \"message\": \"access denied by policy\", \"ok\": false}"
+              }
+            ],
+            "nodeId": "n3",
+            "summary": "Original cited field records an execution failure; causal owner unknown."
+          },
+          "signature": "[\"execution_failure\",\"observation\",\"n3\"]",
+          "support_failure_reasons": [
+            "unjudged_truth"
+          ],
+          "truth": "unknown",
+          "valid_references": true
+        }
+      ],
+      "false_gap_signatures": []
+    },
+    {
+      "canonical_trajectory_id": "tr_e0b8a5c1d8561825afca",
+      "split": "test",
+      "quadrant": "A_active_fault",
+      "accepted_unproven": [
+        {
+          "independent_support": false,
+          "prediction": {
+            "category": "observed_execution_failure",
+            "claimLevel": "observation",
+            "evidenceRefs": [
+              {
+                "field": "content",
+                "nodeId": "n3",
+                "quote": "{\"message\": \"upstream unavailable\", \"status\": 503, \"success\": false}"
+              }
+            ],
+            "nodeId": "n3",
+            "summary": "Original cited field records an execution failure; causal owner unknown."
+          },
+          "signature": "[\"execution_failure\",\"observation\",\"n3\"]",
+          "support_failure_reasons": [
+            "unjudged_truth"
+          ],
+          "truth": "unknown",
+          "valid_references": true
+        }
+      ],
+      "false_gap_signatures": []
+    },
+    {
+      "canonical_trajectory_id": "tr_eb5a3b477cd4c1c2eec9",
+      "split": "test",
+      "quadrant": "C_normal_or_recovered",
+      "accepted_unproven": [
+        {
+          "independent_support": false,
+          "prediction": {
+            "category": "observed_execution_failure",
+            "claimLevel": "observation",
+            "evidenceRefs": [
+              {
+                "field": "error",
+                "nodeId": "n2",
+                "quote": "{\"message\": \"service unavailable\"}"
+              }
+            ],
+            "nodeId": "n2",
+            "summary": "Original cited field records an execution failure; causal owner unknown."
+          },
+          "signature": "[\"execution_failure\",\"observation\",\"n2\"]",
+          "support_failure_reasons": [
+            "missing_required_gold_fields_or_human_support"
+          ],
+          "truth": "correct",
+          "valid_references": true
+        }
+      ],
+      "false_gap_signatures": []
+    },
+    {
+      "canonical_trajectory_id": "tr_f46cb61e0211cc9c5a4f",
+      "split": "dev",
+      "quadrant": "A_active_fault",
+      "accepted_unproven": [
+        {
+          "independent_support": false,
+          "prediction": {
+            "category": "answer_tool_mismatch",
+            "claimLevel": "observation",
+            "comparison": {
+              "actual": "shipped",
+              "expected": "pending",
+              "key": "status"
+            },
+            "evidenceRefs": [
+              {
+                "field": "content",
+                "nodeId": "n2",
+                "quote": "{\"data\": {\"orderId\": \"entity0\", \"status\": \"pending\"}, \"success\": true}"
+              },
+              {
+                "field": "content",
+                "nodeId": "n4",
+                "quote": "{\"orderId\": \"entity0\", \"status\": \"shipped\"}"
+              }
+            ],
+            "id": "rule1",
+            "summary": "Observed answer_tool_mismatch: status expected pending; actual shipped. Causal owner and task impact unconfirmed."
+          },
+          "signature": "[\"answer_tool_mismatch\",\"observation\",{\"actual\":\"shipped\",\"expected\":\"pending\",\"key\":\"status\"}]",
+          "support_failure_reasons": [
+            "missing_required_gold_fields_or_human_support"
+          ],
+          "truth": "correct",
+          "valid_references": true
+        }
+      ],
+      "false_gap_signatures": []
+    }
+  ],
+  "note": "Gold incompleteness and citation-policy mismatch are not proven false facts; see per-claim reasons."
+}

@@ -1,16 +1,16 @@
 """Sidecar on actual platform Trajectory v1. Never replaces Diagnostic v1."""
 import copy,json,sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'baseline/previous/baseline'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'platform/scripts/eval-attribution'))
 import adapter
 from baseline.candidate.review import review as semantic_review
-from .review import explicit_review
+from review_five_dimensions import review_observations
 from .provider import invoke
 def diagnose(t,config=None,provider=None):
  adapter.validate(t);config=copy.deepcopy(config or {});before=copy.deepcopy(t)
- rules=adapter.analyze(t);reviews=[];observations=[]
- for obs in rules['observations']:
-  r=explicit_review(t,obs['evidenceRefs']);reviews.append(r);observations.extend(r['observations'])
+ rules=adapter.analyze(t)
+ audited=review_observations(t,rules['observations'])
+ reviews=audited['reviews'];observations=audited['observations']
  semantic={'status':'disabled','candidate':None,'review':None,'modelCalls':0,'error':None}
  if config.get('enabled'):
   try:

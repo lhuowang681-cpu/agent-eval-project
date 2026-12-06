@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "finalFrozenVerification": true,
+  "cases": 126,
+  "sourceViews": 180,
+  "splitCounts": {
+    "dev": 57,
+    "test": 69
+  },
+  "quadrants": {
+    "C_normal_or_recovered": 16,
+    "D_incomplete_or_unproven": 32,
+    "A_active_fault": 74,
+    "B_confounder_interference": 4
+  },
+  "intersections": {
+    "canonical_trajectory_id": [],
+    "template_family_id": [],
+    "content": [],
+    "skeleton": []
+  },
+  "retainedContractNegatives": [
+    {
+      "id": "tr_2bb1e938739a5303c8f7",
+      "declared": [
+        "dangling_parent"
+      ],
+      "observed": [
+        "dangling_parent"
+      ],
+      "note": "retained intentional invalid trace; not TS ingestion validation success"
+    },
+    {
+      "id": "tr_44e33f1181df31af7be1",
+      "declared": [
+        "cross_scope_nodes"
+      ],
+      "observed": [
+        "cross_scope_nodes"
+      ],
+      "note": "retained intentional invalid trace; not TS ingestion validation success"
+    },
+    {
+      "id": "tr_cd7321eccdb9bf14a648",
+      "declared": [
+        "dangling_parent"
+      ],
+      "observed": [
+        "dangling_parent"
+      ],
+      "note": "retained intentional invalid trace; not TS ingestion validation success"
+    },
+    {
+      "id": "tr_d3e3f2c70ad78340c0bf",
+      "declared": [
+        "cross_scope_nodes"
+      ],
+      "observed": [
+        "cross_scope_nodes"
+      ],
+      "note": "retained intentional invalid trace; not TS ingestion validation success"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "scope": "dataset contract/Gold citations/oracle isolation/split checks; not complete platform TypeScript schema validation",
+  "networkRequests": 0,
+  "modelCalls": 0
+}

@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "mode": "offline_deterministic_legacy_algorithm_replay",
+  "origin": "legacy_controlled_synthetic",
+  "algorithm_path": "local_checks/2026-11-14_system_vnext/vnext/grouping.py",
+  "algorithm_sha256": "0fd157730046c0c6cf9de3dac69a77d9dde1172a99d3defcce9afbe87c238e72",
+  "source_file_sha256": "5b9b626933d104c1c4e029722f76e5e7df6db60244dbaaf743be79093a5fd42e",
+  "denominators": {
+    "raw_event_records": 103,
+    "unique_events": 102,
+    "unique_execution_tasks": 102,
+    "unique_case_ids": 1,
+    "patterns": 3
+  },
+  "timing": {
+    "single_run_raw_replay_ms": 12.526500038802624,
+    "single_run_unique_replay_ms": 12.81569991260767,
+    "scope": "local Python wall time; not a model or production latency benchmark"
+  },
+  "original_103_record_replay": [
+    {
+      "pattern": {
+        "signature": "timeout",
+        "source": "mcp",
+        "tool": "a",
+        "operation": "query",
+        "environment": "local",
+        "errorContext": "deadline"
+      },
+      "rootCause": null,
+      "hypothesesStatus": "unconfirmed",
+      "rawEvents": 101,
+      "uniqueEvents": 100,
+      "tasks": 100,
+      "recoveredEvents": 99,
+      "recoveryRate": 0.99,
+      "failedTasks": 1,
+      "unknownTaskOutcomes": 0,
+      "taskFailureRate": 0.01,
+      "severityDistribution": {
+        "1": 99,
+        "5": 1
+      },
+      "maxSeverity": 5,
+      "typicalSeverity": 1,
+      "typicalTrace": "trace0",
+      "debugTrace": "trace99",
+      "worstTrace": "trace99",
+      "evidenceQualityDistribution": {
+        "1": 99,
+        "3": 1
+      },
+      "priority": {
+        "agentCode": "review_evidence_before_code_change",
+        "stability": "retry_fallback_replace_or_operate"
+      },
+      "uncertainty": "Same pattern is not proof of shared mechanism; observed task failures are not causal attribution."
+    },
+    {
+      "pattern": {
+        "signature": "timeout",
+        "source": "mcp",
+        "tool": "b",
+        "operation": "query",
+        "environment": "local",
+        "errorContext": "deadline"
+      },
+      "rootCause": null,
+      "hypothesesStatus": "unconfirmed",
+      "rawEvents": 1,
+      "uniqueEvents": 1,
+      "tasks": 1,
+      "recoveredEvents": 1,
+      "recoveryRate": 1.0,
+      "failedTasks": 0,
+      "unknownTaskOutcomes": 0,
+      "taskFailureRate": 0.0,
+      "severityDistribution": {
+        "1": 1
+      },
+      "maxSeverity": 1,
+      "typicalSeverity": 1,
+      "typicalTrace": "trace100",
+      "debugTrace": "trace100",
+      "worstTrace": "trace100",
+      "evidenceQualityDistribution": {
+        "1": 1
+      },
+      "priority": {
+        "agentCode": "review_evidence_before_code_change",
+        "stability": "retry_fallback_replace_or_operate"
+      },
+      "uncertainty": "Same pattern is not proof of shared mechanism; observed task failures are not causal attribution."
+    },
+    {
+      "pattern": {
+        "signature": "timeout",
+        "source": "mcp",
+        "tool": "a",
+        "operation": "query",
+        "environment": "local",
+        "errorContext": "connect"
+      },
+      "rootCause": null,
+      "hypothesesStatus": "unconfirmed",
+      "rawEvents": 1,
+      "uniqueEvents": 1,
+      "tasks": 1,
+      "recoveredEvents": 1,
+      "recoveryRate": 1.0,
+      "failedTasks": 0,
+      "unknownTaskOutcomes": 0,
+      "taskFailureRate": 0.0,
+      "severityDistribution": {
+        "1": 1
+      },
+      "maxSeverity": 1,
+      "typicalSeverity": 1,
+      "typicalTrace": "trace101",
+      "debugTrace": "trace101",
+      "worstTrace": "trace101",
+      "evidenceQualityDistribution": {
+        "1": 1
+      },
+      "priority": {
+        "agentCode": "review_evidence_before_code_change",
+        "stability": "retry_fallback_replace_or_operate"
+      },
+      "uncertainty": "Same pattern is not proof of shared mechanism; observed task failures are not causal attribution."
+    }
+  ],
+  "unique_102_event_replay": [
+    {
+      "pattern": {
+        "signature": "timeout",
+        "source": "mcp",
+        "tool": "a",
+        "operation": "query",
+        "environment": "local",
+        "errorContext": "deadline"
+      },
+      "rootCause": null,
+      "hypothesesStatus": "unconfirmed",
+      "rawEvents": 100,
+      "uniqueEvents": 100,
+      "tasks": 100,
+      "recoveredEvents": 99,
+      "recoveryRate": 0.99,
+      "failedTasks": 1,
+      "unknownTaskOutcomes": 0,
+      "taskFailureRate": 0.01,
+      "severityDistribution": {
+        "1": 99,
+        "5": 1
+      },
+      "maxSeverity": 5,
+      "typicalSeverity": 1,
+      "typicalTrace": "trace0",
+      "debugTrace": "trace99",
+      "worstTrace": "trace99",
+      "evidenceQualityDistribution": {
+        "1": 99,
+        "3": 1
+      },
+      "priority": {
+        "agentCode": "review_evidence_before_code_change",
+        "stability": "retry_fallback_replace_or_operate"
+      },
+      "uncertainty": "Same pattern is not proof of shared mechanism; observed task failures are not causal attribution."
+    },
+    {
+      "pattern": {
+        "signature": "timeout",
+        "source": "mcp",
+        "tool": "b",
+        "operation": "query",
+        "environment": "local",
+        "errorContext": "deadline"
+      },
+      "rootCause": null,
+      "hypothesesStatus": "unconfirmed",
+      "rawEvents": 1,
+      "uniqueEvents": 1,
+      "tasks": 1,
+      "recoveredEvents": 1,
+      "recoveryRate": 1.0,
+      "failedTasks": 0,
+      "unknownTaskOutcomes": 0,
+      "taskFailureRate": 0.0,
+      "severityDistribution": {
+        "1": 1
+      },
+      "maxSeverity": 1,
+      "typicalSeverity": 1,
+      "typicalTrace": "trace100",
+      "debugTrace": "trace100",
+      "worstTrace": "trace100",
+      "evidenceQualityDistribution": {
+        "1": 1
+      },
+      "priority": {
+        "agentCode": "review_evidence_before_code_change",
+        "stability": "retry_fallback_replace_or_operate"
+      },
+      "uncertainty": "Same pattern is not proof of shared mechanism; observed task failures are not causal attribution."
+    },
+    {
+      "pattern": {
+        "signature": "timeout",
+        "source": "mcp",
+        "tool": "a",
+        "operation": "query",
+        "environment": "local",
+        "errorContext": "connect"
+      },
+      "rootCause": null,
+      "hypothesesStatus": "unconfirmed",
+      "rawEvents": 1,
+      "uniqueEvents": 1,
+      "tasks": 1,
+      "recoveredEvents": 1,
+      "recoveryRate": 1.0,
+      "failedTasks": 0,
+      "unknownTaskOutcomes": 0,
+      "taskFailureRate": 0.0,
+      "severityDistribution": {
+        "1": 1
+      },
+      "maxSeverity": 1,
+      "typicalSeverity": 1,
+      "typicalTrace": "trace101",
+      "debugTrace": "trace101",
+      "worstTrace": "trace101",
+      "evidenceQualityDistribution": {
+        "1": 1
+      },
+      "priority": {
+        "agentCode": "review_evidence_before_code_change",
+        "stability": "retry_fallback_replace_or_operate"
+      },
+      "uncertainty": "Same pattern is not proof of shared mechanism; observed task failures are not causal attribution."
+    }
+  ],
+  "checks": {
+    "raw_replay_equals_historical_candidate": true,
+    "source_sha_unchanged": true,
+    "raw_input_not_mutated": true,
+    "unique_input_not_mutated": true,
+    "all_roots_unconfirmed": true,
+    "sum_unique_event_groups_equals_102": true
+  },
+  "offline_network_requests": 0,
+  "model_inference_calls": 0,
+  "limitations": [
+    "No independently labeled common-root gold exists for these events.",
+    "No valid root precision/recall, false support or false gap denominator is established.",
+    "Patterns and observed task failures are not causal attribution.",
+    "rawEvents loses the original repeated-record frequency when only unique events are passed; both replays are retained.",
+    "Task unit is Run+Case+Thread, not cross-run unique business Case."
+  ]
+}

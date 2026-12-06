@@ -1,45 +1,45 @@
-# 单次轨迹规则适配器与证据审核（增量2/3组件）
+# 轨迹诊断、证据审核与批量报告
 
-入口 `adapter.py`；固定协议 schemaVersion=1，stdin一个UTF-8 JSON对象，stdout一个JSON对象加换行。Python标准库，无pandas、dotenv、网络或模型调用。TS应固定Python可执行路径、脚本路径、超时和输入/输出大小，结束stdin。输入最多1MiB、500节点；非法输入退出1并返回jobExecution.failed/diagnosis.error，不返回原始输入或凭据。
+本目录实现平台实际调用的 Python 诊断程序。输入来自 `extractTrajectory`，输出经 TypeScript 合同校验后保存到独立诊断任务。
 
-本机建议Python：`C:/Users/1/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe`。默认anaconda启动shim会额外向stderr输出路径警告，不能把它算作适配器业务错误。
+## 入口与配置
 
-输入合同与主方案冻结的scope/nodes/evaluation/coverage一致；输出固定：
+| 入口 | 职责 |
+| --- | --- |
+| `adapter.py` | 接收一条 Trajectory，生成规则候选并调用配置的审核引擎 |
+| `review_five_dimensions.py` | 逐观察核验存在性、来源归属、局部支持、因果支持和全局覆盖 |
+| `evidence_facts.py` | 校验引用、字段内容及调用/结果配对 |
+| `analysis_cli.py` / `failure_analysis.py` | 将已审核观察转换为规范事件，生成 Run 批量报告 |
+| `grouping.py` | 六维模式分组、TF-IDF 与 Medoid 代表轨迹 |
+| `evidence_review.py` / `review_cli.py` | 旧合同回归与审核回滚 |
 
-- schemaVersion/trajectoryId/inputDigest/scope原样关联，coverage原样保留；inputDigest由调用方计算和核验
-- jobExecution `{status:completed|failed,errors:[{code,message}]}`；分析器故障独立于原评分。
-- diagnosis `{status:resolved|unknown|needs_review|error,category:string|null,moduleId:string|null,claimLevel:observation|root_cause,summary,evidenceRefs:[{nodeId,field,quote}],reasonCodes:string[]}`。
-- observations `[{category:string,moduleId:null,claimLevel:observation,summary:string,evidenceRefs:[{nodeId,field,quote}]}]`。
-- provenance `{rulesVersion,sourceSha256}`；增量3正式解锁后增加review顶层字段，存在性和支持性分别输出。
+`EVAL_ATTRIBUTION_REVIEW_ENGINE=legacy` 为当前默认值；`five_dimensions` 显式启用五维审核。引擎配置与程序内容共同进入 TypeScript 的 `getEngineRevision`，绑定诊断任务身份。质量验收结果和两条兼容缺口见[技术报告](../../../docs/diagnosis/TECHNICAL_REPORT.md)。
 
-首个适配只确认规则观察，不自动推上游责任。故moduleId保持null；观察到失败为needs_review，无支持信号为unknown，工具来源以TS结构为准，unknown不归external_uncontrollable；系统/用户文本不扫描失败词。真实error字段生成兼容envelope时，quote仍引用原节点error字段的规范JSON表示，而非生成envelope；content quote为原字符串片段。没有恢复推断。
+## 逐观察处理
 
-`rules_pure.py`从round1维护版原样抽取8个纯函数及Provider契约，函数AST逐一对照验证，来源路径/hash和复制清单在provenance.json。原件不改。适配器将旧分类输出保守解释为事故观察，不把旧规则的actionability/module责任断言直接搬入平台。
+五维引擎仅把受支持的局部事实写入 `observations`。局部成立且因果证据不足时，保留异常观察、原文引用和独立因果状态；`moduleId` 保持空值。全局轨迹不完整时保存覆盖告警，局部审核按对应引用单独判断。
 
-增量2组件基线15项回归保留（含14类规则全覆盖）。阶段整体通过以phase2/INCREMENT_GATES.json为准；该门禁已经明确允许激活增量3。`engine-version.json`现记录增量3版本、adapter字节hash和规则来源hash。
+`audit.reviews` 保存每个原始候选、五维结果、decision、issues 和受支持的观察。多条 observations 分别审核；无效引用、作用域错误、配对冲突或局部支持不足的候选保留在台账。原细分类和自由文本留在候选审计中，确认观察使用 `observed_execution_failure` 与固定事实摘要。
 
-```powershell
-& 'C:/Users/1/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -B -m unittest discover -s scripts/eval-attribution -p test_adapter.py -v
+`jobExecution.completed` 表示分析程序执行完成，诊断状态独立为 `needs_review` 或 `unknown`。TypeScript 在回写前复核身份、引用和接受记录的对应关系。
+
+## 批量分析
+
+`analysis_cli.py` 接收 `{items:[{trajectory,diagnostic,jobId,engineRevision}],environment}`，单次最多500条、16 MiB。只有五维审核台账中的确认观察进入事件与故障统计；旧结果记录为 `legacy_unreviewed`。报告保留审计索引、跳过原因、恢复状态和身份冲突。
+
+平台入口：
+
+```bash
+cd platform
+export EVAL_ATTRIBUTION_REVIEW_ENGINE=five_dimensions
+node --import tsx scripts/local/evalAttribution.ts --user-id USER --run-id RUN
+node --import tsx scripts/local/evalAttribution.ts --user-id USER --run-id RUN --report --environment local
 ```
 
-命令在platform根目录执行。原SOURCE_MANIFEST快照、round1入口和既有评分都未修改。增量3 gate之前的staged文件/试验日志仍保留作历史准备证据，不计正式验收；正式激活后的结果在phase2/increment3/python/formal-results.json和ts-bridge/results.json。
+诊断JSON管道上限1 MiB、500节点；批量报告上限16 MiB。TypeScript 使用固定脚本、环境变量白名单、输入输出限制及超时。两个程序均使用 Python 标准库。
 
-## 增量3：两层审核和固定review_cli
+## 回归与来源
 
-adapter的`analyze`仍为纯规则；`analyze_reviewed`执行规则后审核并附review，main调用新层。审核内部只能调用纯analyze，不回调analyze_reviewed，不形成无限递归。原observations保留，needs_review不提升为resolved；未知来源不变成外部责任，source coverage不可由候选替换。
+从仓库根执行 `python -B scripts/check.py`。平台相关 TypeScript 回归运行方式见[测试总账](../../../docs/diagnosis/TEST_LEDGER.md)。
 
-固定review程序：
-
-```powershell
-& 'C:/Users/1/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -E -s -X utf8 scripts/eval-attribution/review_cli.py
-```
-
-输入stdin单JSON `{"trajectory":原schemaVersion1轨迹,"candidate":不可信候选}`，整个envelope最大1MiB。输出单JSON `{review,sourceDigest,scope,safeCandidate}`。sourceDigest/scope来自原轨迹；候选不能覆盖。无效envelope/源输入退出1并给安全错误，不回显原文；合法输入但候选被拒绝仍退出0，审核结果与分析器故障分开。
-
-review固定结构：`existence:{status:valid|invalid|not_applicable,issues:[{code,nodeId:string|null,message}]}`；`support:{status:supported|insufficient|contradicted|not_applicable,issues:[同结构]}`。
-
-只有存在原节点、quote原字段真实存在、固定类别匹配真实失败、摘要为可核查规则模板且coverage完整的事故观察能supported。任意LLM自由摘要不能只靠类别相同得到认可。保守拒绝允许出现false abstention
-
-safeCandidate仅在存在性valid且支持性supported时返回规约后的诊断对象：status固定needs_review、moduleId=null、claimLevel=observation，理由来自可信规则；不透传原候选resolved、任意reasonCodes或额外字段。其他情况为null。候选不改变原error_type或其他源事实，也不写原评分。
-
-正式激活后Python36项、原TS桥接42项通过，局部严格tsc通过。TS中唯一阶段性“无review”断言按新功能合同改为具体valid/supported结构断言，其余边界断言未变。完整对比实验由主流程另行运行，不据这些组件测试声称模型质量提高。
+`rules_pure.py` 保留维护版纯函数算法，`provenance.json` 保存来源路径、Hash 与复制清单，`fixtures/maintained_rules_source.py.txt` 保存对应原文；回归逐项比对 AST 和来源 Hash。`engine-version.json` 保存早期集成的版本快照，当前运行指纹由 TypeScript 动态计算。

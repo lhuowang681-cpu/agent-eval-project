@@ -1,0 +1,3 @@
+# Preserve published dataset snapshots and their recorded byte hashes.
+datasets/diagnostic_eval_v1/** -text
+platform/scripts/eval-attribution/fixtures/maintained_rules_source.py.txt -text
