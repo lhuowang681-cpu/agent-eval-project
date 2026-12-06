@@ -1,0 +1,5 @@
+{
+  "commit": "083de37",
+  "scope": "root tsconfig include/exclude with explicit workspace resolution",
+  "baselineExit": 2
+}

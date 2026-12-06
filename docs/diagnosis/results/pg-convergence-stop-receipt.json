@@ -1,0 +1,11 @@
+{
+  "serverPid": "72604",
+  "port": 15436,
+  "database": "diagnosis_integration_20261206",
+  "ownershipVerified": true,
+  "stoppedByThisTask": true,
+  "exitCode": 0,
+  "portOpenAfterStop": false,
+  "stoppedUtc": "2026-12-06T08:24:11.2249570Z",
+  "dataRetained": true
+}

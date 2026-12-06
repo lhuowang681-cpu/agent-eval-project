@@ -27,7 +27,7 @@ python -B -m unittest test_review test_system
 
 ## 记录
 
-- [本轮集成技术报告](../docs/diagnosis/TECHNICAL_REPORT.md)
+- [当前工程收敛报告](../docs/diagnosis/CONVERGENCE_REPORT.md)
 - [数据集及双层标签](../datasets/diagnostic_eval_v1/DATASET_CARD_AND_REPORT.md)
 - [历史架构](ARCHITECTURE_VNEXT.md)
 - [历史证据审核实验](EVIDENCE_REVIEW_QUALITY.md)

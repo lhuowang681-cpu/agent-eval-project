@@ -1,0 +1,7 @@
+2026-12-06T08:21:03.329Z lobe-mcp:deps-check Installation checker registered: npm
+2026-12-06T08:21:03.329Z lobe-mcp:deps-check Installation checker registered: python
+2026-12-06T08:21:03.330Z lobe-mcp:deps-check Installation checker registered: manual
+(node:29428) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+TypeError: db.insert is not a function
+    at main (C:\Users\1\Desktop\就业agent\.github-upload\agent-eval-project\scripts\diagnosis_pg_e2e.ts:71:12)

@@ -1,0 +1,759 @@
+2026-12-06T08:02:24.429Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=What is in this image?
+2026-12-06T08:02:24.429Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=Hello
+2026-12-06T08:02:24.430Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:24.430Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:24.430Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:24.430Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:24.430Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:24.430Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:24.430Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:24.430Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:24.430Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:24.430Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:24.438Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.files.test.ts:159:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:24.438Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:24.440Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.deviceToolPipeline.test.ts:171:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:24.441Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:24.440Z lobe-server:ai-agent-service execAgent: execution plan → kind=none deviceId=none
+2026-12-06T08:02:24.441Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:24.441Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:24.441Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:24.442Z lobe-server:ai-agent-service execAgent: execution plan → kind=none deviceId=none
+2026-12-06T08:02:24.442Z lobe-server:file-ingestion ingestAttachment: input name=photo.png, mimeType=image/png, hasBuffer=false, hasUrl=true, size=12345
+2026-12-06T08:02:24.443Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:24.443Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:24.443Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:24.443Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:24.444Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:24.445Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:24.445Z lobe-server:ai-agent-service execAgent: creating operation op_1796544144445_agent-1_topic-1_hIp9o9OR with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:24.446Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.deviceToolPipeline.test.ts:171:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:24.446Z lobe-server:ai-agent-service execAgent: created operation op_1796544144445_agent-1_topic-1_hIp9o9OR (autoStarted: true)
+2026-12-06T08:02:24.449Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=Hello
+2026-12-06T08:02:24.449Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:24.449Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:24.449Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:24.449Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:24.449Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:24.450Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.deviceToolPipeline.test.ts:182:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:24.450Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:24.450Z lobe-server:ai-agent-service execAgent: execution plan → kind=none deviceId=none
+2026-12-06T08:02:24.450Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:24.450Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:24.450Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:24.451Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:24.451Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:24.451Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:24.451Z lobe-server:ai-agent-service execAgent: creating operation op_1796544144451_agent-1_topic-1_Q10UWp20 with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:24.452Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.deviceToolPipeline.test.ts:182:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:24.452Z lobe-server:ai-agent-service execAgent: created operation op_1796544144451_agent-1_topic-1_Q10UWp20 (autoStarted: true)
+2026-12-06T08:02:24.454Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=Hello
+2026-12-06T08:02:24.454Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:24.455Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:24.455Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:24.455Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:24.455Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:24.455Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.deviceToolPipeline.test.ts:201:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:24.455Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:24.455Z lobe-server:ai-agent-service execAgent: found 1 online device(s)
+2026-12-06T08:02:24.456Z lobe-server:ai-agent-service execAgent: execution plan → kind=device deviceId=dev-1
+2026-12-06T08:02:24.456Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:24.456Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:24.456Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:24.456Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:24.456Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:24.457Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:24.457Z lobe-server:ai-agent-service execAgent: creating operation op_1796544144457_agent-1_topic-1_7M2gvbbt with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:24.457Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.deviceToolPipeline.test.ts:201:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:24.457Z lobe-server:ai-agent-service execAgent: created operation op_1796544144457_agent-1_topic-1_7M2gvbbt (autoStarted: true)
+2026-12-06T08:02:24.466Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=Hello
+2026-12-06T08:02:24.466Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:24.466Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:24.466Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:24.466Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:24.467Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:24.467Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.deviceToolPipeline.test.ts:218:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:24.467Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:24.467Z lobe-server:ai-agent-service execAgent: execution plan → kind=none deviceId=none
+2026-12-06T08:02:24.467Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:24.467Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:24.467Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:24.467Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:24.468Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:24.468Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:24.468Z lobe-server:ai-agent-service execAgent: creating operation op_1796544144468_agent-1_topic-1_SECGh49H with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:24.468Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.deviceToolPipeline.test.ts:218:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:24.468Z lobe-server:ai-agent-service execAgent: created operation op_1796544144468_agent-1_topic-1_SECGh49H (autoStarted: true)
+2026-12-06T08:02:24.469Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=Hello
+2026-12-06T08:02:24.469Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:24.469Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:24.469Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:24.469Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:24.469Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:24.469Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.deviceToolPipeline.test.ts:245:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:24.469Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:24.469Z lobe-server:ai-agent-service execAgent: found 1 online device(s)
+2026-12-06T08:02:24.469Z lobe-server:ai-agent-service execAgent: execution plan → kind=device deviceId=dev-1
+2026-12-06T08:02:24.469Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:24.469Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:24.470Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:24.470Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:24.470Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:24.470Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:24.470Z lobe-server:ai-agent-service execAgent: creating operation op_1796544144470_agent-1_topic-1_4JDca62N with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=1
+2026-12-06T08:02:24.470Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.deviceToolPipeline.test.ts:245:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:24.470Z lobe-server:ai-agent-service execAgent: created operation op_1796544144470_agent-1_topic-1_4JDca62N (autoStarted: true)
+2026-12-06T08:02:24.471Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=Hello
+2026-12-06T08:02:24.471Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:24.471Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:24.471Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:24.471Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:24.471Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:24.471Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.deviceToolPipeline.test.ts:270:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:24.471Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:24.472Z lobe-server:ai-agent-service execAgent: execution plan → kind=none deviceId=none
+2026-12-06T08:02:24.472Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:24.472Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:24.472Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:24.472Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:24.472Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:24.472Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:24.472Z lobe-server:ai-agent-service execAgent: creating operation op_1796544144472_agent-1_topic-1_5Qa8ind1 with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:24.472Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.deviceToolPipeline.test.ts:270:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:24.472Z lobe-server:ai-agent-service execAgent: created operation op_1796544144472_agent-1_topic-1_5Qa8ind1 (autoStarted: true)
+2026-12-06T08:02:24.473Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=Hello
+2026-12-06T08:02:24.473Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:24.473Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:24.473Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:24.473Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:24.473Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:24.473Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.deviceToolPipeline.test.ts:291:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:24.473Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:24.473Z lobe-server:ai-agent-service execAgent: execution plan → kind=none deviceId=none
+2026-12-06T08:02:24.473Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'test-tool', 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:24.473Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:24.473Z lobe-server:ai-agent-service execAgent: generated 0 tools from 3 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:24.473Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:24.474Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:24.474Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:24.474Z lobe-server:ai-agent-service execAgent: creating operation op_1796544144474_agent-1_topic-1_UYiSqB46 with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=1
+2026-12-06T08:02:24.474Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.deviceToolPipeline.test.ts:291:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:24.474Z lobe-server:ai-agent-service execAgent: created operation op_1796544144474_agent-1_topic-1_UYiSqB46 (autoStarted: true)
+2026-12-06T08:02:35.107Z lobe-server:ai-agent-service execAgent: failed to ingest file photo.png: [TypeError: fetch failed] {
+  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted addresses: 2a03:2880:f10f:83:face:b00c:0:25de:443, 211.104.160.39:443, timeout: 10000ms)
+      at onConnectTimeout (node:internal/deps/undici/undici:1991:23)
+      at Immediate._onImmediate (node:internal/deps/undici/undici:1957:35)
+      at processImmediate (node:internal/timers:534:21) {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+2026-12-06T08:02:35.107Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:35.108Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:35.108Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:35.109Z lobe-server:ai-agent-service execAgent: creating operation op_1796544155108_agent-1_topic-1_rcAOxqQO with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:35.110Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.files.test.ts:159:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:35.111Z lobe-server:ai-agent-service execAgent: created operation op_1796544155108_agent-1_topic-1_rcAOxqQO (autoStarted: true)
+2026-12-06T08:02:35.116Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=Describe this screenshot
+2026-12-06T08:02:35.116Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:35.116Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:35.116Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:35.116Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:35.116Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:35.116Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.files.test.ts:190:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:35.116Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:35.117Z lobe-server:ai-agent-service execAgent: execution plan → kind=none deviceId=none
+2026-12-06T08:02:35.117Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:35.117Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:35.117Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:35.117Z lobe-server:file-ingestion ingestAttachment: input name=screenshot.jpg, mimeType=image/jpeg, hasBuffer=false, hasUrl=true, size=undefined
+2026-12-06T08:02:41.943Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=List my files
+2026-12-06T08:02:41.944Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:41.944Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:41.944Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:41.944Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:41.944Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:41.951Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:181:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.951Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:41.951Z lobe-server:ai-agent-service execAgent: found 1 online device(s)
+2026-12-06T08:02:41.952Z lobe-server:ai-agent-service execAgent: execution plan → kind=device deviceId=device-001
+2026-12-06T08:02:41.953Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:41.953Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:41.953Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:41.955Z lobe-server:ai-agent-service execAgent: failed to fetch device system info: TypeError: __vite_ssr_import_32__.deviceProxy.queryDeviceSystemInfo is not a function
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:696:46)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:181:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.955Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:41.956Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:41.956Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:41.956Z lobe-server:ai-agent-service execAgent: creating operation op_1796544161956_agent-1_topic-1_47y5KhYg with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:41.957Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:181:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.957Z lobe-server:ai-agent-service execAgent: created operation op_1796544161956_agent-1_topic-1_47y5KhYg (autoStarted: true)
+2026-12-06T08:02:41.960Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=List my files
+2026-12-06T08:02:41.960Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:41.960Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:41.960Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:41.960Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:41.960Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:41.960Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:196:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.960Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:41.960Z lobe-server:ai-agent-service execAgent: found 2 online device(s)
+2026-12-06T08:02:41.960Z lobe-server:ai-agent-service execAgent: execution plan → kind=device-unrouted deviceId=none
+2026-12-06T08:02:41.961Z lobe-server:ai-agent-service execAgent: injected device-unrouted status notice (kind=device-unrouted)
+2026-12-06T08:02:41.961Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:41.961Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:41.961Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:41.961Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:41.961Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:41.961Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:41.961Z lobe-server:ai-agent-service execAgent: creating operation op_1796544161961_agent-1_topic-1_Q1ScI0Qc with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:41.962Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:196:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.962Z lobe-server:ai-agent-service execAgent: created operation op_1796544161961_agent-1_topic-1_Q1ScI0Qc (autoStarted: true)
+2026-12-06T08:02:41.963Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=List my files
+2026-12-06T08:02:41.963Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:41.963Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:41.963Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:41.963Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:41.963Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:41.964Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:211:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.964Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:41.964Z lobe-server:ai-agent-service execAgent: found 0 online device(s)
+2026-12-06T08:02:41.964Z lobe-server:ai-agent-service execAgent: execution plan → kind=device-unrouted deviceId=none
+2026-12-06T08:02:41.964Z lobe-server:ai-agent-service execAgent: injected device-unrouted status notice (kind=device-unrouted)
+2026-12-06T08:02:41.964Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:41.965Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:41.965Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:41.965Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:41.965Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:41.965Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:41.965Z lobe-server:ai-agent-service execAgent: creating operation op_1796544161965_agent-1_topic-1_UoMljTts with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:41.966Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:211:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.966Z lobe-server:ai-agent-service execAgent: created operation op_1796544161965_agent-1_topic-1_UoMljTts (autoStarted: true)
+2026-12-06T08:02:41.967Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=Check system info
+2026-12-06T08:02:41.967Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:41.967Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:41.968Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:41.968Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:41.968Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:41.968Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:228:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.968Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:41.968Z lobe-server:ai-agent-service execAgent: found 1 online device(s)
+2026-12-06T08:02:41.968Z lobe-server:ai-agent-service execAgent: execution plan → kind=device deviceId=device-001
+2026-12-06T08:02:41.969Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:41.969Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:41.969Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:41.970Z lobe-server:ai-agent-service execAgent: failed to fetch device system info: TypeError: __vite_ssr_import_32__.deviceProxy.queryDeviceSystemInfo is not a function
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:696:46)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:228:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.970Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:41.970Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:41.970Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:41.970Z lobe-server:ai-agent-service execAgent: creating operation op_1796544161970_agent-1_topic-1_2qZOqEuf with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:41.971Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:228:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.971Z lobe-server:ai-agent-service execAgent: created operation op_1796544161970_agent-1_topic-1_2qZOqEuf (autoStarted: true)
+2026-12-06T08:02:41.972Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=List my files
+2026-12-06T08:02:41.972Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:41.972Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:41.972Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:41.972Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:41.972Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:41.972Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:245:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.973Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:41.973Z lobe-server:ai-agent-service execAgent: found 1 online device(s)
+2026-12-06T08:02:41.973Z lobe-server:ai-agent-service execAgent: execution plan → kind=device deviceId=device-001
+2026-12-06T08:02:41.973Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:41.973Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:41.973Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:41.974Z lobe-server:ai-agent-service execAgent: failed to fetch device system info: TypeError: __vite_ssr_import_32__.deviceProxy.queryDeviceSystemInfo is not a function
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:696:46)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:245:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.974Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:41.975Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:41.975Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:41.975Z lobe-server:ai-agent-service execAgent: creating operation op_1796544161975_agent-1_topic-1_UkMscRgD with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:41.975Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:245:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.975Z lobe-server:ai-agent-service execAgent: created operation op_1796544161975_agent-1_topic-1_UkMscRgD (autoStarted: true)
+2026-12-06T08:02:41.979Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=Run a command
+2026-12-06T08:02:41.979Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:41.979Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:41.980Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:41.980Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:41.980Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:41.980Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:282:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.980Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:41.980Z lobe-server:ai-agent-service execAgent: found 1 online device(s)
+2026-12-06T08:02:41.980Z lobe-server:ai-agent-service execAgent: execution plan → kind=device deviceId=device-001
+2026-12-06T08:02:41.981Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:41.981Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:41.981Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:41.982Z lobe-server:ai-agent-service execAgent: failed to fetch device system info: TypeError: __vite_ssr_import_32__.deviceProxy.queryDeviceSystemInfo is not a function
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:696:46)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:282:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.982Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:41.982Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:41.982Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:41.982Z lobe-server:ai-agent-service execAgent: creating operation op_1796544161982_agent-1_topic-1_QYULUfwX with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:41.983Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:282:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.983Z lobe-server:ai-agent-service execAgent: created operation op_1796544161982_agent-1_topic-1_QYULUfwX (autoStarted: true)
+2026-12-06T08:02:41.985Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=Run a command
+2026-12-06T08:02:41.985Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:41.985Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:41.985Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:41.985Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:41.985Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:41.985Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:316:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.985Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:41.985Z lobe-server:ai-agent-service execAgent: found 0 online device(s)
+2026-12-06T08:02:41.986Z lobe-server:ai-agent-service execAgent: execution plan → kind=device-unrouted deviceId=none
+2026-12-06T08:02:41.986Z lobe-server:ai-agent-service execAgent: injected device-unrouted status notice (kind=device-unrouted)
+2026-12-06T08:02:41.986Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:41.986Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:41.986Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:41.986Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:41.987Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:41.987Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:41.987Z lobe-server:ai-agent-service execAgent: creating operation op_1796544161987_agent-1_topic-1_SH9ooaFs with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:41.987Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:316:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.987Z lobe-server:ai-agent-service execAgent: created operation op_1796544161987_agent-1_topic-1_SH9ooaFs (autoStarted: true)
+2026-12-06T08:02:41.988Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=List my files
+2026-12-06T08:02:41.988Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:41.988Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:41.989Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:41.989Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:41.989Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:41.989Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:331:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.989Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:41.989Z lobe-server:ai-agent-service execAgent: execution plan → kind=device-unrouted deviceId=none
+2026-12-06T08:02:41.989Z lobe-server:ai-agent-service execAgent: injected device-unrouted status notice (kind=device-unrouted)
+2026-12-06T08:02:41.990Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:41.990Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:41.990Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:41.990Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:41.990Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:41.990Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:41.990Z lobe-server:ai-agent-service execAgent: creating operation op_1796544161990_agent-1_topic-1_6XsfbaOb with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:41.991Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:331:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.991Z lobe-server:ai-agent-service execAgent: created operation op_1796544161990_agent-1_topic-1_6XsfbaOb (autoStarted: true)
+2026-12-06T08:02:41.992Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=List my files
+2026-12-06T08:02:41.992Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:41.992Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:41.992Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:41.993Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:41.993Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:41.993Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:349:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.993Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:41.993Z lobe-server:ai-agent-service execAgent: found 1 online device(s)
+2026-12-06T08:02:41.993Z lobe-server:ai-agent-service execAgent: execution plan → kind=device deviceId=device-001
+2026-12-06T08:02:41.993Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:41.993Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:41.993Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:41.994Z lobe-server:ai-agent-service execAgent: failed to fetch device system info: TypeError: __vite_ssr_import_32__.deviceProxy.queryDeviceSystemInfo is not a function
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:696:46)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:349:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.994Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:41.995Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:41.995Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:41.995Z lobe-server:ai-agent-service execAgent: creating operation op_1796544161995_agent-1_topic-1_IPe6DToQ with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:41.995Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:349:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.995Z lobe-server:ai-agent-service execAgent: created operation op_1796544161995_agent-1_topic-1_IPe6DToQ (autoStarted: true)
+2026-12-06T08:02:41.997Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=Run a command
+2026-12-06T08:02:41.997Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:41.997Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:41.997Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:41.997Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:41.997Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:41.997Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:383:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.998Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:41.998Z lobe-server:ai-agent-service execAgent: found 1 online device(s)
+2026-12-06T08:02:41.998Z lobe-server:ai-agent-service execAgent: execution plan → kind=device deviceId=device-001
+2026-12-06T08:02:41.998Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:41.998Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:41.998Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:41.999Z lobe-server:ai-agent-service execAgent: failed to fetch device system info: TypeError: __vite_ssr_import_32__.deviceProxy.queryDeviceSystemInfo is not a function
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:696:46)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:383:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:41.999Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:42.000Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:42.000Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:42.000Z lobe-server:ai-agent-service execAgent: creating operation op_1796544162000_agent-1_topic-1_YMH23CpM with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:42.000Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:383:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:42.000Z lobe-server:ai-agent-service execAgent: created operation op_1796544162000_agent-1_topic-1_YMH23CpM (autoStarted: true)
+2026-12-06T08:02:42.002Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=List my files
+2026-12-06T08:02:42.002Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:42.002Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:42.002Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:42.002Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:42.002Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:42.003Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:415:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:42.003Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:42.003Z lobe-server:ai-agent-service execAgent: found 2 online device(s)
+2026-12-06T08:02:42.003Z lobe-server:ai-agent-service execAgent: execution plan → kind=device-unrouted deviceId=none
+2026-12-06T08:02:42.003Z lobe-server:ai-agent-service execAgent: injected device-unrouted status notice (kind=device-unrouted)
+2026-12-06T08:02:42.003Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:42.003Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:42.003Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:42.004Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:42.004Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:42.004Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:42.004Z lobe-server:ai-agent-service execAgent: creating operation op_1796544162004_agent-1_topic-1_RO5b7XrE with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:42.004Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:415:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:42.004Z lobe-server:ai-agent-service execAgent: created operation op_1796544162004_agent-1_topic-1_RO5b7XrE (autoStarted: true)
+2026-12-06T08:02:42.005Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=List my files
+2026-12-06T08:02:42.005Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:42.005Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:42.005Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:42.005Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:42.005Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:42.005Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:429:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:42.005Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:42.005Z lobe-server:ai-agent-service execAgent: found 0 online device(s)
+2026-12-06T08:02:42.005Z lobe-server:ai-agent-service execAgent: execution plan → kind=device-unrouted deviceId=none
+2026-12-06T08:02:42.005Z lobe-server:ai-agent-service execAgent: injected device-unrouted status notice (kind=device-unrouted)
+2026-12-06T08:02:42.005Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:42.005Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:42.005Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:42.005Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:42.006Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:42.006Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:42.006Z lobe-server:ai-agent-service execAgent: creating operation op_1796544162006_agent-1_topic-1_blHMGIaP with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:42.006Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.device.test.ts:429:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:42.006Z lobe-server:ai-agent-service execAgent: created operation op_1796544162006_agent-1_topic-1_blHMGIaP (autoStarted: true)
+2026-12-06T08:02:45.781Z lobe-server:ai-agent-service execAgent: failed to ingest file screenshot.jpg: [TypeError: fetch failed] {
+  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted addresses: 2a03:2880:f10f:83:face:b00c:0:25de:443, 211.104.160.39:443, timeout: 10000ms)
+      at onConnectTimeout (node:internal/deps/undici/undici:1991:23)
+      at Immediate._onImmediate (node:internal/deps/undici/undici:1957:35)
+      at processImmediate (node:internal/timers:534:21) {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+2026-12-06T08:02:45.782Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:45.782Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:45.782Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:45.782Z lobe-server:ai-agent-service execAgent: creating operation op_1796544165782_agent-1_topic-1_DnjpTkAS with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:45.783Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.files.test.ts:190:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:45.783Z lobe-server:ai-agent-service execAgent: created operation op_1796544165782_agent-1_topic-1_DnjpTkAS (autoStarted: true)
+2026-12-06T08:02:45.790Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=Summarize this document
+2026-12-06T08:02:45.790Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:45.791Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:45.791Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:45.791Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:45.791Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:45.791Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.files.test.ts:227:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:45.791Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:45.792Z lobe-server:ai-agent-service execAgent: execution plan → kind=none deviceId=none
+2026-12-06T08:02:45.792Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:45.792Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:45.792Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:45.792Z lobe-server:file-ingestion ingestAttachment: input name=doc.pdf, mimeType=application/pdf, hasBuffer=false, hasUrl=true, size=undefined
+2026-12-06T08:02:56.444Z lobe-server:ai-agent-service execAgent: failed to ingest file doc.pdf: [TypeError: fetch failed] {
+  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted addresses: 2a03:2880:f10f:83:face:b00c:0:25de:443, 211.104.160.39:443, timeout: 10000ms)
+      at onConnectTimeout (node:internal/deps/undici/undici:1991:23)
+      at Immediate._onImmediate (node:internal/deps/undici/undici:1957:35)
+      at processImmediate (node:internal/timers:534:21) {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+2026-12-06T08:02:56.445Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:56.447Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:56.447Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:56.448Z lobe-server:ai-agent-service execAgent: creating operation op_1796544176447_agent-1_topic-1_OoPb8ld8 with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:56.449Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.files.test.ts:227:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:56.450Z lobe-server:ai-agent-service execAgent: created operation op_1796544176447_agent-1_topic-1_OoPb8ld8 (autoStarted: true)
+2026-12-06T08:02:56.455Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=Hello
+2026-12-06T08:02:56.455Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:56.455Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:56.455Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:56.455Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:56.455Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:56.455Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.files.test.ts:248:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:56.456Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:56.456Z lobe-server:ai-agent-service execAgent: execution plan → kind=none deviceId=none
+2026-12-06T08:02:56.456Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:56.456Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:56.456Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:56.456Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:56.456Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:56.456Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:56.456Z lobe-server:ai-agent-service execAgent: creating operation op_1796544176456_agent-1_topic-1_76YnsF9T with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:56.457Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.files.test.ts:248:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:56.457Z lobe-server:ai-agent-service execAgent: created operation op_1796544176456_agent-1_topic-1_76YnsF9T (autoStarted: true)
+2026-12-06T08:02:56.458Z lobe-server:ai-agent-service execAgent: identifier=agent-1, prompt=What is this?
+2026-12-06T08:02:56.459Z lobe-server:ai-agent-service execAgent: got agent config for agent-1 (id: agent-1), model: gpt-4, provider: openai
+2026-12-06T08:02:56.459Z lobe-server:ai-agent-service execAgent: created new topic topic-1 with trigger default, cronJobId none, taskId none
+2026-12-06T08:02:56.459Z lobe-server:ai-agent-service execAgent: got 0 installed plugins
+2026-12-06T08:02:56.460Z lobe-server:ai-agent-service execAgent: got 0 lobehub skill manifests
+2026-12-06T08:02:56.460Z lobe-server:ai-agent-service execAgent: got 0 klavis manifests
+2026-12-06T08:02:56.460Z lobe-server:ai-agent-service execAgent: failed to fetch user settings: TypeError: Cannot read properties of undefined (reading 'userSettings')
+    at UserModel.getUserSettings (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\user.ts:173:26)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:466:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.files.test.ts:264:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:56.460Z lobe-server:ai-agent-service execAgent: globalMemoryEnabled=false, timezone=default
+2026-12-06T08:02:56.461Z lobe-server:ai-agent-service execAgent: execution plan → kind=none deviceId=none
+2026-12-06T08:02:56.461Z lobe-server:ai-agent-service execAgent: agent configured plugins: [ 'lobe-local-system', 'lobe-remote-device' ]
+2026-12-06T08:02:56.461Z lobe-server:ai-agent-service execAgent: enabled tool ids: []
+2026-12-06T08:02:56.461Z lobe-server:ai-agent-service execAgent: generated 0 tools from 2 configured plugins, 0 lobehub skills, 0 klavis tools
+2026-12-06T08:02:56.461Z lobe-server:file-ingestion ingestAttachment: input name=broken.png, mimeType=image/png, hasBuffer=false, hasUrl=true, size=undefined
+2026-12-06T08:02:56.469Z lobe-server:ai-agent-service execAgent: failed to ingest file broken.png: [TypeError: fetch failed] {
+  [cause]: Error: getaddrinfo ENOTFOUND expired-cdn.example.com
+      at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26) {
+    errno: -3008,
+    code: 'ENOTFOUND',
+    syscall: 'getaddrinfo',
+    hostname: 'expired-cdn.example.com'
+  }
+}
+2026-12-06T08:02:56.470Z lobe-server:ai-agent-service execAgent: created user message msg-1
+2026-12-06T08:02:56.470Z lobe-server:ai-agent-service execAgent: created assistant message msg-1
+2026-12-06T08:02:56.470Z lobe-server:ai-agent-service execAgent: prepared evalContext for executor
+2026-12-06T08:02:56.470Z lobe-server:ai-agent-service execAgent: creating operation op_1796544176470_agent-1_topic-1_lGr6Vo6g with params: model=gpt-4, provider=openai, tools=0, messages=1, manifests=0
+2026-12-06T08:02:56.471Z lobe-server:ai-agent-service execAgent: failed to fetch skill metas: TypeError: this.db.select is not a function
+    at AgentSkillModel.findAll (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\packages\database\src\models\agentSkill.ts:94:8)
+    at AiAgentService.execAgent (C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\index.ts:1018:51)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at C:\Users\1\AppData\Local\Temp\agent-eval-type-audit-20261206\baseline\platform\src\server\services\aiAgent\__tests__\execAgent.files.test.ts:264:7
+    at file:///C:/Users/1/Desktop/%E5%B0%B1%E4%B8%9Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+2026-12-06T08:02:56.471Z lobe-server:ai-agent-service execAgent: created operation op_1796544176470_agent-1_topic-1_lGr6Vo6g (autoStarted: true)
+JSON report written to C:/Users/1/Desktop/就业agent/.github-upload/agent-eval-project/docs/diagnosis/results/scoring-baseline-history.json

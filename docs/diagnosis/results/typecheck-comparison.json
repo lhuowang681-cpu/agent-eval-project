@@ -1,0 +1,903 @@
+{
+  "baseline_commit": "083de37",
+  "compiler": "TypeScript native preview (tsgo), noEmit",
+  "baseline_diagnostics": 541,
+  "current_diagnostics": 541,
+  "baseline_errors_by_top_directory": {
+    "packages/agent-tracing/src": 5,
+    "packages/builtin-tool-activator/src": 3,
+    "packages/builtin-tool-calculator/src": 2,
+    "packages/builtin-tool-memory/src": 1,
+    "packages/builtin-tool-skill-store/src": 3,
+    "packages/builtin-tool-skills/src": 7,
+    "packages/builtin-tool-web-browsing/src": 1,
+    "packages/chat-adapter-feishu/tsup.config.ts": 1,
+    "packages/database/src": 13,
+    "packages/eval-dataset-parser/src": 2,
+    "packages/fetch-sse/src": 2,
+    "packages/file-loaders/src": 13,
+    "packages/llm-generation-tracing/src": 3,
+    "packages/local-file-shell/src": 3,
+    "packages/memory-user-memory/src": 6,
+    "packages/model-runtime/src": 23,
+    "packages/observability-otel/src": 15,
+    "packages/openapi/src": 14,
+    "packages/python-interpreter/src": 3,
+    "packages/ssrf-safe-fetch/index.ts": 2,
+    "packages/utils/src": 3,
+    "packages/utils/tests": 1,
+    "packages/web-crawler/src": 4,
+    "scripts/e2e-feishu-ws.mts": 1,
+    "scripts/feishu-e2e/run.ts": 3,
+    "scripts/feishu-e2e/scenarios": 1,
+    "scripts/generate-cli-skill-content.ts": 4,
+    "scripts/repro-feishu-loop.mts": 1,
+    "src/components/ChatGroupWizard": 1,
+    "src/components/FeedbackModal": 1,
+    "src/features/AgentProfileCard": 3,
+    "src/features/AgentTasks": 2,
+    "src/features/MCPPluginDetail": 1,
+    "src/features/MarketPublish": 1,
+    "src/features/PluginDevModal": 4,
+    "src/features/ResourceManager": 2,
+    "src/features/SkillStore": 1,
+    "src/instrumentation.node.ts": 2,
+    "src/layout/AuthProvider": 6,
+    "src/libs/__tests__": 21,
+    "src/libs/observability": 3,
+    "src/routes/(main)": 59,
+    "src/server/modules": 2,
+    "src/server/routers": 17,
+    "src/server/services": 79,
+    "src/server/workflows-hono": 6,
+    "src/services/__tests__": 1,
+    "src/services/chat": 2,
+    "src/services/discover.ts": 18,
+    "src/services/mcp.test.ts": 2,
+    "src/services/python.ts": 1,
+    "src/services/social.ts": 18,
+    "src/services/tool.ts": 1,
+    "src/store/chat": 3,
+    "src/store/discover": 15,
+    "src/store/file": 2,
+    "src/store/tool": 3,
+    "vitest.diagnosis.config.mts": 1,
+    "vitest.scoring-baseline.mts": 1,
+    "../../..": 122
+  },
+  "current_errors_by_top_directory": {
+    "packages/agent-tracing/src": 5,
+    "packages/builtin-tool-activator/src": 3,
+    "packages/builtin-tool-calculator/src": 2,
+    "packages/builtin-tool-memory/src": 1,
+    "packages/builtin-tool-skill-store/src": 3,
+    "packages/builtin-tool-skills/src": 7,
+    "packages/builtin-tool-web-browsing/src": 1,
+    "packages/chat-adapter-feishu/tsup.config.ts": 1,
+    "packages/database/src": 13,
+    "packages/eval-dataset-parser/src": 2,
+    "packages/fetch-sse/src": 2,
+    "packages/file-loaders/src": 13,
+    "packages/llm-generation-tracing/src": 3,
+    "packages/local-file-shell/src": 3,
+    "packages/memory-user-memory/src": 6,
+    "packages/model-runtime/src": 23,
+    "packages/observability-otel/src": 15,
+    "packages/openapi/src": 14,
+    "packages/python-interpreter/src": 3,
+    "packages/ssrf-safe-fetch/index.ts": 2,
+    "packages/utils/src": 3,
+    "packages/utils/tests": 1,
+    "packages/web-crawler/src": 4,
+    "scripts/e2e-feishu-ws.mts": 1,
+    "scripts/feishu-e2e/run.ts": 3,
+    "scripts/feishu-e2e/scenarios": 1,
+    "scripts/generate-cli-skill-content.ts": 4,
+    "scripts/repro-feishu-loop.mts": 1,
+    "src/components/ChatGroupWizard": 1,
+    "src/components/FeedbackModal": 1,
+    "src/features/AgentProfileCard": 3,
+    "src/features/AgentTasks": 2,
+    "src/features/MCPPluginDetail": 1,
+    "src/features/MarketPublish": 1,
+    "src/features/PluginDevModal": 4,
+    "src/features/ResourceManager": 2,
+    "src/features/SkillStore": 1,
+    "src/instrumentation.node.ts": 2,
+    "src/layout/AuthProvider": 6,
+    "src/libs/__tests__": 21,
+    "src/libs/observability": 3,
+    "src/routes/(main)": 59,
+    "src/server/modules": 2,
+    "src/server/routers": 20,
+    "src/server/services": 78,
+    "src/server/workflows-hono": 6,
+    "src/services/__tests__": 1,
+    "src/services/chat": 2,
+    "src/services/discover.ts": 18,
+    "src/services/mcp.test.ts": 2,
+    "src/services/python.ts": 1,
+    "src/services/social.ts": 18,
+    "src/services/tool.ts": 1,
+    "src/store/chat": 3,
+    "src/store/discover": 15,
+    "src/store/file": 2,
+    "src/store/tool": 3,
+    "../../..": 122
+  },
+  "unmatched_diagnostics": [
+    {
+      "path": "src/server/routers/lambda/__tests__/aiAgent.getTaskStatus.test.ts",
+      "line": 52,
+      "code": "TS2322",
+      "message": "Type 'import(\"C:/Users/1/Desktop/\\u5C31\\u4E1Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/packages/database/src/type\").LobeChatDatabase' is not assignable to type 'import(\"<repo>/platform/packages/database/src/type\").LobeChatDatabase'."
+    },
+    {
+      "path": "src/server/routers/lambda/__tests__/integration/aiAgent.task.integration.test.ts",
+      "line": 50,
+      "code": "TS2322",
+      "message": "Type 'import(\"C:/Users/1/Desktop/\\u5C31\\u4E1Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/packages/database/src/type\").LobeChatDatabase' is not assignable to type 'import(\"<repo>/platform/packages/database/src/type\").LobeChatDatabase'."
+    },
+    {
+      "path": "src/server/routers/lambda/__tests__/integration/aiAgent/execAgent.integration.test.ts",
+      "line": 56,
+      "code": "TS2322",
+      "message": "Type 'import(\"C:/Users/1/Desktop/\\u5C31\\u4E1Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/packages/database/src/type\").LobeChatDatabase' is not assignable to type 'import(\"<repo>/platform/packages/database/src/type\").LobeChatDatabase'."
+    },
+    {
+      "path": "src/server/services/message/__tests__/index.integration.test.ts",
+      "line": 27,
+      "code": "TS2322",
+      "message": "Type 'import(\"C:/Users/1/Desktop/\\u5C31\\u4E1Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/packages/database/src/type\").LobeChatDatabase' is not assignable to type 'import(\"<repo>/platform/packages/database/src/type\").LobeChatDatabase'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/AuthCtr.ts",
+      "line": 12,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/http-headers' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/AuthCtr.ts",
+      "line": 13,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/logger' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/AuthCtr.ts",
+      "line": 29,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/AuthCtr.ts",
+      "line": 131,
+      "code": "TS18046",
+      "message": "'error' is of type 'unknown'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/AuthCtr.ts",
+      "line": 254,
+      "code": "TS18046",
+      "message": "'error' is of type 'unknown'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/AuthCtr.ts",
+      "line": 398,
+      "code": "TS18046",
+      "message": "'error' is of type 'unknown'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/AuthCtr.ts",
+      "line": 539,
+      "code": "TS18046",
+      "message": "'error' is of type 'unknown'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/BrowserWindowsCtr.ts",
+      "line": 8,
+      "code": "TS2307",
+      "message": "Cannot find module '@/appBrowsers' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/BrowserWindowsCtr.ts",
+      "line": 9,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/ipc' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/BrowserWindowsCtr.ts",
+      "line": 10,
+      "code": "TS2307",
+      "message": "Cannot find module '~common/routes' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/BrowserWindowsCtr.ts",
+      "line": 15,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/BrowserWindowsCtr.ts",
+      "line": 17,
+      "code": "TS1241",
+      "message": "Unable to resolve signature of method decorator when called as an expression."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/BrowserWindowsCtr.ts",
+      "line": 51,
+      "code": "TS18046",
+      "message": "'error' is of type 'unknown'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/BrowserWindowsCtr.ts",
+      "line": 145,
+      "code": "TS18046",
+      "message": "'error' is of type 'unknown'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/BrowserWindowsCtr.ts",
+      "line": 181,
+      "code": "TS18046",
+      "message": "'error' is of type 'unknown'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/BrowserWindowsCtr.ts",
+      "line": 201,
+      "code": "TS18046",
+      "message": "'error' is of type 'unknown'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/BrowserWindowsCtr.ts",
+      "line": 218,
+      "code": "TS18046",
+      "message": "'error' is of type 'unknown'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/CliCtr.ts",
+      "line": 9,
+      "code": "TS2307",
+      "message": "Cannot find module '@/const/dir' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/CliCtr.ts",
+      "line": 10,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/logger' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/CliCtr.ts",
+      "line": 37,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/DevtoolsCtr.ts",
+      "line": 4,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/FeishuCliCtr.ts",
+      "line": 6,
+      "code": "TS2307",
+      "message": "Cannot find module '@/const/dir' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/FeishuCliCtr.ts",
+      "line": 7,
+      "code": "TS2307",
+      "message": "Cannot find module '@/modules/feishuCli/runLarkCli' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/FeishuCliCtr.ts",
+      "line": 8,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/logger' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/FeishuCliCtr.ts",
+      "line": 123,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/GatewayConnectionCtr.ts",
+      "line": 24,
+      "code": "TS2307",
+      "message": "Cannot find module '@/services/gatewayConnectionSrv' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/GatewayConnectionCtr.ts",
+      "line": 25,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/logger' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/GatewayConnectionCtr.ts",
+      "line": 61,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/GatewayConnectionCtr.ts",
+      "line": 89,
+      "code": "TS7006",
+      "message": "Parameter 'apiName' implicitly has an 'any' type."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/GatewayConnectionCtr.ts",
+      "line": 89,
+      "code": "TS7006",
+      "message": "Parameter 'args' implicitly has an 'any' type."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/GatewayConnectionCtr.ts",
+      "line": 260,
+      "code": "TS7006",
+      "message": "Parameter 'r' implicitly has an 'any' type."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/GatewayConnectionCtr.ts",
+      "line": 266,
+      "code": "TS7006",
+      "message": "Parameter 'f' implicitly has an 'any' type."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/GatewayConnectionCtr.ts",
+      "line": 276,
+      "code": "TS7006",
+      "message": "Parameter 'f' implicitly has an 'any' type."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/GatewayConnectionCtr.ts",
+      "line": 320,
+      "code": "TS7006",
+      "message": "Parameter 'r' implicitly has an 'any' type."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/GatewayConnectionCtr.ts",
+      "line": 326,
+      "code": "TS7006",
+      "message": "Parameter 'r' implicitly has an 'any' type."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/GitCtr.ts",
+      "line": 41,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/git' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/GitCtr.ts",
+      "line": 53,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/LocalFileCtr.ts",
+      "line": 45,
+      "code": "TS2307",
+      "message": "Cannot find module '@/modules/fileSearch' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/LocalFileCtr.ts",
+      "line": 46,
+      "code": "TS2307",
+      "message": "Cannot find module '@/services/contentSearchSrv' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/LocalFileCtr.ts",
+      "line": 47,
+      "code": "TS2307",
+      "message": "Cannot find module '@/services/fileSearchSrv' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/LocalFileCtr.ts",
+      "line": 48,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/logger' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/LocalFileCtr.ts",
+      "line": 49,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/path' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/LocalFileCtr.ts",
+      "line": 57,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/McpCtr.ts",
+      "line": 8,
+      "code": "TS2307",
+      "message": "Cannot find module '@/services/fileSrv' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/McpCtr.ts",
+      "line": 9,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/logger' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/McpCtr.ts",
+      "line": 244,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/McpInstallCtr.ts",
+      "line": 1,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/logger' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/McpInstallCtr.ts",
+      "line": 66,
+      "code": "TS1241",
+      "message": "Unable to resolve signature of method decorator when called as an expression."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/MenuCtr.ts",
+      "line": 4,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/NetworkProxyCtr.ts",
+      "line": 4,
+      "code": "TS2307",
+      "message": "Cannot find module '@/const/store' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/NetworkProxyCtr.ts",
+      "line": 5,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/logger' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/NetworkProxyCtr.ts",
+      "line": 24,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/NotificationCtr.ts",
+      "line": 6,
+      "code": "TS2307",
+      "message": "Cannot find module 'electron-is' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/NotificationCtr.ts",
+      "line": 8,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/ipc' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/NotificationCtr.ts",
+      "line": 9,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/logger' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/NotificationCtr.ts",
+      "line": 16,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/OpenCliCtr.ts",
+      "line": 5,
+      "code": "TS2307",
+      "message": "Cannot find module '@/const/dir' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/OpenCliCtr.ts",
+      "line": 6,
+      "code": "TS2307",
+      "message": "Cannot find module '@/modules/openCli/runOpenCli' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/OpenCliCtr.ts",
+      "line": 7,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/logger' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/OpenCliCtr.ts",
+      "line": 42,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/PowerCtr.ts",
+      "line": 5,
+      "code": "TS2307",
+      "message": "Cannot find module 'electron-is' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/PowerCtr.ts",
+      "line": 7,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/logger' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/PowerCtr.ts",
+      "line": 37,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/RemoteServerConfigCtr.ts",
+      "line": 8,
+      "code": "TS2307",
+      "message": "Cannot find module '@/const/env' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/RemoteServerConfigCtr.ts",
+      "line": 9,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/http-headers' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/RemoteServerConfigCtr.ts",
+      "line": 10,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/logger' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/RemoteServerConfigCtr.ts",
+      "line": 44,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/RemoteServerSyncCtr.ts",
+      "line": 10,
+      "code": "TS2307",
+      "message": "Cannot find module 'http-proxy-agent' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/RemoteServerSyncCtr.ts",
+      "line": 11,
+      "code": "TS2307",
+      "message": "Cannot find module 'https-proxy-agent' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/RemoteServerSyncCtr.ts",
+      "line": 13,
+      "code": "TS2307",
+      "message": "Cannot find module '@/const/store' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/RemoteServerSyncCtr.ts",
+      "line": 14,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/http-headers' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/RemoteServerSyncCtr.ts",
+      "line": 15,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/logger' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/RemoteServerSyncCtr.ts",
+      "line": 28,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/RemoteServerSyncCtr.ts",
+      "line": 62,
+      "code": "TS2531",
+      "message": "Object is possibly 'null'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/RemoteServerSyncCtr.ts",
+      "line": 71,
+      "code": "TS2531",
+      "message": "Object is possibly 'null'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/RemoteServerSyncCtr.ts",
+      "line": 72,
+      "code": "TS2531",
+      "message": "Object is possibly 'null'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/ShellCommandCtr.ts",
+      "line": 11,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/logger' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/ShellCommandCtr.ts",
+      "line": 12,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/path' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/ShellCommandCtr.ts",
+      "line": 25,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/ShortcutCtr.ts",
+      "line": 1,
+      "code": "TS2307",
+      "message": "Cannot find module '@/core/ui/ShortcutManager' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/ShortcutCtr.ts",
+      "line": 6,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/SystemCtr.ts",
+      "line": 5,
+      "code": "TS2307",
+      "message": "Cannot find module 'electron-is' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/SystemCtr.ts",
+      "line": 8,
+      "code": "TS2307",
+      "message": "Cannot find module '@/const/dir' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/SystemCtr.ts",
+      "line": 9,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/logger' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/SystemCtr.ts",
+      "line": 18,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/permissions' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/SystemCtr.ts",
+      "line": 26,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/ToolDetectorCtr.ts",
+      "line": 3,
+      "code": "TS2307",
+      "message": "Cannot find module '@/core/infrastructure/ToolDetectorManager' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/ToolDetectorCtr.ts",
+      "line": 4,
+      "code": "TS2307",
+      "message": "Cannot find module '@/modules/portableRuntime' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/ToolDetectorCtr.ts",
+      "line": 5,
+      "code": "TS2307",
+      "message": "Cannot find module '@/modules/portableRuntime/types' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/ToolDetectorCtr.ts",
+      "line": 6,
+      "code": "TS2307",
+      "message": "Cannot find module '@/modules/toolDetectors/toolInstaller' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/ToolDetectorCtr.ts",
+      "line": 7,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/logger' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/ToolDetectorCtr.ts",
+      "line": 37,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/ToolDetectorCtr.ts",
+      "line": 157,
+      "code": "TS7006",
+      "message": "Parameter 'detector' implicitly has an 'any' type."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/TrayMenuCtr.ts",
+      "line": 7,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/logger' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/TrayMenuCtr.ts",
+      "line": 15,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/UpdaterCtr.ts",
+      "line": 3,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/logger' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/UpdaterCtr.ts",
+      "line": 10,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/UpdaterCtr.ts",
+      "line": 58,
+      "code": "TS2307",
+      "message": "Cannot find module '@/modules/updater/configs' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/UploadFileCtr.ts",
+      "line": 3,
+      "code": "TS2307",
+      "message": "Cannot find module '@/services/fileSrv' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/UploadFileCtr.ts",
+      "line": 8,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/WebCrawlerCtr.ts",
+      "line": 32,
+      "code": "TS4113",
+      "message": "This member cannot have an 'override' modifier because it is not declared in the base class 'ControllerModule'."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/index.ts",
+      "line": 1,
+      "code": "TS2307",
+      "message": "Cannot find module '@/core/App' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/index.ts",
+      "line": 2,
+      "code": "TS2307",
+      "message": "Cannot find module '@/core/infrastructure/IoCContainer' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/index.ts",
+      "line": 3,
+      "code": "TS2307",
+      "message": "Cannot find module '@/shortcuts' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/index.ts",
+      "line": 4,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/ipc' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/index.ts",
+      "line": 53,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/ipc' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/controllers/registry.ts",
+      "line": 1,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/ipc' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/libs/mcp/client.ts",
+      "line": 13,
+      "code": "TS2307",
+      "message": "Cannot find module '@/env' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/libs/mcp/client.ts",
+      "line": 14,
+      "code": "TS2307",
+      "message": "Cannot find module '@/modules/portableRuntime' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/libs/mcp/client.ts",
+      "line": 15,
+      "code": "TS2307",
+      "message": "Cannot find module '@/modules/portableRuntime/paths' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/libs/mcp/client.ts",
+      "line": 19,
+      "code": "TS2307",
+      "message": "Cannot find module '@/modules/portableRuntime/processGuard' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/libs/mcp/client.ts",
+      "line": 20,
+      "code": "TS2307",
+      "message": "Cannot find module '@/modules/portableRuntime/types' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/modules/networkProxy/dispatcher.ts",
+      "line": 2,
+      "code": "TS2307",
+      "message": "Cannot find module 'fetch-socks' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/modules/networkProxy/dispatcher.ts",
+      "line": 3,
+      "code": "TS2307",
+      "message": "Cannot find module 'fetch-socks' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/modules/networkProxy/dispatcher.ts",
+      "line": 6,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/logger' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/modules/networkProxy/tester.ts",
+      "line": 4,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/http-headers' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/modules/networkProxy/tester.ts",
+      "line": 5,
+      "code": "TS2307",
+      "message": "Cannot find module '@/utils/logger' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/modules/webCrawler/htmlToMarkdown.ts",
+      "line": 1,
+      "code": "TS2307",
+      "message": "Cannot find module '@mozilla/readability' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/modules/webCrawler/htmlToMarkdown.ts",
+      "line": 3,
+      "code": "TS2307",
+      "message": "Cannot find module 'node-html-markdown' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/modules/webCrawler/htmlToMarkdown.ts",
+      "line": 4,
+      "code": "TS2307",
+      "message": "Cannot find module 'node-html-markdown' or its corresponding type declarations."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/apps/desktop/src/main/modules/webCrawler/htmlToMarkdown.ts",
+      "line": 44,
+      "code": "TS2578",
+      "message": "Unused '@ts-expect-error' directive."
+    },
+    {
+      "path": "../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/packages/database/src/core/getTestDB.ts",
+      "line": 47,
+      "code": "TS2345",
+      "message": "Argument of type '[{ client: PGlite; schema: typeof import(\"C:/Users/1/Desktop/\\u5C31\\u4E1Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/packages/database/src/schemas/index\"); }]' is not assignable to parameter of type '[] | [DrizzleConfig<typeof import(\"C:/Users/1/Desktop/\\u5C31\\u4E1Aagent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/packages/database/src/schemas/index\")> & ({ ...; } | { ...; })] | [...] | [...]'."
+    }
+  ],
+  "diagnostics_in_changed_files": [],
+  "critical_chain_diagnostics": [],
+  "changed_critical_diagnostics": [],
+  "all_project_passed": false,
+  "fixed_small_core_exit": 0,
+  "compiler_exit_receipt": {
+    "fullExit": 2,
+    "coreExit": 0,
+    "coreScope": "contracts/Python/report/five-dimension integration types",
+    "scope": "root tsconfig include/exclude with explicit workspace resolution"
+  },
+  "method": "Same explicit workspace source mapping; compare path/code/message, ignoring line shifts.",
+  "limitations": [
+    "Unmatched imported-SDK/ambient diagnostics require dependency-level review before assigning causality.",
+    "Full project errors remain; small-core exit 0 covers the original contracts/bridge/report test scope.",
+    "The original dependency junction produces additional mixed-workspace types; both raw receipts are retained."
+  ]
+}

@@ -1,0 +1,16 @@
+2026-12-06T07:43:11.138Z lobe-server:agent-eval-run:orchestrator executeTestCase: runId=run_8pRMcMv3tCZF testCaseId=case_ixLB8uiNhddI
+2026-12-06T07:43:11.140Z lobe-server:agent-eval-run:orchestrator Executing: runId=run_8pRMcMv3tCZF testCaseId=case_ixLB8uiNhddI k=1
+2026-12-06T07:43:11.141Z lobe-server:agent-eval-run:orchestrator runAgentTrajectory: runId=run_8pRMcMv3tCZF testCaseId=case_ixLB8uiNhddI
+2026-12-06T07:43:11.226Z lobe-server:agent-eval-run:orchestrator executeTestCase: runId=run_1SiUktQhUoOk testCaseId=case_QLwWNqBaqoCl
+2026-12-06T07:43:11.226Z lobe-server:agent-eval-run:orchestrator executeTestCase: runId=run_1SiUktQhUoOk testCaseId=case_4D2Tqa4qwBHC
+2026-12-06T07:43:11.228Z lobe-server:agent-eval-run:orchestrator Executing: runId=run_1SiUktQhUoOk testCaseId=case_QLwWNqBaqoCl k=1
+2026-12-06T07:43:11.233Z lobe-server:agent-eval-run:orchestrator Executing: runId=run_1SiUktQhUoOk testCaseId=case_4D2Tqa4qwBHC k=1
+2026-12-06T07:43:11.272Z lobe-server:agent-eval-run:orchestrator Starting runBenchmark: runId=run_LXnWDdm7dhZA dryRun=undefined force=undefined
+2026-12-06T07:43:11.275Z lobe-server:agent-eval-run:orchestrator Total test cases: 1
+2026-12-06T07:43:11.277Z lobe-server:agent-eval-run:orchestrator Check result: {
+  alreadyExecuted: 1,
+  runId: 'run_LXnWDdm7dhZA',
+  success: true,
+  toExecute: 0,
+  totalTestCases: 1
+}

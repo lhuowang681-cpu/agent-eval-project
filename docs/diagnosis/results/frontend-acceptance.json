@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-06",
+  "scope": "user-triggered diagnosis client integration; no score/Judge/runtime changes",
+  "command": "node node_modules/vitest/vitest.mjs run 'src/services/agentEval.diagnosis.test.ts' 'src/routes/(main)/eval/features/DiagnosisPanel/DiagnosisPanel.test.tsx' --maxWorkers=1 --no-file-parallelism --reporter=json --outputFile=../docs/diagnosis/results/frontend-tests.json",
+  "cwd": "platform",
+  "requiredLocalPermissions": "Installed node_modules junction targets need sandbox escalation for Windows realpath; no network permission used.",
+  "finalResult": {
+    "success": true,
+    "tests": 22,
+    "passed": 22,
+    "failed": 0,
+    "resultArtifact": "docs/diagnosis/results/frontend-tests.json"
+  },
+  "failedAttempts": [
+    {
+      "stage": "sandbox launch",
+      "outcome": "no tests executed",
+      "error": "EPERM realpath on installed vitest/dist/spy.js through dependency junction",
+      "action": "Use the already installed genuine dependency with require_escalated; no dependency/logic/expectation replacement."
+    },
+    {
+      "stage": "first effective run",
+      "passed": 17,
+      "failed": 1,
+      "reason": "New test used singular getByText for two review rows each displaying partial coverage.",
+      "fix": "Assert the exact two partial-coverage entries with getAllByText(...).toHaveLength(2). No product behavior or business assertion weakened."
+    }
+  ],
+  "typecheck": {
+    "tool": "installed tsgo, temporary config extends platform/tsconfig.json with four service/panel entry files",
+    "wholeImportGraphPassed": false,
+    "initialDiagnosticLines": 783,
+    "initialChangedFileIssues": "nullable DB job status and jest-dom matcher type augmentation, fixed",
+    "postFixDiagnosticLines": 571,
+    "latestSemanticAwareDiagnosticLines": 466,
+    "latestChangedFileDiagnostics": 0,
+    "logs": [
+      "C:/Users/1/AppData/Local/Temp/agent-eval-diagnosis-ui-735834d17e73457d94e44ca8b9404b6c.json.log",
+      "C:/Users/1/AppData/Local/Temp/agent-eval-diagnosis-ui-735834d17e73457d94e44ca8b9404b6c.json.after.log",
+      "C:/Users/1/AppData/Local/Temp/agent-eval-diagnosis-ui-735834d17e73457d94e44ca8b9404b6c.json.semantic-final.log",
+      "C:/Users/1/AppData/Local/Temp/agent-eval-diagnosis-ui-representatives.log"
+    ],
+    "limitation": "The remaining import-graph diagnostics are outside these four changed frontend files. This subtask did not independently establish that every remaining diagnostic predates this round; other agents were fixing the repository concurrently. Do not call this an all-project typecheck pass.",
+    "latestRepresentativeAwareDiagnosticLines": 465
+  },
+  "coverage": [
+    "6 service RPC methods/parameter forwarding/errors",
+    "mount and polling never enqueue/process/start inference",
+    "terminal-run gating and empty eligible input",
+    "user-triggered batch limited to five jobs and duplicate-click suppression",
+    "single-job original trace lookup and text/XSS escaping",
+    "accepted bounded observation vs rejected untrusted candidate",
+    "legacy unreviewed results not counted as confirmed events",
+    "caseId plus selected k-thread filtering and stale-response isolation",
+    "unknown task status/severity/recovery and incomplete report",
+    "semantic execution metadata and comparison value types"
+  ],
+  "testFidelity": "Real React component/state/effects execute. External Ant Design display primitives and RPC service are stubbed. This is not a browser screenshot or real frontend HTTP acceptance claim.",
+  "networkRequests": 0,
+  "modelInferenceCalls": 0,
+  "newServicesStarted": false,
+  "files": {
+    "platform/src/services/agentEval.ts": "6c3cca139703d18a5bc908fea560111757ebc9ad3019c97faa01c3e70a3bbbdb",
+    "platform/src/services/agentEval.diagnosis.test.ts": "c2d032658072d5a6e54dc375b334b02958af6baba28f82906e167fbd66cc66ab",
+    "platform/src/routes/(main)/eval/features/DiagnosisPanel/index.tsx": "a946c0d5d5cb4363d772fdc93d835621f3f750090013786015a4d5cf8314c071",
+    "platform/src/routes/(main)/eval/features/DiagnosisPanel/DiagnosisPanel.test.tsx": "fd195e84bedd4299e43658d638a61a6fa2ef58465835ec4fbdbd5ea563006516",
+    "platform/src/routes/(main)/eval/bench/[benchmarkId]/runs/[runId]/index.tsx": "e4dc383383c7dfb09324b070602345b4c1a9f1fe495c96161c8eb250a7d307ba",
+    "platform/src/routes/(main)/eval/bench/[benchmarkId]/runs/[runId]/cases/[caseId]/index.tsx": "c7378d9bd247fd8ed1d47e35b53d1363dc0d70980324e86663afb92a91f2f829",
+    "platform/src/locales/default/eval.ts": "edd8fba022966c8a9023fcd77eb384606f0509f498a1ef43bd9a760ef0cc7b7d",
+    "platform/locales/zh-CN/eval.json": "2f250fc1e4214418c2ca62e435f143ae1ce57be15b5e7dd243b9c4920890a228"
+  },
+  "limits": [
+    "No new backend policy or model activation is controlled by this frontend.",
+    "Error-status jobs currently display failure; same-version execution retry requires explicit backend policy.",
+    "Full browser/user-session HTTP acceptance is not established by these tests."
+  ],
+  "copyOnlyFollowup": {
+    "description": "Confirmed event wording now counts category-linked observations; answer mismatch and stale use may be two categories, not two physical failures.",
+    "testsRerunForCopyOnlyChange": false
+  },
+  "representativeFollowup": {
+    "lookup": "group.representatives trajectoryId/inputDigest/scope + auditIndex.jobId + unique listed job; never external traceId alone",
+    "tests": 22,
+    "passed": 22,
+    "addedTest": "exact representative pointer with wrong Case, Thread and digest distractors, and missing-job plain text fallback",
+    "initialFailureArtifact": "docs/diagnosis/results/frontend-representative-attempt1.json",
+    "initialFailure": "Visible fallback text includes its role label; exact full visible text assertion replaces standalone text query."
+  }
+}

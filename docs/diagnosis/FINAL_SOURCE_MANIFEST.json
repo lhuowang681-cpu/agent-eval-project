@@ -1,0 +1,543 @@
+{
+  "codeCommit": "7ae0ff370c02c120c6f2715afc45c793c2cab963",
+  "baselineCommit": "083de37",
+  "hashScope": "Git blob and actual Windows execution files; line ending differences listed separately",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "gitSha256": "58a6a606e6da40e32229a2746df184574fc1d4d9fe0a89a64cb2e7b9306c7bba",
+      "workingSha256": "58a6a606e6da40e32229a2746df184574fc1d4d9fe0a89a64cb2e7b9306c7bba",
+      "bytesGit": 220,
+      "bytesWorking": 220,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "diagnostics/vnext/pipeline.py",
+      "gitSha256": "cee0fede570e71597b9972730ae2d69f73dc5a424b212248878b128270b11066",
+      "workingSha256": "cee0fede570e71597b9972730ae2d69f73dc5a424b212248878b128270b11066",
+      "bytesGit": 1887,
+      "bytesWorking": 1887,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "docs/diagnosis/CONVERGENCE_PLAN.md",
+      "gitSha256": "4d2a3be1c754519ceae66088f8c10e8fd9b93053042eb939b0ee10e04bff7990",
+      "workingSha256": "4d2a3be1c754519ceae66088f8c10e8fd9b93053042eb939b0ee10e04bff7990",
+      "bytesGit": 3041,
+      "bytesWorking": 3041,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "docs/diagnosis/maintained-contract-command.log",
+      "gitSha256": "70cac208cde883160e3e6424aa0cfd7d52b8e41ff77cefb53e22461147fd629b",
+      "workingSha256": "8c27683caa642ab673acab1e0457b2aa325116d9c701bd04f036103fe3b775b9",
+      "bytesGit": 2159,
+      "bytesWorking": 2160,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "docs/diagnosis/results/maintained-contract/quality-failures.json",
+      "gitSha256": "b279c6d869ed7472beb5c35b08019103b33daaac4c1feadb3607004da4e59962",
+      "workingSha256": "a4533a07af04245ebc03bfb1483d5846ca863e386e770873d3495f727578467f",
+      "bytesGit": 469,
+      "bytesWorking": 485,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "docs/diagnosis/results/maintained-contract/quality-per-case.csv",
+      "gitSha256": "bf9a38b7b51e1d010e43d4ffdeab360350fe71c9b063b7986f1b71c9c59b3cbb",
+      "workingSha256": "fd37cd607c8e4df1ea28f7db4d81204c3d4e1fcd179e10529ed8a92ed40caa95",
+      "bytesGit": 49799,
+      "bytesWorking": 50178,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "docs/diagnosis/results/maintained-contract/quality.json",
+      "gitSha256": "cae4c153b4daea970f8c69c8310a4a84b4f38b61438249b95e264f1fbf8b208e",
+      "workingSha256": "b0ead1300312e78ff4548c04d2ef166f06ac629ffd4906fee3f0c49c63212c5d",
+      "bytesGit": 4647846,
+      "bytesWorking": 4769608,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/locales/zh-CN/eval.json",
+      "gitSha256": "8c1399459dafdbe296cca0fb325ad7aa46347cf4b24ffd51647d08b638cb8cb7",
+      "workingSha256": "2f250fc1e4214418c2ca62e435f143ae1ce57be15b5e7dd243b9c4920890a228",
+      "bytesGit": 21376,
+      "bytesWorking": 21786,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/packages/eval-rubric/__tests__/boundaries.test.ts",
+      "gitSha256": "2efd330b1c27c2dc719c325006afbb5e997db3f98e05fb25411c23e496557c14",
+      "workingSha256": "2efd330b1c27c2dc719c325006afbb5e997db3f98e05fb25411c23e496557c14",
+      "bytesGit": 6535,
+      "bytesWorking": 6535,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/packages/eval-rubric/__tests__/evaluate.test.ts",
+      "gitSha256": "d6554f6c8f51fcc70cb550a5a492590e54f2342a84fe0a4c27675775d32a3cd3",
+      "workingSha256": "d6554f6c8f51fcc70cb550a5a492590e54f2342a84fe0a4c27675775d32a3cd3",
+      "bytesGit": 11951,
+      "bytesWorking": 11951,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/packages/eval-rubric/src/evaluate.ts",
+      "gitSha256": "13eaa2a299757a961267570ec65d997f576d737ad6deff1dcd6c4e86deb47e54",
+      "workingSha256": "13eaa2a299757a961267570ec65d997f576d737ad6deff1dcd6c4e86deb47e54",
+      "bytesGit": 4713,
+      "bytesWorking": 4713,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/packages/eval-rubric/src/matchers/anyOf.ts",
+      "gitSha256": "d73ad3dcf3d9feaec570408a069d9c4a05d653a52a47097304337de56a867cef",
+      "workingSha256": "d73ad3dcf3d9feaec570408a069d9c4a05d653a52a47097304337de56a867cef",
+      "bytesGit": 751,
+      "bytesWorking": 751,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/packages/eval-rubric/src/matchers/contains.ts",
+      "gitSha256": "e9ac5d91144535108e88667dc9403e24b1b294188675377d12392314c4f96461",
+      "workingSha256": "e9ac5d91144535108e88667dc9403e24b1b294188675377d12392314c4f96461",
+      "bytesGit": 443,
+      "bytesWorking": 443,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/packages/eval-rubric/src/matchers/endsWith.ts",
+      "gitSha256": "b21cf6fe8e85acc0897fd190410cba352e041d4666febe7bb0ed88f7fa10cc1f",
+      "workingSha256": "b21cf6fe8e85acc0897fd190410cba352e041d4666febe7bb0ed88f7fa10cc1f",
+      "bytesGit": 444,
+      "bytesWorking": 444,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/packages/eval-rubric/src/matchers/equals.ts",
+      "gitSha256": "b90544786b788b26118ec18f3940a091eda9813543d6a277f1d88e3d06a05e50",
+      "workingSha256": "b90544786b788b26118ec18f3940a091eda9813543d6a277f1d88e3d06a05e50",
+      "bytesGit": 433,
+      "bytesWorking": 433,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/packages/eval-rubric/src/matchers/index.ts",
+      "gitSha256": "8f6ba0b98cb5a8c6bd811c7492fe7ee04d0e10203233e34943b196b69c208d65",
+      "workingSha256": "8f6ba0b98cb5a8c6bd811c7492fe7ee04d0e10203233e34943b196b69c208d65",
+      "bytesGit": 2224,
+      "bytesWorking": 2224,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/packages/eval-rubric/src/matchers/jsonSchema.ts",
+      "gitSha256": "c7a253fb2886a5758119f991405a4b46ddd38cbf0e9949ed9f903dc620ef7fa7",
+      "workingSha256": "c7a253fb2886a5758119f991405a4b46ddd38cbf0e9949ed9f903dc620ef7fa7",
+      "bytesGit": 740,
+      "bytesWorking": 740,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/packages/eval-rubric/src/matchers/levenshtein.ts",
+      "gitSha256": "20b4d83dcc46712c26c326fcdd911c98d68d7a88580b36f91417f8e56d941578",
+      "workingSha256": "20b4d83dcc46712c26c326fcdd911c98d68d7a88580b36f91417f8e56d941578",
+      "bytesGit": 1559,
+      "bytesWorking": 1559,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/packages/eval-rubric/src/matchers/numeric.ts",
+      "gitSha256": "e397b9b408138d8ea90960b5540f389d855f52e5e43aa47d89e068048c20fa7a",
+      "workingSha256": "e397b9b408138d8ea90960b5540f389d855f52e5e43aa47d89e068048c20fa7a",
+      "bytesGit": 1288,
+      "bytesWorking": 1288,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/packages/eval-rubric/src/matchers/startsWith.ts",
+      "gitSha256": "e53d8c362140ac9ced36bcbf42973ab912ec8bc3be54aa12182818c05355d73c",
+      "workingSha256": "e53d8c362140ac9ced36bcbf42973ab912ec8bc3be54aa12182818c05355d73c",
+      "bytesGit": 450,
+      "bytesWorking": 450,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/packages/model-runtime/package.json",
+      "gitSha256": "0678a95386f233afb8467409db0303bf1ef3ce25148074fc2c421750473ac99a",
+      "workingSha256": "0678a95386f233afb8467409db0303bf1ef3ce25148074fc2c421750473ac99a",
+      "bytesGit": 1273,
+      "bytesWorking": 1273,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/packages/model-runtime/src/core/openaiCompatibleFactory/index.ts",
+      "gitSha256": "85a4cf93c54948321f906ab0d02c14f9c0efd8958f4d49c8fcea1ab45eb9cf94",
+      "workingSha256": "85a4cf93c54948321f906ab0d02c14f9c0efd8958f4d49c8fcea1ab45eb9cf94",
+      "bytesGit": 47237,
+      "bytesWorking": 47237,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/packages/model-runtime/src/core/openaiCompatibleFactory/tokenLimit.test.ts",
+      "gitSha256": "cdf6f299e7ab563b5137e36f21d50cc80583ab375160a3d01ad0aec8b24360c5",
+      "workingSha256": "cdf6f299e7ab563b5137e36f21d50cc80583ab375160a3d01ad0aec8b24360c5",
+      "bytesGit": 4345,
+      "bytesWorking": 4345,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/packages/model-runtime/src/types/structureOutput.ts",
+      "gitSha256": "f754b615430da2cb9d90f4373397f1610b99f4fb1feafde314e3bc3e42a44f14",
+      "workingSha256": "f754b615430da2cb9d90f4373397f1610b99f4fb1feafde314e3bc3e42a44f14",
+      "bytesGit": 1550,
+      "bytesWorking": 1550,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/scripts/eval-attribution/README.md",
+      "gitSha256": "9bc899c37f53e32fc27df6867c190c499bca5cb7958f9494ba811ad8099e1410",
+      "workingSha256": "8027c4738c0ea40c4b3ebc3a7bfd2203d132ce8e87c6eb8bd8b239b27fc4f260",
+      "bytesGit": 3561,
+      "bytesWorking": 3608,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/scripts/eval-attribution/adapter.py",
+      "gitSha256": "ef4c4019d76197d6d6a04589b3e5c62cbce0c1f4334ac550ae27baf3e40d90fd",
+      "workingSha256": "ef4c4019d76197d6d6a04589b3e5c62cbce0c1f4334ac550ae27baf3e40d90fd",
+      "bytesGit": 13072,
+      "bytesWorking": 13072,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/scripts/eval-attribution/comparison_rules.py",
+      "gitSha256": "fac6ea28450e2d731957ccd0049b072cf3e02c8732090d8adb3779db731a9d7a",
+      "workingSha256": "fac6ea28450e2d731957ccd0049b072cf3e02c8732090d8adb3779db731a9d7a",
+      "bytesGit": 3187,
+      "bytesWorking": 3187,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/scripts/eval-attribution/failure_analysis.py",
+      "gitSha256": "ae5e0e0903edfe98ab156dcd8d0f489d156c3cefbbe86acd88b3196e0b51af65",
+      "workingSha256": "ae5e0e0903edfe98ab156dcd8d0f489d156c3cefbbe86acd88b3196e0b51af65",
+      "bytesGit": 19658,
+      "bytesWorking": 19658,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/scripts/eval-attribution/review_five_dimensions.py",
+      "gitSha256": "f071fbf25aa2ac22610a5b2a7fb6ca7ada71ac23a0fc5da225124ccdc732fa07",
+      "workingSha256": "ab259dac8788ca7f5da502f7177b732657d066d64b36df1e423a5eb1386a1ec8",
+      "bytesGit": 12747,
+      "bytesWorking": 12965,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/scripts/eval-attribution/semantic_review.py",
+      "gitSha256": "67e8c2e3b5eefe32057e6bf930d24ed2f1b3ed02182fe591c5fd89e34c822436",
+      "workingSha256": "2940d1e465b700813a661572a6114ccc1717b96bc8dc42beb46d945509a74fc9",
+      "bytesGit": 16844,
+      "bytesWorking": 17099,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/scripts/eval-attribution/semantic_review_cli.py",
+      "gitSha256": "bd691acadd56feed3a7e5c4a1b3584fa1e5bfde94b2d7c4835d1a59441d5630b",
+      "workingSha256": "bd691acadd56feed3a7e5c4a1b3584fa1e5bfde94b2d7c4835d1a59441d5630b",
+      "bytesGit": 971,
+      "bytesWorking": 971,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/scripts/eval-attribution/test_evidence_review.py",
+      "gitSha256": "dadab3b13b44f81cd9cbe7fc5cdd290f3520739c492ac15fdc275e801398a279",
+      "workingSha256": "dadab3b13b44f81cd9cbe7fc5cdd290f3520739c492ac15fdc275e801398a279",
+      "bytesGit": 9995,
+      "bytesWorking": 9995,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/scripts/eval-attribution/test_failure_analysis.py",
+      "gitSha256": "0d78a032549ced1e9908b6f7876d66dc53d424f41f5fe2111613b9854ed9c215",
+      "workingSha256": "0d78a032549ced1e9908b6f7876d66dc53d424f41f5fe2111613b9854ed9c215",
+      "bytesGit": 15812,
+      "bytesWorking": 15812,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/scripts/eval-attribution/test_review_five_dimensions.py",
+      "gitSha256": "649a020c1f77f86a5b12591a388c0bfdae6983906d91c42ea63f86ba0c0ec283",
+      "workingSha256": "649a020c1f77f86a5b12591a388c0bfdae6983906d91c42ea63f86ba0c0ec283",
+      "bytesGit": 13183,
+      "bytesWorking": 13183,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/scripts/eval-attribution/test_selected_five_dimensions.py",
+      "gitSha256": "ca8a1f4ca6210513a3fd05f673f2c3653725b554da745fad6b363ea3b6f34439",
+      "workingSha256": "ca8a1f4ca6210513a3fd05f673f2c3653725b554da745fad6b363ea3b6f34439",
+      "bytesGit": 10868,
+      "bytesWorking": 10868,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/scripts/eval-attribution/test_semantic_review.py",
+      "gitSha256": "4cac44cb59cad5e13c460f7730e1d35ba177fcbf1a1d92bb2a87d8a9863dcaf5",
+      "workingSha256": "4cac44cb59cad5e13c460f7730e1d35ba177fcbf1a1d92bb2a87d8a9863dcaf5",
+      "bytesGit": 9897,
+      "bytesWorking": 9897,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/scripts/eval-attribution/test_unified_pipeline.py",
+      "gitSha256": "e5706e3a9c66a0c01f6ac9002b700ebc438972c054a21cb0d8ee806c1400da19",
+      "workingSha256": "e5706e3a9c66a0c01f6ac9002b700ebc438972c054a21cb0d8ee806c1400da19",
+      "bytesGit": 4516,
+      "bytesWorking": 4516,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/locales/default/eval.ts",
+      "gitSha256": "bc31a0e9ca25a6d3ea0aaff039b14d4ff0fa217a5c243aaf438ed76fa90a50db",
+      "workingSha256": "bc31a0e9ca25a6d3ea0aaff039b14d4ff0fa217a5c243aaf438ed76fa90a50db",
+      "bytesGit": 21407,
+      "bytesWorking": 21407,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/routes/(main)/eval/bench/[benchmarkId]/runs/[runId]/cases/[caseId]/index.tsx",
+      "gitSha256": "c7378d9bd247fd8ed1d47e35b53d1363dc0d70980324e86663afb92a91f2f829",
+      "workingSha256": "c7378d9bd247fd8ed1d47e35b53d1363dc0d70980324e86663afb92a91f2f829",
+      "bytesGit": 4674,
+      "bytesWorking": 4674,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/routes/(main)/eval/bench/[benchmarkId]/runs/[runId]/index.tsx",
+      "gitSha256": "e4dc383383c7dfb09324b070602345b4c1a9f1fe495c96161c8eb250a7d307ba",
+      "workingSha256": "e4dc383383c7dfb09324b070602345b4c1a9f1fe495c96161c8eb250a7d307ba",
+      "bytesGit": 6594,
+      "bytesWorking": 6594,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/routes/(main)/eval/features/DiagnosisPanel/DiagnosisPanel.test.tsx",
+      "gitSha256": "fd195e84bedd4299e43658d638a61a6fa2ef58465835ec4fbdbd5ea563006516",
+      "workingSha256": "fd195e84bedd4299e43658d638a61a6fa2ef58465835ec4fbdbd5ea563006516",
+      "bytesGit": 16735,
+      "bytesWorking": 16735,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/routes/(main)/eval/features/DiagnosisPanel/index.tsx",
+      "gitSha256": "a946c0d5d5cb4363d772fdc93d835621f3f750090013786015a4d5cf8314c071",
+      "workingSha256": "a946c0d5d5cb4363d772fdc93d835621f3f750090013786015a4d5cf8314c071",
+      "bytesGit": 18686,
+      "bytesWorking": 18686,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/server/routers/lambda/agentEvalExternal.ts",
+      "gitSha256": "fd8ba390c2a2a1471a941cc58fc570c51cc36dd33f78af61e7c8bfbd9cedef85",
+      "workingSha256": "fd8ba390c2a2a1471a941cc58fc570c51cc36dd33f78af61e7c8bfbd9cedef85",
+      "bytesGit": 19527,
+      "bytesWorking": 19527,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/server/services/agentEvalAttribution/__tests__/fiveDimensions.integration.test.ts",
+      "gitSha256": "a3f6e0222384e0afd062d1c32b5d478750c81726be13c0e56892741803e0b182",
+      "workingSha256": "a3f6e0222384e0afd062d1c32b5d478750c81726be13c0e56892741803e0b182",
+      "bytesGit": 6668,
+      "bytesWorking": 6668,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/server/services/agentEvalAttribution/__tests__/python.integration.test.ts",
+      "gitSha256": "b7a681b478e7d922b760cbafd0f7978b514f2a2ba77005915f142fcf7bc7843f",
+      "workingSha256": "b7a681b478e7d922b760cbafd0f7978b514f2a2ba77005915f142fcf7bc7843f",
+      "bytesGit": 9421,
+      "bytesWorking": 9421,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/server/services/agentEvalAttribution/__tests__/semantic.integration.test.ts",
+      "gitSha256": "95f0bd444e17205704b99d8157070bb58bb7d7c9eaa075f86719da98fcac7311",
+      "workingSha256": "95f0bd444e17205704b99d8157070bb58bb7d7c9eaa075f86719da98fcac7311",
+      "bytesGit": 10877,
+      "bytesWorking": 10877,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/server/services/agentEvalAttribution/__tests__/semanticTasks.integration.test.ts",
+      "gitSha256": "4ad573b96169392e299d959148336b5c34f3c2e376fe117e8e626c49f94a7721",
+      "workingSha256": "4ad573b96169392e299d959148336b5c34f3c2e376fe117e8e626c49f94a7721",
+      "bytesGit": 9351,
+      "bytesWorking": 9351,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/server/services/agentEvalAttribution/contracts.ts",
+      "gitSha256": "6dc2c84a8f126d3f0dc3b7fe52d06386c4644bccabb9b31bf1762140f5ff41f2",
+      "workingSha256": "6dc2c84a8f126d3f0dc3b7fe52d06386c4644bccabb9b31bf1762140f5ff41f2",
+      "bytesGit": 15472,
+      "bytesWorking": 15472,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/server/services/agentEvalAttribution/index.ts",
+      "gitSha256": "8a4d3324213a12f08aa9616cd59b011daffae1109e76dc9b6d4cbe0ecb08e5db",
+      "workingSha256": "8a4d3324213a12f08aa9616cd59b011daffae1109e76dc9b6d4cbe0ecb08e5db",
+      "bytesGit": 15278,
+      "bytesWorking": 15278,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/server/services/agentEvalAttribution/python.ts",
+      "gitSha256": "b7862cdc5be66adcffbac0116c4bc064940189ab82a6150626173c1247eea7fc",
+      "workingSha256": "b7862cdc5be66adcffbac0116c4bc064940189ab82a6150626173c1247eea7fc",
+      "bytesGit": 6828,
+      "bytesWorking": 6828,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/server/services/agentEvalAttribution/semantic.ts",
+      "gitSha256": "f0b3a08b95bc204c665b39a5c55e2df39e513e49da47bca073b8aeb559926fcd",
+      "workingSha256": "f0b3a08b95bc204c665b39a5c55e2df39e513e49da47bca073b8aeb559926fcd",
+      "bytesGit": 12531,
+      "bytesWorking": 12531,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/server/services/agentEvalRun/__tests__/gradingConvergence.integration.test.ts",
+      "gitSha256": "ef9c916bca3e216d853fb4b1e214a7de8fd18d89c6b38deffd2cec5a23035f9e",
+      "workingSha256": "ef9c916bca3e216d853fb4b1e214a7de8fd18d89c6b38deffd2cec5a23035f9e",
+      "bytesGit": 6495,
+      "bytesWorking": 6495,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/server/services/agentEvalRun/__tests__/judgeLifecycle.test.ts",
+      "gitSha256": "143a9064429057ad376d133296a7b3d9b714565a52bd777e800d2f641ad75f56",
+      "workingSha256": "143a9064429057ad376d133296a7b3d9b714565a52bd777e800d2f641ad75f56",
+      "bytesGit": 9438,
+      "bytesWorking": 9438,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/server/services/agentEvalRun/__tests__/orchestrationFailure.integration.test.ts",
+      "gitSha256": "f670a64d34090a8c4a6cce2248ce6eaf088ca6f0cf72d7a4eb085b8f8f23ce7a",
+      "workingSha256": "f670a64d34090a8c4a6cce2248ce6eaf088ca6f0cf72d7a4eb085b8f8f23ce7a",
+      "bytesGit": 6719,
+      "bytesWorking": 6719,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/server/services/agentEvalRun/index.ts",
+      "gitSha256": "8d7a86bf6cf4eb2d84e4aa37127fa0ebacab97e8b847e041a7eebf9159e1f5e6",
+      "workingSha256": "8d7a86bf6cf4eb2d84e4aa37127fa0ebacab97e8b847e041a7eebf9159e1f5e6",
+      "bytesGit": 60924,
+      "bytesWorking": 60924,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/server/services/agentEvalRun/orchestrator.ts",
+      "gitSha256": "08eccb8997ce748dce8173352b441d84c63ef7e144a578aff0e611438aa5cd1b",
+      "workingSha256": "08eccb8997ce748dce8173352b441d84c63ef7e144a578aff0e611438aa5cd1b",
+      "bytesGit": 20075,
+      "bytesWorking": 20075,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/server/services/aiAgent/__tests__/execAgent.builtinRuntime.test.ts",
+      "gitSha256": "9029f67b27a582104904b7632994f38bc234d18f1b7821a779f4b850cb077062",
+      "workingSha256": "9029f67b27a582104904b7632994f38bc234d18f1b7821a779f4b850cb077062",
+      "bytesGit": 7283,
+      "bytesWorking": 7283,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/server/services/aiAgent/index.ts",
+      "gitSha256": "37be3fa99d954b5aeb309f78e97ebbd661052bfd744a31858a149338adbc2741",
+      "workingSha256": "37be3fa99d954b5aeb309f78e97ebbd661052bfd744a31858a149338adbc2741",
+      "bytesGit": 65237,
+      "bytesWorking": 65237,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/services/agentEval.diagnosis.test.ts",
+      "gitSha256": "c2d032658072d5a6e54dc375b334b02958af6baba28f82906e167fbd66cc66ab",
+      "workingSha256": "c2d032658072d5a6e54dc375b334b02958af6baba28f82906e167fbd66cc66ab",
+      "bytesGit": 2685,
+      "bytesWorking": 2685,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/src/services/agentEval.ts",
+      "gitSha256": "6c3cca139703d18a5bc908fea560111757ebc9ad3019c97faa01c3e70a3bbbdb",
+      "workingSha256": "6c3cca139703d18a5bc908fea560111757ebc9ad3019c97faa01c3e70a3bbbdb",
+      "bytesGit": 6004,
+      "bytesWorking": 6004,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/tests/diagnosis.offline.setup.ts",
+      "gitSha256": "6d56e30e347900d09ec7f8f954fd31dc21e945d9530132bbbc22097a6caeb63c",
+      "workingSha256": "6d56e30e347900d09ec7f8f954fd31dc21e945d9530132bbbc22097a6caeb63c",
+      "bytesGit": 194,
+      "bytesWorking": 194,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "platform/vitest.diagnosis.config.mts",
+      "gitSha256": "3a7017822e3bf6528e6b2bb60820f781f20abe9731e7ae2a4fa67fae13e291de",
+      "workingSha256": "3a7017822e3bf6528e6b2bb60820f781f20abe9731e7ae2a4fa67fae13e291de",
+      "bytesGit": 2836,
+      "bytesWorking": 2836,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "scripts/check.py",
+      "gitSha256": "9d4e3811b2e16ad5ab25324f809e0fb47568013864d47deb33fa209780b02c17",
+      "workingSha256": "9d4e3811b2e16ad5ab25324f809e0fb47568013864d47deb33fa209780b02c17",
+      "bytesGit": 1068,
+      "bytesWorking": 1068,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "scripts/diagnosis_experiments.py",
+      "gitSha256": "e52a43576ae18b5adc8f4aa05698d4a394dde5ddb72ef2895f746be6343d0dc0",
+      "workingSha256": "e52a43576ae18b5adc8f4aa05698d4a394dde5ddb72ef2895f746be6343d0dc0",
+      "bytesGit": 11039,
+      "bytesWorking": 11039,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "scripts/diagnosis_pg_e2e.ts",
+      "gitSha256": "68116e9b92139eb17b3afb7ca146827cabf493a4209c8d234e3a04b211c99a08",
+      "workingSha256": "68116e9b92139eb17b3afb7ca146827cabf493a4209c8d234e3a04b211c99a08",
+      "bytesGit": 22646,
+      "bytesWorking": 22646,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "scripts/diagnosis_quality.py",
+      "gitSha256": "730e199d3596de423e5186c94d4db509531a1dbc159262e6d434bec1e8cc701c",
+      "workingSha256": "730e199d3596de423e5186c94d4db509531a1dbc159262e6d434bec1e8cc701c",
+      "bytesGit": 20058,
+      "bytesWorking": 20058,
+      "normalizedLfEqual": true
+    },
+    {
+      "path": "scripts/typecheck_report.py",
+      "gitSha256": "1ea353600d33cfce8595a16b1dd6cf31dbfa405645a3a98fc8ea51abdf4a9abf",
+      "workingSha256": "1ea353600d33cfce8595a16b1dd6cf31dbfa405645a3a98fc8ea51abdf4a9abf",
+      "bytesGit": 3758,
+      "bytesWorking": 3758,
+      "normalizedLfEqual": true
+    }
+  ]
+}

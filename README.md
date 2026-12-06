@@ -1,120 +1,116 @@
-# Agent Eval · 轨迹评测与故障诊断
+# Agent Eval · 任务评测与证据诊断
 
-实现 Agent 任务评测、执行轨迹提取、异步故障诊断、五维证据审核与批量故障模式报告。项目使用 TypeScript / Python 连接执行记录、异常观察、原文引用与治理分析。
+在 Agent 工作台中接入任务评测、执行记录提取、证据诊断和批量故障分析。用户配置 Agent 与测试集，运行并查看评分，再从原始轨迹定位异常、比较故障模式，调整配置后重新评测。
 
 ## 完成的工程工作
 
-- 接入 Dataset / Benchmark / Case、规则与 LLM Judge、Run / Thread 评分汇总。
-- 从 PostgreSQL 消息与工具记录重建 Trajectory，保留 Run / Case / Thread、节点、toolCallId 和 inputDigest。
-- 通过独立异步任务、租约与版本指纹运行 Python 诊断，保存结果及逐候选审核记录。
-- 接入证据存在性、来源归属、局部支持性、因果支持性和全局覆盖性五个审核维度，逐条保留受支持的观察。
-- 将已审核观察转换为规范事件，连接身份去重、六维模式分组、TF-IDF / Medoid 代表轨迹和批量报告查询。
-- 整理自建 Diagnostic Evaluation Dataset：180 条来源记录、126 个标准内容代表、140 个候选审核视图，按四个模板族划分 dev/test。
+- 串联 Benchmark、Dataset、Case、Run 与独立采样 Thread，支持规则 Matcher、LLM Judge、rubric 权重、通过阈值及 Pass@K / PassAll@K。
+- 将创建 Run 时的七字段 Agent 快照用于实际执行，补齐有效采样的评分项汇总、评分器错误区分和批量异常收尾。
+- 从 PostgreSQL 重建统一轨迹，保留 Run / Case / Thread / toolCallId、原始消息位置、执行顺序和输入摘要。
+- 统一显式异常规则、结构化比较规则与五维证据审核，逐条保存规范观察、原始候选及审核理由。
+- 接入默认关闭的模型语义候选模块，复用 ModelRuntime，配置每任务请求额度、Token 上限、超时和数据审批。
+- 将受支持的观察连接到事件去重、六维模式分组、TF-IDF / Medoid 代表执行与 Run 批报告。
+- 在 Run 和 Case 页面接入诊断创建、处理、状态查询、五维详情、原文追溯及代表执行跳转。
+- 整理 Diagnostic Evaluation Dataset v1，保存内容去重、来源映射、双层标签、模板族切分与人工复核表。
 
-## 诊断架构
+## 当前架构
 
 ```mermaid
 flowchart TD
-    R[Agent Run / Thread] --> S[规则 / LLM Judge 评分]
-    R --> M[数据库消息与工具记录]
-    M --> T[extractTrajectory]
-    T --> Q[诊断请求 / async_tasks / 租约]
-    Q --> W[Worker / 固定 Python 子进程]
-    W --> C[规则候选]
-    C --> E[配置的证据审核引擎]
-    E --> A[受支持的结构化观察]
-    E --> X[原候选 / 拒绝原因 / 五维状态]
-    A --> D[诊断结果保存]
-    X --> D
-    D --> B[Run 批量报告查询]
-    B --> F[审核准入 / 规范事件 / 去重]
-    F --> G[六维故障模式分组]
-    G --> P[典型 / 易排查 / 最严重代表轨迹]
-    P --> O[分布统计与治理建议]
+    A[配置 Agent 和测试集] --> B[Run 快照 / K 次采样]
+    B --> C[执行记录 / Matcher 与模型 Judge]
+    C --> D[评分 阈值 采样汇总]
+    C --> E[统一轨迹提取]
+    E --> F[诊断任务 / 原子租约]
+    F --> G[显式异常与结构化比较]
+    F --> H[可配置模型候选 默认关闭]
+    G --> I[五维逐观察审核]
+    H --> I
+    I --> J[确认观察]
+    I --> K[原候选 / 拒绝理由 / 完整性告警]
+    J --> L[结果保存 / 单条报告]
+    K --> L
+    L --> M[Run 批量报告]
+    M --> N[事件去重 / 六维模式]
+    N --> O[TF-IDF / Medoid / 代表执行]
 ```
 
-平台技术栈为 Next.js、React、TypeScript、tRPC、Drizzle ORM、PostgreSQL；诊断、审核与故障分析使用 Python 标准库。
+技术栈：Next.js、React、TypeScript、tRPC、Drizzle ORM、PostgreSQL，以及 Python 标准库诊断程序。
 
-### 审核引擎与报告
-
-| 配置 | 当前状态 |
+| 配置 / 入口 | 当前行为 |
 | --- | --- |
-| `EVAL_ATTRIBUTION_REVIEW_ENGINE=legacy` | 当前默认审核，保留已有诊断合同 |
-| `EVAL_ATTRIBUTION_REVIEW_ENGINE=five_dimensions` | 启用五维审核、逐观察准入和完整审核台账 |
-| `agentEvalExternal.diagnosisReport` | 查询 Run 的任务状态、已审核事件、故障模式和审核索引 |
+| 默认诊断 | 确定性候选 → 五维审核 → 规范观察与审计记录 |
+| `EVAL_ATTRIBUTION_REVIEW_ENGINE=legacy` | 旧审核回滚，历史结果继续可读 |
+| `EVAL_ATTRIBUTION_SEMANTIC_ENABLED` | 默认关闭；显式配置后经同一审核和持久化流程处理 |
+| Run 详情 → 故障诊断 | 创建、处理任务，查询单条及批量报告 |
+| Case 详情 → 故障诊断 | 按 Case / Thread 查看对应观察和原文 |
 
-五维引擎保留全局完整性信息，使用局部证据验证具体执行异常；诊断结果记录局部观察与因果支持状态。批报告统计通过五维审核的事件，旧结果在报告中记录为 `legacy_unreviewed`。引擎配置进入任务版本指纹。
+五个审核维度分别记录存在性、来源归属、局部支持、因果支持和全局覆盖。局部事实充分时保存观察；因果状态单列。批报告以已审核观察为输入，分别统计事件、执行任务与业务 Case。
 
 ## 快速运行
 
-Python 3.11+：
+Python 3.11+，在仓库根执行：
 
 ```bash
 git clone https://github.com/lhuowang681-cpu/agent-eval-project.git
 cd agent-eval-project
 python -B scripts/check.py
 python -B scripts/demo.py
+python -B scripts/diagnosis_experiments.py
 ```
 
-离线检查运行 **136 项测试**。规则、审核和数据集脚本使用本地确定性处理。
-
-在完整平台环境中启用五维诊断并生成批量报告：
+这些入口执行本地确定性检查和离线实验。完整平台先在 `platform/` 安装 pnpm workspace 依赖并配置 PostgreSQL、认证和 Python 路径，再启动平台。
 
 ```bash
 cd platform
-# 设置 DATABASE_URL、DATABASE_DRIVER、EVAL_ATTRIBUTION_PYTHON
-export EVAL_ATTRIBUTION_REVIEW_ENGINE=five_dimensions
+export EVAL_ATTRIBUTION_PYTHON=/absolute/path/to/python
+export EVAL_ATTRIBUTION_SEMANTIC_ENABLED=0
 node --import tsx scripts/local/evalAttribution.ts --user-id USER --run-id RUN
-node --import tsx scripts/local/evalAttribution.ts --user-id USER --run-id RUN --report --environment local
+node --import tsx scripts/local/evalAttribution.ts --user-id USER --run-id RUN --report
 ```
 
-Windows PowerShell 使用 `$env:EVAL_ATTRIBUTION_REVIEW_ENGINE='five_dimensions'`。平台依赖与环境配置见 [platform](platform/README.md)；诊断调用和部署步骤见[技术报告](docs/diagnosis/TECHNICAL_REPORT.md)。
+PowerShell 使用 `$env:EVAL_ATTRIBUTION_SEMANTIC_ENABLED='0'`。网页入口和完整操作步骤见[工程收敛报告](docs/diagnosis/CONVERGENCE_REPORT.md)。模型模块配置见[语义诊断配置](docs/diagnosis/SEMANTIC_CONFIGURATION.md)。
 
 ## 数据集建设
 
-[Diagnostic Evaluation Dataset v1](datasets/diagnostic_eval_v1/DATASET_CARD_AND_REPORT.md) 完成血缘归并、去提示清洗、双层标签、五维审核期望和模板族划分：
+[Diagnostic Evaluation Dataset v1](datasets/diagnostic_eval_v1/DATASET_CARD_AND_REPORT.md) 整理历史合成资产，完成回顾性模板族隔离：
 
-| 数据单位 | 数量 |
+| 计量单位 | 数量 |
 | --- | ---: |
-| 历史来源记录 | 180 |
+| 来源记录 | 180 |
 | 原始去身份内容 | 171 |
-| 清洗后的标准内容代表 | 126 |
+| 标准轨迹代表 | 126 |
 | 来源输入视图 / 候选审核视图 | 180 / 140 |
 | dev / test | 57 / 69 |
-| 归并专项：原始 / 唯一事件 | 103 / 102 |
+| 事件专项：原始 / 唯一事件 | 103 / 102 |
 
-数据采用 `retrospective_family_isolated` 划分，保留 LABEL_REVIEW、LABEL_ADDENDUM、ADJUDICATION 修订血缘，导出逐例人工复核表与待签收记录。跨集标准 ID、内容 Hash、模板族和粗结构交集均为 0。
+保留原始文件 Hash、来源别名、修标前后记录、原始输入视图和待签收人工复核表。数据副本的[发布清单](docs/diagnosis/DATASET_COPY_MANIFEST.json)提供逐文件校验值。
 
-## 测试与实测结果
+## 实验与验证
 
-| 验证项目 | 完成结果 | 记录 |
-| --- | --- | --- |
-| Python 离线检查 | 136 项通过 | [日志](docs/diagnosis/results/offline-check.log) |
-| 诊断、运行管理与评分 TypeScript 回归 | 235 / 235 项通过 | [结果](docs/diagnosis/results/scoring-diagnosis-regression-attempt2.json) |
-| PostgreSQL 诊断与批报告 | 10 场景通过：真实消息、Worker、Python、落库、查询、租约、恢复及回滚 | [结果](docs/diagnosis/results/pg-e2e.json) |
-| 原生五维合同 | 4/4 正例接受，8/8 负例拒绝 | [质量结果](docs/diagnosis/results/quality.json) |
-| 诊断核心 TypeScript 类型 | 合同、桥接、报告及新回归检查通过 | [检查结果](docs/diagnosis/results/typecheck-diagnosis-core.txt) |
-| 真实模型开发实验 | 保存六次供应商请求及版本化输出记录 | [历史记录](experiments/model-smoke/RESULTS.md) |
+126 条回顾性代表轨迹，统一使用已有 88 条观察标签：
 
-126 条代表轨迹上的同方法对照：
+| 方法 | 已知正确 | 输出总数 | 未判输出 | 观察 Recall |
+| --- | ---: | ---: | ---: | ---: |
+| 原显式规则 | 28 | 40 | 12 | 28 / 88 |
+| 增强确定性候选 | 67 | 79 | 12 | 67 / 88 |
+| 增强候选 + 五维审核 | 67 | 73 | 6 | 67 / 88 |
 
-| 方法 | 已知正确 / 输出 | 未判输出 | 观察 Recall |
-| --- | --- | --- | --- |
-| 原显式规则 | 28 / 40 | 12 | 28 / 88 |
-| 显式规则 + 五维审核 | 26 / 31 | 5 | 26 / 88 |
+新增正确观察 39 条；审核后保守 Precision 下界为 67/73。12 条原生合同为 4 正例接受、8 负例拒绝；84 个固定语义候选视图接受23个，错误支持0、错误拒绝12。
 
-质量准入记录了两条局部观察缺口：Provider 错误节点、缺 Call 的局部 503。当前默认保持 `legacy`，五维接线通过显式配置使用。逐案例记录和推广决定见[技术报告](docs/diagnosis/TECHNICAL_REPORT.md)。
+本轮真实模型调用为0，当前增量来自确定性结构化比较和审核接线。历史六次真实模型开发请求保存在[模型实验记录](experiments/model-smoke/RESULTS.md)。
 
-## 源码入口
+测试包含 Python 回归、真实 React 组件、服务端评分与异步任务、SDK 请求限额和真实 PostgreSQL 联调。逐案例结果、修复前失败及最终统计见[实验报告](docs/diagnosis/EXPERIMENT_REPORT.md)和[最终测试总账](docs/diagnosis/FINAL_TEST_LEDGER.md)。
 
-| 模块 | 位置 |
-| --- | --- |
-| 诊断任务、轨迹与合同 | [platform/src/server/services/agentEvalAttribution](platform/src/server/services/agentEvalAttribution/) |
-| 规则、审核与事件分析 | [platform/scripts/eval-attribution](platform/scripts/eval-attribution/) |
-| 批报告 API | [agentEvalExternal.ts](platform/src/server/routers/lambda/agentEvalExternal.ts) |
-| 数据集与复核表 | [datasets/diagnostic_eval_v1](datasets/diagnostic_eval_v1/) |
-| 验收口径 | [ACCEPTANCE_CRITERIA.md](docs/diagnosis/ACCEPTANCE_CRITERIA.md) |
-| 技术面试说明 | [INTERVIEW_MODULE.md](docs/diagnosis/INTERVIEW_MODULE.md) |
-| 工程教材 | [docs/book](docs/book/) |
+## 学习与源码
 
-平台及参考代码的来源和许可证见 [platform/LICENSE](platform/LICENSE)、[SOURCE_MANIFEST.json](SOURCE_MANIFEST.json)。早期完整基线位于 [archive/2026-11-27-before-layout](https://github.com/lhuowang681-cpu/agent-eval-project/tree/archive/2026-11-27-before-layout)。
+- [项目学习指南与面试表达](docs/diagnosis/PROJECT_GUIDE.md)
+- [正式功能清单与新旧变更对照](docs/diagnosis/FEATURE_CHANGE_MAP.md)
+- [评分与执行工程变更](docs/diagnosis/SCORING_ENGINEERING_CHANGES.md)
+- [轨迹、诊断任务与合同](platform/src/server/services/agentEvalAttribution/)
+- [Python 规则、审核和批量分析](platform/scripts/eval-attribution/)
+- [Run / Case 诊断界面](platform/src/routes/%28main%29/eval/features/DiagnosisPanel/)
+- [数据集、标签与复核表](datasets/diagnostic_eval_v1/)
+- [目录与历史归档](docs/REPOSITORY_LAYOUT.md)
+
+平台及参考代码的来源和许可证见 [platform/LICENSE](platform/LICENSE) 与 [SOURCE_MANIFEST.json](SOURCE_MANIFEST.json)。完整早期材料保留在 [archive/2026-11-27-before-layout](https://github.com/lhuowang681-cpu/agent-eval-project/tree/archive/2026-11-27-before-layout)。

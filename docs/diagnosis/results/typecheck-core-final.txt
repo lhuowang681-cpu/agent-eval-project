@@ -1,0 +1,26 @@
+packages/const/src/version.ts(7,33): error TS2304: Cannot find name '__ELECTRON__'.
+packages/const/src/version.ts(7,67): error TS2304: Cannot find name '__ELECTRON__'.
+packages/model-runtime/src/core/streams/google/index.ts(236,30): error TS2339: Property 'imageSearchQueries' does not exist on type 'GroundingMetadata'.
+packages/model-runtime/src/core/streams/google/index.ts(240,67): error TS2339: Property 'image' does not exist on type 'GroundingChunk'.
+packages/model-runtime/src/core/streams/google/index.ts(270,35): error TS2339: Property 'image' does not exist on type 'GroundingChunk'.
+packages/model-runtime/src/core/streams/google/index.ts(271,37): error TS2339: Property 'image' does not exist on type 'GroundingChunk'.
+packages/model-runtime/src/core/streams/google/index.ts(272,38): error TS2339: Property 'image' does not exist on type 'GroundingChunk'.
+packages/model-runtime/src/core/streams/google/index.ts(273,34): error TS2339: Property 'image' does not exist on type 'GroundingChunk'.
+packages/model-runtime/src/providers/google/index.ts(482,35): error TS2322: Type '{ googleSearch: { searchTypes: { imageSearch: {}; webSearch: {}; }; } | { searchTypes?: undefined; }; }' is not assignable to type 'Tool'.
+  Types of property 'googleSearch' are incompatible.
+    Type '{ searchTypes: { imageSearch: {}; webSearch: {}; }; } | { searchTypes?: undefined; }' is not assignable to type 'GoogleSearch | undefined'.
+      Type '{ searchTypes: { imageSearch: {}; webSearch: {}; }; }' has no properties in common with type 'GoogleSearch'.
+packages/model-runtime/src/providers/google/index.ts(488,15): error TS2322: Type '{ googleSearch: { searchTypes: { imageSearch: {}; webSearch: {}; }; } | { searchTypes?: undefined; }; }' is not assignable to type 'Tool'.
+  Types of property 'googleSearch' are incompatible.
+    Type '{ searchTypes: { imageSearch: {}; webSearch: {}; }; } | { searchTypes?: undefined; }' is not assignable to type 'GoogleSearch | undefined'.
+      Type '{ searchTypes: { imageSearch: {}; webSearch: {}; }; }' has no properties in common with type 'GoogleSearch'.
+packages/model-runtime/src/providers/lobehub/index.ts(1,45): error TS2307: Cannot find module '@lobechat/business-model-runtime' or its corresponding type declarations.
+packages/model-runtime/src/providers/replicate/index.ts(1,23): error TS2307: Cannot find module 'replicate' or its corresponding type declarations.
+../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/packages/const/src/version.ts(7,33): error TS2304: Cannot find name '__ELECTRON__'.
+../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/packages/const/src/version.ts(7,67): error TS2304: Cannot find name '__ELECTRON__'.
+../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/packages/debug/src/index.ts(4,38): error TS7016: Could not find a declaration file for module 'debug-original'. 'C:/Users/1/Desktop/就业agent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/debug@4.4.3_supports-color@10.2.2/node_modules/debug/src/index.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/debug` if it exists or add a new declaration (.d.ts) file containing `declare module 'debug-original';`
+../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/packages/debug/src/index.ts(5,33): error TS7016: Could not find a declaration file for module 'debug-original'. 'C:/Users/1/Desktop/就业agent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/debug@4.4.3_supports-color@10.2.2/node_modules/debug/src/index.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/debug` if it exists or add a new declaration (.d.ts) file containing `declare module 'debug-original';`
+../../../agent-eval-project/local_checks/2026-11-08_platform_audit/platform/packages/debug/src/index.ts(52,15): error TS7016: Could not find a declaration file for module 'debug-original'. 'C:/Users/1/Desktop/就业agent/agent-eval-project/local_checks/2026-11-08_platform_audit/platform/node_modules/.pnpm/debug@4.4.3_supports-color@10.2.2/node_modules/debug/src/index.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/debug` if it exists or add a new declaration (.d.ts) file containing `declare module 'debug-original';`

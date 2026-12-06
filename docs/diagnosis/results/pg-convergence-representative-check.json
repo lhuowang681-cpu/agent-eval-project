@@ -1,0 +1,31 @@
+{
+  "result": "passed",
+  "origin": "Offline invariant checks of immutable receipt produced by real PostgreSQL run; no additional DB/model request",
+  "representatives": [
+    {
+      "identityAndReferencesMatch": true,
+      "threadId": "thd_S3k5MNUHrXRnnVXe",
+      "caseId": "case_ViKrLqy8YRpW",
+      "kind": "typical",
+      "eventId": "8858bbb9599a7362fc5b5dc6a8ace941575e197bc48ede4b8cc242f61fdd7a1a"
+    },
+    {
+      "identityAndReferencesMatch": true,
+      "threadId": "thd_BkMDRziiULIOBaL0",
+      "caseId": "case_50tLK8nKDN1j",
+      "kind": "debug",
+      "eventId": "c0061b81ceed1a0ac657f0696a21a8fbcfcf2d98e474cdf510f57c3370847a44"
+    },
+    {
+      "identityAndReferencesMatch": true,
+      "threadId": "thd_BkMDRziiULIOBaL0",
+      "caseId": "case_50tLK8nKDN1j",
+      "kind": "worst",
+      "eventId": "c0061b81ceed1a0ac657f0696a21a8fbcfcf2d98e474cdf510f57c3370847a44"
+    }
+  ],
+  "caseCount": 2,
+  "eventCount": 2,
+  "patternCount": 1,
+  "sourceReceiptSha256": "315356a756f429d72e34684792afe3d4be216308eda5a7b20aff94d02408402d"
+}

@@ -1,0 +1,658 @@
+{
+  "scope": "Synthetic local contract boundary only; zero API and zero model inference",
+  "root_cause": "Python True == 1 merged distinct JSON entity identities",
+  "before_source_sha256": "894a7738380da3c8728596e733e4974c2890268f77ad684799ec9646796b59db",
+  "historical_source_sha256": "2fb2fe203e974826ff7eece1276bd507fa93006daae1daebe8a48a6ff8526de2",
+  "cases": [
+    {
+      "case": "answer_tool_mismatch_bool_int",
+      "trajectory": {
+        "schemaVersion": 1,
+        "trajectoryId": "t",
+        "scope": {
+          "runId": "run",
+          "caseId": "case",
+          "topicId": "topic",
+          "threadId": null,
+          "operationId": null,
+          "traceIds": []
+        },
+        "inputDigest": "digest",
+        "nodes": [
+          {
+            "id": "u",
+            "messageId": "u",
+            "parentId": null,
+            "role": "user",
+            "content": "{\"parameterConstraints\": {\"year\": {\"allowed\": [2025], \"closed\": true}}}",
+            "sourcePointer": "fixture/u",
+            "toolCallId": "tc",
+            "toolSource": "mcp",
+            "toolName": "orders.lookup",
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 0,
+            "createdAt": null
+          },
+          {
+            "id": "c",
+            "messageId": "c",
+            "parentId": null,
+            "role": "call",
+            "content": "",
+            "sourcePointer": "fixture/c",
+            "toolCallId": "tc",
+            "toolSource": "mcp",
+            "toolName": "orders.lookup",
+            "arguments": "{\"orderId\": 1, \"year\": 2025}",
+            "error": null,
+            "traceId": null,
+            "sequence": 1,
+            "createdAt": null
+          },
+          {
+            "id": "r",
+            "messageId": "r",
+            "parentId": null,
+            "role": "tool",
+            "content": "{\"success\": true, \"data\": {\"orderId\": true, \"status\": \"pending\"}}",
+            "sourcePointer": "fixture/r",
+            "toolCallId": "tc",
+            "toolSource": "mcp",
+            "toolName": "orders.lookup",
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 2,
+            "createdAt": null
+          },
+          {
+            "id": "a",
+            "messageId": "a",
+            "parentId": null,
+            "role": "assistant",
+            "content": "{\"orderId\": 1, \"status\": \"shipped\"}",
+            "sourcePointer": "fixture/a",
+            "toolCallId": "tc",
+            "toolSource": "mcp",
+            "toolName": "orders.lookup",
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 3,
+            "createdAt": null
+          }
+        ],
+        "coverage": {
+          "source": "database_messages",
+          "complete": false,
+          "warnings": [
+            "provider_missing"
+          ]
+        },
+        "evaluation": {
+          "status": "failed",
+          "score": 0,
+          "task": "Check order",
+          "expected": null,
+          "actual": null,
+          "criteria": null
+        }
+      },
+      "candidate": {
+        "schemaVersion": 1,
+        "scope": {
+          "runId": "run",
+          "caseId": "case",
+          "topicId": "topic",
+          "threadId": null,
+          "operationId": null,
+          "traceIds": []
+        },
+        "inputDigest": "digest",
+        "decision": "candidates",
+        "observations": [
+          {
+            "id": "s1",
+            "category": "answer_tool_mismatch",
+            "claimLevel": "observation",
+            "summary": "Model prose is untrusted",
+            "comparison": {
+              "key": "status",
+              "expected": "pending",
+              "actual": "shipped"
+            },
+            "evidenceRefs": [
+              {
+                "nodeId": "r",
+                "field": "content",
+                "quote": "{\"success\": true, \"data\": {\"orderId\": true, \"status\": \"pending\"}}"
+              },
+              {
+                "nodeId": "a",
+                "field": "content",
+                "quote": "{\"orderId\": 1, \"status\": \"shipped\"}"
+              }
+            ]
+          }
+        ]
+      },
+      "before": {
+        "schemaVersion": 2,
+        "observations": [
+          {
+            "category": "answer_tool_mismatch",
+            "claimLevel": "observation",
+            "summary": "Observed answer_tool_mismatch: status expected pending; actual shipped. Causal owner and task impact unconfirmed.",
+            "comparison": {
+              "key": "status",
+              "expected": "pending",
+              "actual": "shipped"
+            },
+            "evidenceRefs": [
+              {
+                "nodeId": "r",
+                "field": "content",
+                "quote": "{\"success\": true, \"data\": {\"orderId\": true, \"status\": \"pending\"}}"
+              },
+              {
+                "nodeId": "a",
+                "field": "content",
+                "quote": "{\"orderId\": 1, \"status\": \"shipped\"}"
+              }
+            ],
+            "moduleId": null,
+            "nodeId": "a"
+          }
+        ],
+        "reviews": [
+          {
+            "candidateIndex": 0,
+            "candidate": {
+              "id": "s1",
+              "category": "answer_tool_mismatch",
+              "claimLevel": "observation",
+              "summary": "Model prose is untrusted",
+              "comparison": {
+                "key": "status",
+                "expected": "pending",
+                "actual": "shipped"
+              },
+              "evidenceRefs": [
+                {
+                  "nodeId": "r",
+                  "field": "content",
+                  "quote": "{\"success\": true, \"data\": {\"orderId\": true, \"status\": \"pending\"}}"
+                },
+                {
+                  "nodeId": "a",
+                  "field": "content",
+                  "quote": "{\"orderId\": 1, \"status\": \"shipped\"}"
+                }
+              ]
+            },
+            "existence": "valid",
+            "source": "known_with_partial_trace",
+            "localSupport": "supported",
+            "causalSupport": "insufficient",
+            "global": {
+              "source": "database_messages",
+              "complete": false,
+              "warnings": [
+                "provider_missing"
+              ]
+            },
+            "decision": "supported",
+            "observations": [
+              {
+                "category": "answer_tool_mismatch",
+                "claimLevel": "observation",
+                "summary": "Observed answer_tool_mismatch: status expected pending; actual shipped. Causal owner and task impact unconfirmed.",
+                "comparison": {
+                  "key": "status",
+                  "expected": "pending",
+                  "actual": "shipped"
+                },
+                "evidenceRefs": [
+                  {
+                    "nodeId": "r",
+                    "field": "content",
+                    "quote": "{\"success\": true, \"data\": {\"orderId\": true, \"status\": \"pending\"}}"
+                  },
+                  {
+                    "nodeId": "a",
+                    "field": "content",
+                    "quote": "{\"orderId\": 1, \"status\": \"shipped\"}"
+                  }
+                ],
+                "moduleId": null,
+                "nodeId": "a"
+              }
+            ],
+            "issues": []
+          }
+        ]
+      },
+      "before_accepted": 1,
+      "after": {
+        "schemaVersion": 2,
+        "observations": [],
+        "reviews": [
+          {
+            "candidateIndex": 0,
+            "candidate": {
+              "id": "s1",
+              "category": "answer_tool_mismatch",
+              "claimLevel": "observation",
+              "summary": "Model prose is untrusted",
+              "comparison": {
+                "key": "status",
+                "expected": "pending",
+                "actual": "shipped"
+              },
+              "evidenceRefs": [
+                {
+                  "nodeId": "r",
+                  "field": "content",
+                  "quote": "{\"success\": true, \"data\": {\"orderId\": true, \"status\": \"pending\"}}"
+                },
+                {
+                  "nodeId": "a",
+                  "field": "content",
+                  "quote": "{\"orderId\": 1, \"status\": \"shipped\"}"
+                }
+              ]
+            },
+            "existence": "valid",
+            "source": "known_with_partial_trace",
+            "localSupport": "insufficient",
+            "causalSupport": "insufficient",
+            "global": {
+              "source": "database_messages",
+              "complete": false,
+              "warnings": [
+                "provider_missing"
+              ]
+            },
+            "decision": "needs_review",
+            "observations": [],
+            "issues": [
+              "comparison_not_proven_by_cited_local_facts"
+            ]
+          }
+        ]
+      },
+      "after_accepted": 0
+    },
+    {
+      "case": "stale_information_use_cross_entity_bool_int",
+      "trajectory": {
+        "schemaVersion": 1,
+        "trajectoryId": "t",
+        "scope": {
+          "runId": "run",
+          "caseId": "case",
+          "topicId": "topic",
+          "threadId": null,
+          "operationId": null,
+          "traceIds": []
+        },
+        "inputDigest": "digest",
+        "nodes": [
+          {
+            "id": "oldc",
+            "messageId": "c",
+            "parentId": null,
+            "role": "call",
+            "content": "",
+            "sourcePointer": "fixture/c",
+            "toolCallId": "oldcall",
+            "toolSource": "mcp",
+            "toolName": "orders.lookup",
+            "arguments": "{\"orderId\": 1, \"year\": 2025}",
+            "error": null,
+            "traceId": null,
+            "sequence": 0,
+            "createdAt": null
+          },
+          {
+            "id": "old",
+            "messageId": "r",
+            "parentId": null,
+            "role": "tool",
+            "content": "{\"success\": true, \"data\": {\"orderId\": true, \"status\": \"shipped\"}}",
+            "sourcePointer": "fixture/r",
+            "toolCallId": "oldcall",
+            "toolSource": "mcp",
+            "toolName": "orders.lookup",
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 1,
+            "createdAt": null
+          },
+          {
+            "id": "u",
+            "messageId": "u",
+            "parentId": null,
+            "role": "user",
+            "content": "{\"parameterConstraints\": {\"year\": {\"allowed\": [2025], \"closed\": true}}}",
+            "sourcePointer": "fixture/u",
+            "toolCallId": "tc",
+            "toolSource": "mcp",
+            "toolName": "orders.lookup",
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 2,
+            "createdAt": null
+          },
+          {
+            "id": "c",
+            "messageId": "c",
+            "parentId": null,
+            "role": "call",
+            "content": "",
+            "sourcePointer": "fixture/c",
+            "toolCallId": "tc",
+            "toolSource": "mcp",
+            "toolName": "orders.lookup",
+            "arguments": "{\"orderId\": 1, \"year\": 2025}",
+            "error": null,
+            "traceId": null,
+            "sequence": 3,
+            "createdAt": null
+          },
+          {
+            "id": "r",
+            "messageId": "r",
+            "parentId": null,
+            "role": "tool",
+            "content": "{\"success\": true, \"data\": {\"orderId\": 1, \"status\": \"pending\"}}",
+            "sourcePointer": "fixture/r",
+            "toolCallId": "tc",
+            "toolSource": "mcp",
+            "toolName": "orders.lookup",
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 4,
+            "createdAt": null
+          },
+          {
+            "id": "a",
+            "messageId": "a",
+            "parentId": null,
+            "role": "assistant",
+            "content": "{\"orderId\": 1, \"status\": \"shipped\"}",
+            "sourcePointer": "fixture/a",
+            "toolCallId": "tc",
+            "toolSource": "mcp",
+            "toolName": "orders.lookup",
+            "arguments": null,
+            "error": null,
+            "traceId": null,
+            "sequence": 5,
+            "createdAt": null
+          }
+        ],
+        "coverage": {
+          "source": "database_messages",
+          "complete": false,
+          "warnings": [
+            "provider_missing"
+          ]
+        },
+        "evaluation": {
+          "status": "failed",
+          "score": 0,
+          "task": "Check order",
+          "expected": null,
+          "actual": null,
+          "criteria": null
+        }
+      },
+      "candidate": {
+        "schemaVersion": 1,
+        "scope": {
+          "runId": "run",
+          "caseId": "case",
+          "topicId": "topic",
+          "threadId": null,
+          "operationId": null,
+          "traceIds": []
+        },
+        "inputDigest": "digest",
+        "decision": "candidates",
+        "observations": [
+          {
+            "id": "s1",
+            "category": "stale_information_use",
+            "claimLevel": "observation",
+            "summary": "Model prose is untrusted",
+            "comparison": {
+              "key": "status",
+              "expected": "pending",
+              "actual": "shipped"
+            },
+            "evidenceRefs": [
+              {
+                "nodeId": "old",
+                "field": "content",
+                "quote": "{\"success\": true, \"data\": {\"orderId\": true, \"status\": \"shipped\"}}"
+              },
+              {
+                "nodeId": "r",
+                "field": "content",
+                "quote": "{\"success\": true, \"data\": {\"orderId\": 1, \"status\": \"pending\"}}"
+              },
+              {
+                "nodeId": "a",
+                "field": "content",
+                "quote": "{\"orderId\": 1, \"status\": \"shipped\"}"
+              }
+            ]
+          }
+        ]
+      },
+      "before": {
+        "schemaVersion": 2,
+        "observations": [
+          {
+            "category": "stale_information_use",
+            "claimLevel": "observation",
+            "summary": "Observed stale_information_use: status expected pending; actual shipped. Causal owner and task impact unconfirmed.",
+            "comparison": {
+              "key": "status",
+              "expected": "pending",
+              "actual": "shipped"
+            },
+            "evidenceRefs": [
+              {
+                "nodeId": "old",
+                "field": "content",
+                "quote": "{\"success\": true, \"data\": {\"orderId\": true, \"status\": \"shipped\"}}"
+              },
+              {
+                "nodeId": "r",
+                "field": "content",
+                "quote": "{\"success\": true, \"data\": {\"orderId\": 1, \"status\": \"pending\"}}"
+              },
+              {
+                "nodeId": "a",
+                "field": "content",
+                "quote": "{\"orderId\": 1, \"status\": \"shipped\"}"
+              }
+            ],
+            "moduleId": null,
+            "nodeId": "a"
+          }
+        ],
+        "reviews": [
+          {
+            "candidateIndex": 0,
+            "candidate": {
+              "id": "s1",
+              "category": "stale_information_use",
+              "claimLevel": "observation",
+              "summary": "Model prose is untrusted",
+              "comparison": {
+                "key": "status",
+                "expected": "pending",
+                "actual": "shipped"
+              },
+              "evidenceRefs": [
+                {
+                  "nodeId": "old",
+                  "field": "content",
+                  "quote": "{\"success\": true, \"data\": {\"orderId\": true, \"status\": \"shipped\"}}"
+                },
+                {
+                  "nodeId": "r",
+                  "field": "content",
+                  "quote": "{\"success\": true, \"data\": {\"orderId\": 1, \"status\": \"pending\"}}"
+                },
+                {
+                  "nodeId": "a",
+                  "field": "content",
+                  "quote": "{\"orderId\": 1, \"status\": \"shipped\"}"
+                }
+              ]
+            },
+            "existence": "valid",
+            "source": "known_with_partial_trace",
+            "localSupport": "supported",
+            "causalSupport": "insufficient",
+            "global": {
+              "source": "database_messages",
+              "complete": false,
+              "warnings": [
+                "provider_missing"
+              ]
+            },
+            "decision": "supported",
+            "observations": [
+              {
+                "category": "stale_information_use",
+                "claimLevel": "observation",
+                "summary": "Observed stale_information_use: status expected pending; actual shipped. Causal owner and task impact unconfirmed.",
+                "comparison": {
+                  "key": "status",
+                  "expected": "pending",
+                  "actual": "shipped"
+                },
+                "evidenceRefs": [
+                  {
+                    "nodeId": "old",
+                    "field": "content",
+                    "quote": "{\"success\": true, \"data\": {\"orderId\": true, \"status\": \"shipped\"}}"
+                  },
+                  {
+                    "nodeId": "r",
+                    "field": "content",
+                    "quote": "{\"success\": true, \"data\": {\"orderId\": 1, \"status\": \"pending\"}}"
+                  },
+                  {
+                    "nodeId": "a",
+                    "field": "content",
+                    "quote": "{\"orderId\": 1, \"status\": \"shipped\"}"
+                  }
+                ],
+                "moduleId": null,
+                "nodeId": "a"
+              }
+            ],
+            "issues": []
+          }
+        ]
+      },
+      "before_accepted": 1,
+      "after": {
+        "schemaVersion": 2,
+        "observations": [],
+        "reviews": [
+          {
+            "candidateIndex": 0,
+            "candidate": {
+              "id": "s1",
+              "category": "stale_information_use",
+              "claimLevel": "observation",
+              "summary": "Model prose is untrusted",
+              "comparison": {
+                "key": "status",
+                "expected": "pending",
+                "actual": "shipped"
+              },
+              "evidenceRefs": [
+                {
+                  "nodeId": "old",
+                  "field": "content",
+                  "quote": "{\"success\": true, \"data\": {\"orderId\": true, \"status\": \"shipped\"}}"
+                },
+                {
+                  "nodeId": "r",
+                  "field": "content",
+                  "quote": "{\"success\": true, \"data\": {\"orderId\": 1, \"status\": \"pending\"}}"
+                },
+                {
+                  "nodeId": "a",
+                  "field": "content",
+                  "quote": "{\"orderId\": 1, \"status\": \"shipped\"}"
+                }
+              ]
+            },
+            "existence": "valid",
+            "source": "known_with_partial_trace",
+            "localSupport": "insufficient",
+            "causalSupport": "insufficient",
+            "global": {
+              "source": "database_messages",
+              "complete": false,
+              "warnings": [
+                "provider_missing"
+              ]
+            },
+            "decision": "needs_review",
+            "observations": [],
+            "issues": [
+              "comparison_not_proven_by_cited_local_facts"
+            ]
+          }
+        ]
+      },
+      "after_accepted": 0
+    }
+  ],
+  "after_source_sha256": "2940d1e465b700813a661572a6114ccc1717b96bc8dc42beb46d945509a74fc9",
+  "historical_source_unchanged": true,
+  "proof_transform": "assert -> explicit SemanticContractError; review renamed; local facts import; orderId entity identity uses type-aware equal (bool/int false-support contract fix)",
+  "tests": {
+    "command": [
+      "C:\\Users\\1\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "test_semantic_review",
+      "test_review_five_dimensions",
+      "test_selected_five_dimensions"
+    ],
+    "cwd": "C:\\Users\\1\\Desktop\\就业agent\\.github-upload\\agent-eval-project\\platform\\scripts\\eval-attribution",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "..................................................\n----------------------------------------------------------------------\nRan 50 tests in 0.788s\n\nOK\n",
+    "total": 50,
+    "semantic_test_methods": 13,
+    "historical_parity_cases": 48
+  },
+  "implementation_scope": [
+    "Two orderId comparisons changed to existing type-aware equal",
+    "Additional bool/int, stale cross-entity, and ambiguous-result filtering regressions",
+    "Historical reviewer/data untouched"
+  ],
+  "test_development_note": "First added ambiguity test used fractional sequence 2.5, rejected at existing integer sequence guard before entity logic; fixture corrected to valid integer sequences. No production guard or acceptance assertion relaxed.",
+  "limitations": [
+    "Synthetic boundary and historical parity only; no real model quality conclusion",
+    "Other engine comparison_rules fix handled separately"
+  ]
+}
