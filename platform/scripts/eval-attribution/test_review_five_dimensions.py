@@ -101,10 +101,9 @@ class FiveDimensionTests(unittest.TestCase):
                 self.assertEqual(result['observations'], [])
                 self.assertIn('candidate_identity_mismatch', result['reviews'][0]['issues'])
 
-    def test_missing_call_unknown_source_and_wrong_tool_rejected(self):
+    def test_unknown_source_wrong_tool_and_ambiguous_calls_rejected(self):
         t = trajectory()
         variations = []
-        missing = copy.deepcopy(t); missing['nodes'] = missing['nodes'][1:]; variations.append(missing)
         unknown = copy.deepcopy(t); unknown['nodes'][1]['toolSource'] = 'unknown'; variations.append(unknown)
         tool = copy.deepcopy(t); tool['nodes'][1]['toolName'] = 'other.lookup'; variations.append(tool)
         before = copy.deepcopy(t); before['nodes'][1]['sequence'] = 0; before['nodes'][0]['sequence'] = 2; variations.append(before)
@@ -132,10 +131,35 @@ class FiveDimensionTests(unittest.TestCase):
         self.assertEqual(result['reviews'][0]['localSupport'], 'supported')
         self.assertEqual(result['reviews'][0]['causalSupport'], 'insufficient')
 
-    def test_provider_error_is_conservatively_unsupported(self):
+    def test_runtime_error_field_supports_only_a_local_fact(self):
         t = trajectory(); t['nodes'][1]['role'] = 'assistant'
         c = candidate(evidenceRefs=[{'nodeId': 'r', 'field': 'error', 'quote': 'service unavailable'}])
-        self.assertEqual(self.run_review(t, [c])['observations'], [])
+        self.assertEqual(review.explicit_review(t, c['evidenceRefs'])['observations'], [])
+        result = self.run_review(t, [c])
+        self.assertEqual(len(result['observations']), 1)
+        self.assertEqual(result['reviews'][0]['causalSupport'], 'insufficient')
+        self.assertIsNone(result['observations'][0]['moduleId'])
+        # The uncited error must not rescue a claim about ordinary content.
+        c['evidenceRefs'] = [{'nodeId': 'r', 'field': 'content', 'quote': 'service unavailable'}]
+        t['nodes'][1]['content'] = 'A normal answer: service unavailable is a possible error.'
+        self.assertFalse(self.run_review(t, [c])['observations'])
+
+    def test_unpaired_known_result_has_local_support_and_missing_request_warning(self):
+        t = trajectory();t['nodes'] = t['nodes'][1:]
+        result = self.run_review(t)
+        self.assertEqual(len(result['observations']), 1)
+        self.assertIn('request_record_unavailable_local_only', result['reviews'][0]['issues'])
+        self.assertEqual(result['reviews'][0]['causalSupport'], 'insufficient')
+        self.assertFalse(review.explicit_review(t, candidate()['evidenceRefs'])['observations'])
+
+    def test_unpaired_result_does_not_override_conflicting_call_identity(self):
+        t = trajectory();t['nodes'][0]['toolSource'] = 'builtin'
+        self.assertFalse(self.run_review(t)['observations'])
+
+    def test_runtime_error_requires_real_error_message_not_arbitrary_metadata(self):
+        t = trajectory();t['nodes'][1].update(role='error', error={'conversionRecord': 'failed'})
+        c = candidate(evidenceRefs=[{'nodeId':'r','field':'error','quote':'failed'}])
+        self.assertFalse(self.run_review(t, [c])['observations'])
 
     def test_inputs_and_original_candidate_are_deep_copied(self):
         t = trajectory();cs = [candidate()];before = copy.deepcopy([t, cs])

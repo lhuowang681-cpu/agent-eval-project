@@ -48,6 +48,44 @@ def _invalid(review, code, *, existence=False):
     return review
 
 
+def local_source_issue(trajectory, node, index=None):
+    """Missing request capture is distinct from an ambiguous or conflicting call.
+
+    A result's own identity can establish where a local failure was recorded.
+    This exception supplies no request arguments, recovery or causal evidence.
+    """
+    if node.get('role') != 'tool':
+        return None, None
+    index = result_index(trajectory) if index is None else index
+    issue = index[node['id']]['issue']
+    if issue == 'ambiguous_or_missing_call':
+        calls = [n for n in trajectory['nodes'] if n.get('role') == 'call'
+                 and n.get('toolCallId') == node.get('toolCallId')]
+        if (not calls and node.get('toolCallId') and node.get('toolName')
+                and node.get('toolSource') in ('builtin', 'mcp', 'plugin')):
+            return None, 'request_record_unavailable_local_only'
+    return issue, None
+
+
+def local_witness(node, field):
+    """Read only the cited original field; history and unquoted errors are inert."""
+    body = obj(node.get('content'))
+    if node.get('role') == 'tool':
+        if field == 'content':
+            return body.get('success') is False or body.get('ok') is False
+        return (field == 'error' and isinstance(node.get('error'), dict)
+                and bool(node['error'])
+                and not (body.get('success') is True or body.get('ok') is True))
+    # Runtime errors are stored on the original assistant/error node. Their
+    # existence proves a local execution error, never a responsible module.
+    if node.get('role') in ('assistant', 'error') and field == 'error':
+        error = node.get('error')
+        return isinstance(error, dict) and bool(error) and any(
+            isinstance(error.get(k), str) and bool(error[k].strip())
+            for k in ('message', 'type', 'code', 'name'))
+    return False
+
+
 def _review_one(trajectory, candidate, number):
     coverage = trajectory.get('coverage') if isinstance(trajectory, dict) else None
     review = {
@@ -95,9 +133,11 @@ def _review_one(trajectory, candidate, number):
         for ref in refs:
             n = nodes[ref['nodeId']]
             if n['role'] == 'tool':
-                issue = index[n['id']]['issue']
+                issue, warning = local_source_issue(trajectory, n, index)
                 if issue:
                     return _invalid(review, issue)
+                if warning:
+                    review['issues'].append(warning)
                 body = obj(n['content'])
                 # Uncited success flags are only a contradiction veto. They
                 # never provide affirmative evidence for a specific category.
@@ -109,9 +149,16 @@ def _review_one(trajectory, candidate, number):
                 if len(same_calls) != 1 or not isinstance(ident[1], str) or not ident[1] or ident[2] not in ('builtin', 'mcp', 'plugin') or not isinstance(ident[3], str) or not ident[3]:
                     return _invalid(review, 'invalid_referenced_call_identity')
         review['source'] = 'known_with_partial_trace'
-        original = explicit_review(trajectory, refs, candidate.get('claimLevel'))
-        for name in ('existence', 'source', 'localSupport', 'causalSupport', 'decision', 'issues'):
-            review[name] = copy.deepcopy(original[name])
+        # The frozen explicit_review remains available for exact historical
+        # comparison. The maintained contract also recognizes original runtime
+        # error fields and result-local facts when request capture is absent.
+        original = {'observations': [
+            {'nodeId': ref['nodeId'], 'evidenceRefs': [copy.deepcopy(ref)]}
+            for ref in refs if local_witness(nodes[ref['nodeId']], ref['field'])
+        ]}
+        if original['observations']:
+            review['localSupport'] = 'supported'
+            review['decision'] = 'supported'
         # Ownership is a causal assertion even if the caller labels its claim
         # an observation. Do not silently drop moduleId and accept that claim.
         if candidate.get('moduleId') is not None:
