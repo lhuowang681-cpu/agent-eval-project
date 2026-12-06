@@ -1,5 +1,0 @@
-{
-  "errorType": "TypeError",
-  "message": "db.insert is not a function",
-  "stack": "TypeError: db.insert is not a function\n    at main (C:\\Users\\1\\Desktop\\就业agent\\.github-upload\\agent-eval-project\\scripts\\diagnosis_pg_e2e.ts:71:12)"
-}

@@ -13,3 +13,7 @@ __pycache__/
 *.sqlite*
 *.pem
 *.key
+
+# Generated experiment receipts and local delivery reports.
+/.artifacts/
+/docs/diagnosis/

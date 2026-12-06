@@ -244,7 +244,7 @@ def native_candidates(cases, wrapper):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dataset-root', type=Path, default=REPO / 'datasets/diagnostic_eval_v1')
-    parser.add_argument('--output', type=Path, default=REPO / 'docs/diagnosis/results/explicit-review-regression')
+    parser.add_argument('--output', type=Path, default=REPO / '.artifacts/diagnosis/explicit-review-regression')
     args = parser.parse_args()
     dataset = args.dataset_root.resolve()
     out = args.output.resolve()
@@ -255,7 +255,7 @@ def main():
     old_folder = dataset / 'source_snapshots/platform_rules'
     old_sources = list(old_folder.glob('*.py'))
     frozen = {str(path): sha(path) for path in paths + source_files + old_sources}
-    criteria = REPO / 'docs/diagnosis/ACCEPTANCE_CRITERIA.md'
+    criteria = REPO / 'experiments/protocols/ACCEPTANCE_CRITERIA.md'
     criteria_hash = sha(criteria)
     cases = rows(paths[0])
     source_views = rows(paths[1])

@@ -2,3 +2,4 @@
 datasets/diagnostic_eval_v1/** -text
 platform/scripts/eval-attribution/fixtures/maintained_rules_source.py.txt -text
 diagnostics/**/*.py text eol=lf
+experiments/protocols/** -text

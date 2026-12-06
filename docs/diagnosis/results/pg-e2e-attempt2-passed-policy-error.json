@@ -1,5 +1,0 @@
-{
-  "errorType": "Error",
-  "message": "Only terminal failed, error or timed-out trajectories can be diagnosed",
-  "stack": "Error: Only terminal failed, error or timed-out trajectories can be diagnosed\n    at extractTrajectory (C:\\Users\\1\\Desktop\\就业agent\\.github-upload\\agent-eval-project\\platform\\src\\server\\services\\agentEvalAttribution\\trace.ts:79:11)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async AgentEvalAttributionService.enqueue (C:\\Users\\1\\Desktop\\就业agent\\.github-upload\\agent-eval-project\\platform\\src\\server\\services\\agentEvalAttribution\\index.ts:67:19)\n    at async main (C:\\Users\\1\\Desktop\\就业agent\\.github-upload\\agent-eval-project\\scripts\\diagnosis_pg_e2e.ts:177:23)"
-}

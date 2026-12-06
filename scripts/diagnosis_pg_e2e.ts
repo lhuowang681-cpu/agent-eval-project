@@ -16,7 +16,7 @@ import { evidenceText } from '../platform/src/server/services/agentEvalAttributi
 
 const DATABASE = 'postgresql://postgres@127.0.0.1:15436/diagnosis_integration_20261206';
 const ROOT = resolve(process.cwd(), '..');
-const OUTPUT = resolve(ROOT, 'docs/diagnosis/results');
+const OUTPUT = resolve(ROOT, '.artifacts/diagnosis');
 
 const SCENARIOS = [
   'normal_passed',

@@ -69,7 +69,7 @@ node --import tsx scripts/local/evalAttribution.ts --user-id USER --run-id RUN
 node --import tsx scripts/local/evalAttribution.ts --user-id USER --run-id RUN --report
 ```
 
-PowerShell 使用 `$env:EVAL_ATTRIBUTION_SEMANTIC_ENABLED='0'`。网页入口和完整操作步骤见[工程收敛报告](docs/diagnosis/CONVERGENCE_REPORT.md)。模型模块配置见[语义诊断配置](docs/diagnosis/SEMANTIC_CONFIGURATION.md)。
+PowerShell 使用 `$env:EVAL_ATTRIBUTION_SEMANTIC_ENABLED='0'`。网页入口和模型模块配置见[运行说明](docs/configuration.md)。
 
 ## 数据集建设
 
@@ -84,7 +84,7 @@ PowerShell 使用 `$env:EVAL_ATTRIBUTION_SEMANTIC_ENABLED='0'`。网页入口和
 | dev / test | 57 / 69 |
 | 事件专项：原始 / 唯一事件 | 103 / 102 |
 
-保留原始文件 Hash、来源别名、修标前后记录、原始输入视图和待签收人工复核表。数据副本的[发布清单](docs/diagnosis/DATASET_COPY_MANIFEST.json)提供逐文件校验值。
+保留原始文件 Hash、来源别名、修标前后记录、原始输入视图和待签收人工复核表。数据副本的[发布清单](datasets/diagnostic_eval_v1/DELIVERY_MANIFEST.json)提供逐文件校验值。
 
 ## 实验与验证
 
@@ -98,15 +98,14 @@ PowerShell 使用 `$env:EVAL_ATTRIBUTION_SEMANTIC_ENABLED='0'`。网页入口和
 
 新增正确观察 39 条；审核后保守 Precision 下界为 67/73。12 条原生合同为 4 正例接受、8 负例拒绝；84 个固定语义候选视图接受23个，错误支持0、错误拒绝12。
 
-本轮真实模型调用为0，当前增量来自确定性结构化比较和审核接线。历史六次真实模型开发请求保存在[模型实验记录](experiments/model-smoke/RESULTS.md)。
+模型语义模块默认关闭，当前确定性增量来自结构化比较和审核接线。配置方式见[运行说明](docs/configuration.md)。
 
-测试包含 Python 回归、真实 React 组件、服务端评分与异步任务、SDK 请求限额和真实 PostgreSQL 联调。逐案例结果、修复前失败及最终统计见[实验报告](docs/diagnosis/EXPERIMENT_REPORT.md)和[最终测试总账](docs/diagnosis/FINAL_TEST_LEDGER.md)。
+完成390项核心平台回归、164项Python离线检查、22项前端回归、11项SDK限额测试和15个真实PostgreSQL场景。复现命令见[运行与测试](docs/configuration.md)。新实验输出写入Git忽略的`.artifacts/diagnosis/`。
 
-## 学习与源码
+## 文档与源码
 
-- [项目学习指南与面试表达](docs/diagnosis/PROJECT_GUIDE.md)
-- [正式功能清单与新旧变更对照](docs/diagnosis/FEATURE_CHANGE_MAP.md)
-- [评分与执行工程变更](docs/diagnosis/SCORING_ENGINEERING_CHANGES.md)
+- [系统架构](docs/architecture.md)
+- [运行与配置](docs/configuration.md)
 - [轨迹、诊断任务与合同](platform/src/server/services/agentEvalAttribution/)
 - [Python 规则、审核和批量分析](platform/scripts/eval-attribution/)
 - [Run / Case 诊断界面](platform/src/routes/%28main%29/eval/features/DiagnosisPanel/)

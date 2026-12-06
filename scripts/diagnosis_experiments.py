@@ -17,14 +17,14 @@ ENGINE = ROOT / 'platform/scripts/eval-attribution'
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=ROOT / 'docs/diagnosis/results/convergence')
+    parser.add_argument('--output', type=Path, default=ROOT / '.artifacts/diagnosis/convergence')
     args = parser.parse_args()
     out = args.output.resolve()
     if out == DATA or DATA in out.parents:raise ValueError('immutable dataset output forbidden')
     files = [p for p in DATA.rglob('*') if p.is_file() and '__pycache__' not in p.parts]
     files += list(ENGINE.glob('*.py'))
     files += [Path(__file__).resolve(), ROOT/'scripts/diagnosis_quality.py',
-              ROOT/'docs/diagnosis/CONVERGENCE_PLAN.md', ROOT/'docs/diagnosis/ACCEPTANCE_CRITERIA.md']
+              ROOT/'experiments/protocols/CONVERGENCE_PLAN.md', ROOT/'experiments/protocols/ACCEPTANCE_CRITERIA.md']
     frozen = {str(p.relative_to(ROOT)): q.sha(p) for p in files}
     cases = q.rows(DATA / 'data/canonical.jsonl')
     metrics = q.load_metrics(DATA)

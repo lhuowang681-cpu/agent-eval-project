@@ -1,2 +1,0 @@
-pg_ctl: server is running (PID: 45512)
-C:/Users/1/AppData/Local/Temp/agent-diagnosis-20261206/pgsql/bin/postgres.exe "-D" "C:/Users/1/AppData/Local/Temp/agent-diagnosis-20261206/data" "-h" "127.0.0.1" "-p" "15436"

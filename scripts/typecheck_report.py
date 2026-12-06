@@ -6,7 +6,7 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT/'docs/diagnosis/results'
+RESULTS = ROOT/'.artifacts/diagnosis'
 
 
 def parse(path):

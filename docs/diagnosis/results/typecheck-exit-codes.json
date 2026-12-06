@@ -1,6 +1,0 @@
-{
-  "fullExit": 2,
-  "coreExit": 0,
-  "coreScope": "contracts/Python/report/five-dimension integration types",
-  "scope": "root tsconfig include/exclude with explicit workspace resolution"
-}

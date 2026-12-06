@@ -15,7 +15,7 @@
 | `grouping.py` | 六维模式分组、TF-IDF 与 Medoid 代表轨迹 |
 | `evidence_review.py` / `review_cli.py` | 旧合同回归与审核回滚 |
 
-当前默认 `five_dimensions`；`EVAL_ATTRIBUTION_REVIEW_ENGINE=legacy` 选择旧审核回滚。引擎、程序内容及语义配置共同绑定任务身份。最终验收见[工程收敛报告](../../../docs/diagnosis/CONVERGENCE_REPORT.md)，初次两条局部观察缺口的原结果保存在第一阶段报告。
+当前默认 `five_dimensions`；`EVAL_ATTRIBUTION_REVIEW_ENGINE=legacy` 选择旧审核回滚。引擎、程序内容及语义配置共同绑定任务身份。模块关联见[系统架构](../../../docs/architecture.md)。
 
 ## 逐观察处理
 
@@ -42,6 +42,6 @@ node --import tsx scripts/local/evalAttribution.ts --user-id USER --run-id RUN -
 
 ## 回归与来源
 
-从仓库根执行 `python -B scripts/check.py` 和 `python -B scripts/diagnosis_experiments.py`。平台相关 TypeScript 回归运行方式见[最终测试总账](../../../docs/diagnosis/FINAL_TEST_LEDGER.md)。
+从仓库根执行 `python -B scripts/check.py` 和 `python -B scripts/diagnosis_experiments.py`。平台相关 TypeScript 回归运行方式见[运行与测试](../../../docs/configuration.md)。
 
 `rules_pure.py` 保留维护版纯函数算法，`provenance.json` 保存来源路径、Hash 与复制清单，`fixtures/maintained_rules_source.py.txt` 保存对应原文；回归逐项比对 AST 和来源 Hash。`engine-version.json` 保存早期集成的版本快照，当前运行指纹由 TypeScript 动态计算。
